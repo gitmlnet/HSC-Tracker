@@ -1,5 +1,5 @@
 /* HSC Study Planner offline app shell. Bump VERSION for every release. */
-const VERSION = "v8";
+const VERSION = "v9";
 const CACHE_PREFIX = "hsc-study-planner-";
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const APP_SCOPE = new URL("./", self.location.href);
@@ -22,6 +22,7 @@ self.addEventListener("install", (event) => {
       "./manifest.webmanifest",
       "./icon-192.png",
       "./icon-512.png",
+      "./icon-maskable-512.png",
       ...Array.from(
         html.matchAll(/(?:src|href)=["']([^"']+\.(?:js|css)(?:\?[^"']*)?)["']/g),
         (match) => match[1]
