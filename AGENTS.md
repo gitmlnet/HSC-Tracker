@@ -87,7 +87,8 @@ Things the API taught us:
 - Regenerate rather than hand-edit PNGs. The planner's first PNG icons were
   truncated PNG streams that Chrome rendered anyway but strict decoders rejected.
 - The planner's service worker precaches the icons, so any icon or shell change
-  needs a `VERSION` bump in `public/sw.js` to reach installed clients.
+  needs a matching bump in both `public/sw.js` (`VERSION`) and
+  `src/registerSW.ts` (`SW_VERSION`) to reach installed clients.
 
 ## Constraints
 
