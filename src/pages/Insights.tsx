@@ -26,11 +26,11 @@ export default function Insights({ data }: { data: AppData }) {
   });
   const maxWeek = Math.max(1, ...weeks.flatMap(w => [w.loggedMinutes, w.plannedMinutes]));
 
-  const heatStart = addDays(today, -83);
+  // Columns are planning weeks (Saturday first), so the grid starts on a Saturday.
+  const heatStart = addDays(weekStart(today), -77);
   const heatDates = Array.from({ length: 84 }, (_, i) => addDays(heatStart, i));
   const minutesByDay = new Map<string, number>();
   for (const s of data.sessions) minutesByDay.set(s.date, (minutesByDay.get(s.date) || 0) + s.duration);
-  const maxDay = Math.max(60, ...minutesByDay.values());
 
   return (
     <div className="page insights-page">
@@ -91,12 +91,13 @@ export default function Insights({ data }: { data: AppData }) {
       </Card>
 
       <Card>
-        <SectionTitle eyebrow="LAST 12 WEEKS" title="Study consistency" detail="Each square is a day; brighter days mean more study time." />
+        <SectionTitle eyebrow="LAST 12 WEEKS" title="Study consistency" detail="A column is a week, Saturday to Friday; brighter squares mean more study that day." />
         <div className="heatmap">
           {heatDates.map(date => {
             const minutes = minutesByDay.get(date) || 0;
             const level = minutes === 0 ? 0 : minutes < 30 ? 1 : minutes < 60 ? 2 : minutes < 120 ? 3 : 4;
-            return <span key={date} className={`heat heat-${level}`} title={`${prettyDate(date)} · ${formatDuration(minutes)}`} />;
+            const future = date > today;
+            return <span key={date} className={`heat heat-${level}${future ? " heat-future" : ""}`} title={`${prettyDate(date)} · ${formatDuration(minutes)}`} />;
           })}
         </div>
       </Card>

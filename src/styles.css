@@ -292,12 +292,13 @@ input::placeholder { color: color-mix(in srgb, var(--muted) 80%, transparent); }
 .trend-bars .planned { background: color-mix(in srgb, var(--accent) 28%, transparent); }
 .trend-bars .logged { background: var(--accent); }
 .trend-week span { color: var(--muted); font-size: 9.5px; }
-.heatmap { display: grid; grid-template-columns: repeat(21, 1fr); gap: 5px; }
+.heatmap { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px; max-width: 420px; }
 .heat { aspect-ratio: 1; border-radius: 5px; background: var(--card-2); border: 1px solid var(--line); }
 .heat-1 { background: color-mix(in srgb, var(--accent) 22%, var(--card-2)); }
 .heat-2 { background: color-mix(in srgb, var(--accent) 45%, var(--card-2)); }
 .heat-3 { background: color-mix(in srgb, var(--accent) 68%, var(--card-2)); }
 .heat-4 { background: var(--accent); }
+.heat-future { opacity: .3; border-style: dashed; }
 
 /* History */
 .filters-grid, .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
@@ -415,7 +416,7 @@ input::placeholder { color: color-mix(in srgb, var(--muted) 80%, transparent); }
   .planner-board { grid-template-columns: 1fr; }
   .review-stats { grid-template-columns: repeat(2, 1fr); }
   .preview-meta { display: none; }
-  .heatmap { grid-template-columns: repeat(14, 1fr); }
+  .heatmap { gap: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
