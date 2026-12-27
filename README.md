@@ -14,9 +14,8 @@ light and a project can be rewritten without disturbing anything else.
 | Branch | Contents | Vercel project |
 | --- | --- | --- |
 | `main` | The shelf: a single static page that indexes every project | `hsc-studies` |
-| `tracker` | HSC Planner (offline-first study planner PWA) | `hsc-tracker` |
+| `tracker` | HSC Planner: weekly-first study planner PWA | `hsc-tracker` |
 | `BDMO` | BDMO practice material | — |
-| `pwa/install-invitation` | PWA install prompt experiment | — |
 
 A branch is the unit of work. `main` never holds application code for an
 individual project: it holds the shelf, which is intentionally small and
@@ -77,10 +76,24 @@ npm run preview  # serve the build locally
 
 ## HSC Planner (`tracker`)
 
-The original project of this repository: an offline-first planner and study log
-for the Bangladesh HSC syllabus — syllabus pickers for Physics, Chemistry,
-Biology and Higher Mathematics, planning, progress, analytics, JSON backup and
-an installable PWA shell.
+The original project of this repository, rewritten in November 2026: the whole
+week (Saturday → Friday) is planned from one board and daily study is captured
+from a single line or a one-tap timer.
+
+- **Setup:** student group (Science / Commerce / Arts), subjects, exam window,
+  daily study goal.
+- **Today:** exam countdown, streak, progress ring, target checklist with a
+  timer, inline quick capture, week strip.
+- **Weekly Planner:** seven-day board, fast plan, drag to move, carry unfinished
+  targets forward, weekly review.
+- **Quick entry:** `Physics ch 3 45m` style syntax, plus a `Ctrl/Cmd + K`
+  command palette.
+- **Insights and History:** subject distribution, chapter coverage, eight-week
+  trend, consistency heatmap, searchable sessions with CSV export.
+- **Data:** IndexedDB with a localStorage fallback, automatic migration from the
+  v1 format, JSON backup and restore.
+- **Installable:** versioned service worker, offline app shell, in-app user
+  guide.
 
 ```bash
 git switch tracker

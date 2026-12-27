@@ -8,11 +8,15 @@ that links every project together.
 | Branch | Contents | Deployed by |
 | --- | --- | --- |
 | `main` | The shelf (`src/`, Vite + React) | Vercel project `hsc-studies` |
-| `tracker` | HSC Planner, an offline-first PWA | Vercel project `hsc-tracker` |
+| `tracker` | HSC Planner, a weekly-first planner PWA | Vercel project `hsc-tracker` |
 | `BDMO` | BDMO practice material | — |
-| `pwa/install-invitation` | PWA install prompt experiment | — |
 
 Keep project code out of `main` and shelf code out of project branches.
+
+`tracker` is the only planner branch. Two older lines were consolidated into it
+on 2026-12-27 and deleted: `arena/06ece2f2-hsc-tracker` (a rewrite of the
+planner, 24 commits) and `pwa/install-invitation` (the same 24 plus 3 more, so it
+was a strict superset). `tracker` now carries the union.
 
 ## Commands (on `main`)
 
