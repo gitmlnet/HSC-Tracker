@@ -2,6 +2,23 @@
 
 An offline-first, mobile-friendly Bangladesh HSC study tracker and planner. It replaces a paper study-time log with fast digital entry, structured syllabus selection, planning, progress tracking, history, backup/restore, analytics, and browser reminders.
 
+Live at **https://hsc-tracker.vercel.app** · index of every study tool: **https://hsc-studies.vercel.app**
+
+## Study Hub
+
+All of the academic tools now sit behind one link: **https://hsc-studies.vercel.app**
+
+| Tool | Address |
+| --- | --- |
+| HSC Super Notes | https://hsc-super-notes.vercel.app |
+| HSC Planner (this app) | https://hsc-tracker.vercel.app |
+| LEXORA | https://lexora-jet.vercel.app (sign-in required) |
+
+The hub is a small static site kept in [`hub/`](hub/) and deployed as its own
+Vercel project, `hsc-studies`. Adding a tool is one entry in
+`hub/src/data/projects.ts`. The older address
+`https://hsc-study-planner-nine.vercel.app` still serves this app.
+
 ## Features
 
 - Daily study log: date, subject, paper, chapter, start/end time, automatic duration, optional topic.
