@@ -1,5 +1,5 @@
 {
-  "name": "Study Hub — HSC tools",
+  "name": "Study Hub \u2014 HSC tools",
   "short_name": "Study Hub",
   "description": "One link for every HSC study tool: notes, planning and practice.",
   "start_url": "/",
@@ -12,6 +12,18 @@
       "src": "/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     },
     {
