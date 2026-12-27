@@ -260,4 +260,4 @@ Accessibility details: descriptive button labels, polite announcements for smart
 
 ---
 
-Live app: https://hsc-study-planner-nine.vercel.app · Deployment notes: [DEPLOYMENT.md](DEPLOYMENT.md) · Quality standard: [QUALITY_STANDARD.md](QUALITY_STANDARD.md)
+Live app: https://hsc-tracker.vercel.app · Deployment notes: [DEPLOYMENT.md](DEPLOYMENT.md) · Quality standard: [QUALITY_STANDARD.md](QUALITY_STANDARD.md)

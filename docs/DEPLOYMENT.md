@@ -1,36 +1,51 @@
 # Deployment notes
 
-## GitHub Pages (pending — not live yet)
+The planner is deployed on Vercel from branch `tracker` of `gitmlnet/HSC-Tracker`.
 
-The repository already has `.github/workflows/deploy.yml`, which builds `dist/` and publishes it with `actions/deploy-pages@v4`.
+| | |
+| --- | --- |
+| Vercel project | `hsc-tracker` (`prj_3xaXQF8KPo9Bv7G38dtRfPJF9tP7`) |
+| Branch | `tracker` |
+| Root directory | repository root |
+| Live aliases | https://hsc-tracker.vercel.app · https://hsc-study-planner-nine.vercel.app |
 
-One repository setting is required and cannot be changed by the connected GitHub token:
+Both aliases point at the same project and the same deployment; either can be
+shared. Per-deployment URLs such as
+`hsc-tracker-xxxx-vercel-be18.vercel.app` are protected by the team's SSO policy
+and redirect to a Vercel login page — that is why a deployment link can look
+blank while an alias works.
 
-1. Open **https://github.com/gitmlnet/HSC-Tracker/settings/pages**
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Save.
+## How a change reaches production
 
-After that, the workflow can be run from this branch:
+1. Commit and push to `tracker`.
+2. Create the production deployment for that branch:
+
+   ```bash
+   curl -X POST -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" \
+     -d '{"name":"hsc-tracker","project":"prj_3xaXQF8KPo9Bv7G38dtRfPJF9tP7",
+          "target":"production",
+          "gitSource":{"type":"github","repoId":1466618992,"ref":"tracker"}}' \
+     "https://api.vercel.com/v13/deployments?teamId=team_fqALVjg6k1MxpoFO9JJgvp1k"
+   ```
+
+   The project still declares `main` as its production branch, but its ignored
+   build step (`commandForIgnoringBuildStep`) skips every ref except `tracker`,
+   so pushes to `main` — which now carries the Study Hub shelf — never overwrite
+   this app. Pointing the dashboard's production branch at `tracker` would remove
+   the need for the explicit call; the API refuses that field.
+
+## Build
 
 ```bash
-gh workflow run deploy.yml --ref arena/06ece2f2-hsc-tracker
-gh run list --workflow "Deploy to GitHub Pages" --limit 3
+npm install
+npm run build     # vite build + tsc --noEmit
+npm run preview
 ```
 
-The published URL will be:
+`vite.config.ts` sets `base: "./"`, so the build also works under a subpath.
 
-`https://gitmlnet.github.io/HSC-Tracker/`
+## GitHub Pages
 
-The build is subpath-safe: `vite.config.ts` uses `base: "./"`, `index.html` uses relative manifest/icon links, and the service worker derives its scope from its own URL. Verified locally by serving `dist/` at `/HSC-Tracker/` — index, manifest, service worker, icons and hashed assets all returned 200 with correct content types.
-
-Note: there is a separate older Pages site at `https://gitmlnet.github.io/daily/`. This project should use its own `HSC-Tracker` Pages site so both can coexist.
-
-## Live deployment (Vercel)
-
-Vercel project `hsc-study-planner` is connected to this GitHub repository and deployed the branch manually:
-
-`https://hsc-study-planner-nine.vercel.app`
-
-Always use the stable project alias above (`hsc-study-planner-nine.vercel.app`). Vercel's per-deployment URLs such as `hsc-study-planner-xxxx.vercel-be18.vercel.app` are protected by this team's SSO policy and redirect to a Vercel login page; that is why a deployment link can look blank while the alias works.
-
-If the alias ever shows a sign-in wall, use GitHub Pages instead. Automatic git-push deployments are currently disabled on that Vercel project, so publish a new deployment there after code changes if needed.
+Not enabled, and not needed. `.github/workflows/deploy.yml` targets pushes to
+`main`, which no longer holds this app; leaving Pages off keeps one deployment
+target instead of two. `https://gitmlnet.github.io/HSC-Tracker/` returns 404.

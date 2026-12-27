@@ -28,20 +28,21 @@ React 19, TypeScript, Vite 8, Lucide React. No backend; study records never leav
 
 ## Live PWA
 
-**Live now (Vercel):** https://hsc-study-planner-nine.vercel.app
+**Live now (Vercel):** https://hsc-tracker.vercel.app
 
-The PWA is published from this branch to the stable Vercel project alias. Always use that alias — Vercel's per-deployment URLs are protected by the team's SSO policy. Automatic git-push deployments are disabled, so a new deployment is published after code changes via the connected Vercel app.
-
-**GitHub Pages (pending repository setup):** `https://gitmlnet.github.io/HSC-Tracker/`
-
-Pages is not live yet: it must first be enabled for this repository with **Source: GitHub Actions**. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The same production build is subpath-safe, so no code changes are needed once Pages is enabled.
+The PWA is published from this branch to the Vercel project `hsc-tracker`.
+`hsc-study-planner-nine.vercel.app` is a second alias of the same project and
+serves the same deployment. Use the aliases, not the per-deployment URLs:
+those are protected by the team's SSO policy. See
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 - Use the always-visible **Install app** button in the app header. It triggers the browser's native install prompt when available and otherwise shows exact platform instructions.
 - **Android / desktop Chrome:** open the URL, then use the browser's **Install app** option.
 - **iOS Safari:** **Share → Add to Home Screen**.
 - Once installed, it opens full-screen and keeps working offline using the cached app shell; study records stay in the device's local database.
 
-The Vite base is relative, so the manifest, icons, JavaScript, CSS and service worker all resolve correctly under the `/HSC-Tracker/` Pages subpath.
+The Vite base is relative, so the same build also works under a subpath such as
+`/HSC-Tracker/`.
 
 ## Local development
 
@@ -57,7 +58,7 @@ npm run build
 npm run preview
 ```
 
-The Vite base is relative, so the same build works at a domain root (Vercel) or a repository path such as `/daily/` (GitHub Pages). The existing `.github/workflows/deploy.yml` publishes `dist/` to GitHub Pages on pushes to `main`.
+The Vite base is relative, so the same build works at a domain root (Vercel) or under a repository path. Deployment is handled by Vercel; GitHub Pages is not enabled for this repository.
 
 ## Data model
 
