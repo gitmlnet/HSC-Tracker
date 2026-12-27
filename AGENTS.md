@@ -9,7 +9,7 @@ that links every project together.
 | --- | --- | --- |
 | `main` | The shelf (`src/`, Vite + React) | Vercel project `hsc-studies` |
 | `tracker` | HSC Planner, a weekly-first planner PWA | Vercel project `hsc-tracker` |
-| `BDMO` | BDMO practice material | — |
+| `BDMO` | BDMO papers: PDFs under `papers/<year>/`, described in its README | — |
 
 Keep project code out of `main` and shelf code out of project branches.
 
@@ -17,6 +17,14 @@ Keep project code out of `main` and shelf code out of project branches.
 on 2026-12-27 and deleted: `arena/06ece2f2-hsc-tracker` (a rewrite of the
 planner, 24 commits) and `pwa/install-invitation` (the same 24 plus 3 more, so it
 was a strict superset). `tracker` now carries the union.
+
+`study-hub` was deleted the same day: it held the first `hub/` attempt plus the
+pre-rewrite planner, and every file in it was an older copy of something `main`
+or `tracker` now has. Restore with
+`git push origin 5d2682d:refs/heads/study-hub` if that snapshot is ever wanted.
+
+`BDMO` holds documents only. It has no `package.json` on purpose: its pushes are
+skipped by both projects' ignored build steps, so nothing tries to build it.
 
 ## Commands (on `main`)
 
@@ -70,6 +78,16 @@ Things the API taught us:
 - TypeScript 7 removed `baseUrl`; the `@/*` alias is declared with `paths`
   alone.
 - Icons are `lucide-react`; the quick switcher is `cmdk` inside a Radix dialog.
+
+## Assets
+
+- Icons follow one pattern in both apps: an SVG source plus PNGs rendered from
+  it with Chromium (`192`, `512`, and a padded maskable variant). Only the padded
+  file is declared `maskable`; the edge-to-edge artwork is `any`.
+- Regenerate rather than hand-edit PNGs. The planner's first PNG icons were
+  truncated PNG streams that Chrome rendered anyway but strict decoders rejected.
+- The planner's service worker precaches the icons, so any icon or shell change
+  needs a `VERSION` bump in `public/sw.js` to reach installed clients.
 
 ## Constraints
 

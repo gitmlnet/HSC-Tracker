@@ -15,7 +15,7 @@ light and a project can be rewritten without disturbing anything else.
 | --- | --- | --- |
 | `main` | The shelf: a single static page that indexes every project | `hsc-studies` |
 | `tracker` | HSC Planner: weekly-first study planner PWA | `hsc-tracker` |
-| `BDMO` | BDMO practice material | — |
+| `BDMO` | BDMO papers, as PDFs under `papers/<year>/` | — |
 
 A branch is the unit of work. `main` never holds application code for an
 individual project: it holds the shelf, which is intentionally small and
