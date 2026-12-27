@@ -1,96 +1,122 @@
-# HSC Study Tracker
+# study-hub
 
-An offline-first, mobile-friendly Bangladesh HSC study tracker and planner. It replaces a paper study-time log with fast digital entry, structured syllabus selection, planning, progress tracking, history, backup/restore, analytics, and browser reminders.
+One repository for every HSC study project. `main` holds the shelf that links
+them together; every project lives on its own branch, so the repository stays
+light and a project can be rewritten without disturbing anything else.
 
-## Features
+| What | Where |
+| --- | --- |
+| Shelf (this branch) | https://hsc-studies.vercel.app |
+| HSC Planner | https://hsc-tracker.vercel.app · branch `tracker` |
 
-- Daily study log: date, subject, paper, chapter, start/end time, automatic duration, optional topic.
-- Searchable dependent syllabus pickers for Physics, Chemistry, Biology, and Higher Mathematics, with separate 1st/2nd Papers.
-- Planning: date + structured syllabus target + free-text topic + progress + reminder.
-- Planning ↔ Daily Log linking by **date + subject + paper + chapter**; topic text never needs to match.
-- Progress controls at 0/25/50/75/100%; 100% is shown as completed.
-- Dashboard, study history with filters/sorting, subject-time analytics, edit/delete flows.
-- IndexedDB persistence with a small localStorage fallback.
-- JSON backup/restore and CSV study-history export.
-- Light/dark theme.
-- Installable PWA with standalone display, app icons, browser install prompt, versioned offline app-shell caching and update checks.\n- The app shell and its built JavaScript/CSS are cached after the first successful online load; study records continue to use the existing browser database.
-- Responsive mobile/tablet/desktop layouts and accessible native form controls plus keyboard-focusable searchable pickers.
+## Branch model
 
-## Technology
+| Branch | Contents | Vercel project |
+| --- | --- | --- |
+| `main` | The shelf: a single static page that indexes every project | `hsc-studies` |
+| `tracker` | HSC Planner (offline-first study planner PWA) | `hsc-tracker` |
+| `BDMO` | BDMO practice material | — |
+| `pwa/install-invitation` | PWA install prompt experiment | — |
 
-React 19, TypeScript 7, Vite 8, Lucide React. No application backend is required.
-
-The current package versions were pinned after checking their published npm versions in September 2026.
-
-## Local development
-
-Requires a current Node.js release compatible with Vite 8.
+A branch is the unit of work. `main` never holds application code for an
+individual project: it holds the shelf, which is intentionally small and
+data-driven. Switching branch is switching project.
 
 ```bash
+git switch tracker      # work on the planner
+git switch main         # work on the shelf
+```
+
+## The shelf
+
+A single page listing each project as a row on a shelf. Opening a row sends you
+to that project in a new tab, so a tool can be redeployed or renamed without
+touching this repository.
+
+- **Stack:** Vite, React 19, TypeScript.
+- **UI:** Tailwind CSS v4 with [shadcn/ui](https://ui.shadcn.com) primitives
+  (Radix UI + `cmdk`). Components live in `src/components/ui` and are owned by
+  this repository — edit them freely.
+- **Design system:** `src/styles.css` holds the palette, typography and layout
+  rules, scoped to the `components` layer, so a shadcn utility always wins over
+  a base rule without `!important`. `src/index.css` maps the shadcn tokens
+  (`--background`, `--primary`, `--border`, …) onto that palette, in both
+  light and dark themes.
+- **Search:** the inline field filters the shelf; `⌘K` / `Ctrl+K` opens the
+  quick switcher, built on `cmdk` inside a Radix dialog.
+
+### Adding a project
+
+1. Open `src/data/projects.ts`.
+2. Add one entry to `projects`:
+
+```ts
+{
+  id: "chemistry-lab",
+  name: "Chemistry Lab",
+  tagline: "One sentence on what the tool does and who it is for.",
+  href: "https://example.vercel.app",
+  category: "practice",           // notes | planning | practice
+  tags: ["Organic", "Equations"], // shown as small caps under the tagline
+  icon: FlaskConical,             // any lucide-react icon
+  accent: "#8a5cc0",              // tints the row's icon and index
+  access: "open",                 // open | signin
+}
+```
+
+Categories, counts and search results update themselves.
+
+### Local development
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # type-check + production build
+npm run preview  # serve the build locally
+```
+
+## HSC Planner (`tracker`)
+
+The original project of this repository: an offline-first planner and study log
+for the Bangladesh HSC syllabus — syllabus pickers for Physics, Chemistry,
+Biology and Higher Mathematics, planning, progress, analytics, JSON backup and
+an installable PWA shell.
+
+```bash
+git switch tracker
 npm install
 npm run dev
 ```
 
-For a production build:
+It deploys to the `hsc-tracker` Vercel project, which also answers on
+`hsc-study-planner-nine.vercel.app`. Both hostnames are the same deployment.
 
-```bash
-npm run build
-npm run preview
-```
+## Deployment
 
-The Vite base is relative, so the same build works at the local root or at a GitHub Pages repository path such as `/daily/`.
+| Vercel project | Branch | Root directory | Serves |
+| --- | --- | --- | --- |
+| `hsc-studies` | `main` | repository root | `hsc-studies.vercel.app` |
+| `hsc-tracker` | `tracker` | repository root | `hsc-tracker.vercel.app`, `hsc-study-planner-nine.vercel.app` |
 
-## GitHub Pages
+Pushes to `main` build the shelf only. The planner builds from its own branch,
+so shelf commits never redeploy it.
 
-A workflow is included at `.github/workflows/deploy.yml`.
-
-1. In the repository, open **Settings → Pages**.
-2. Select **GitHub Actions** as the source if GitHub has not already configured it.
-3. Push to `main`; the workflow installs dependencies, runs the production build and publishes `dist/`.
-
-Expected project URL:
-
-`https://<username>.github.io/daily/`
-
-## Data storage and privacy
-
-Core records are stored locally in the browser using IndexedDB. The application does not send study records to a backend or third-party analytics service. Clearing browser/site data can remove the local database, so regular JSON backups are recommended.
-
-## Backup / restore
-
-Use **Settings → Backup & restore** to export JSON. Import validates the backup shape and record fields before replacing or merging local data. Study history can also be exported as CSV.
-
-## Notifications
-
-Reminder settings are stored with each plan. The app requests browser Notification permission and checks due reminders while the app is running in the active browser/PWA context.
-
-An ordinary static web application cannot guarantee arbitrary notification delivery after every browser/device has been fully terminated, and mobile browser behavior varies. The UI therefore does not claim guaranteed background delivery. The hourly option means hourly reminders **while the app can run the reminder check**.
-
-## Architecture
+## Repository layout
 
 ```
+index.html            shelf entry point
 src/
-  components/      reusable fields and UI
-  data/            centralized HSC syllabus
-  lib/             persistence and backup logic
-  pages/           dashboard, log, planning, history, progress, settings
-  App.tsx          app shell/navigation/reminder coordinator
+  App.tsx             page composition
+  components/         Header, Hero, ToolRow, CommandPalette, Footer
+  components/ui/      shadcn/ui primitives (button, badge, dialog, command, …)
+  data/projects.ts    the index of every project
+  lib/                search, theme and recents helpers
+  index.css           Tailwind entry + shadcn token mapping
+  styles.css          shelf design system
+public/               manifest and icons
 ```
 
-The syllabus is ID-based so session/plan records do not duplicate chapter strings unnecessarily.
+## Not in this repository
 
-## Syllabus sources
-
-The centralized syllabus was built against the Bangladesh National Curriculum and Textbook Board (NCTB) higher-secondary curriculum/syllabus resources and cross-checked against Bangladesh HSC textbook-aligned chapter lists. The primary official references are:
-
-- NCTB: [Higher Secondary Curriculum](https://nctb.gov.bd/site/files/e977a7e5-be01-4c42-99ac-bc966d334ae7/%E0%A6%89%E0%A6%9A%E0%A7%8D%E0%A6%9A-%E0%A6%AE%E0%A6%BE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%AE%E0%A6%BF%E0%A6%95)
-- NCTB: [SSC & HSC syllabus page](https://nctb.gov.bd/site/page/9a90c854-ce5f-4d77-9915-1ecd0953079d/SSC-%26-HSC-Syllabus)
-- NCTB: [2024–25 higher-secondary textbook list](https://nctb.gov.bd/pages/static-pages/6922dbf9933eb65569e0dc01)
-
-When NCTB publishes a revised curriculum, update only `src/data/syllabus.ts`; the UI and data model consume the centralized IDs.
-
-## Notes
-
-No fake study records are seeded on startup. A student starts with an empty local workspace.
-
-Because this repository is private, GitHub Pages availability also depends on the repository/account Pages permissions and settings.
+[LEXORA](https://lexora-jet.vercel.app) is a separate project with its own
+repository and Vercel configuration. Nothing here reads, writes or deploys it.

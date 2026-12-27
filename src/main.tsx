@@ -1,13 +1,16 @@
-import React from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./styles.css";
-import { registerSW } from "./registerSW";
 import App from "./App";
+import "./index.css";
 
-registerSW();
+const root = document.getElementById("root");
 
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
+if (!root) {
+  throw new Error("Root element not found");
+}
+
+createRoot(root).render(
+  <StrictMode>
     <App />
-  </React.StrictMode>
+  </StrictMode>,
 );

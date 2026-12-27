@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* shadcn/ui tokens mapped onto the shelf palette (see styles.css) */
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: var(--paper-raise);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--paper-raise);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--forest);
+  --color-primary-foreground: var(--on-forest);
+  --color-secondary: var(--wash);
+  --color-secondary-foreground: var(--forest-strong);
+  --color-muted: var(--line-soft);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--wash);
+  --color-accent-foreground: var(--forest-strong);
+  --color-destructive: #a6371f;
+  --color-destructive-foreground: #fdf6ec;
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--forest);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 5px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+:root {
+  --on-forest: #f7f3e8;
+}
+
+[data-theme="dark"] {
+  --on-forest: #0b110e;
+}
+
+/* the quick switcher sits on paper, not on a generic popover */
+[data-slot="command-dialog"] {
+  background:
+    radial-gradient(30rem 16rem at 90% -20%, color-mix(in oklab, var(--forest) 10%, transparent), transparent 70%),
+    var(--paper-raise);
+}

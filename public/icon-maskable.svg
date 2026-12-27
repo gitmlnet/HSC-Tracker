@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Study Hub">
+  <rect width="64" height="64" fill="#1E4A3B"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" fill="#F2EDE1">S</text>
+  <rect x="22" y="49" width="20" height="2.5" rx="1.25" fill="#C9A227"/>
+</svg>
