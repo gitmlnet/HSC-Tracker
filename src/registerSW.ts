@@ -1,6 +1,6 @@
 // Keep this in sync with public/sw.js so visits on older worker URLs can
 // trigger an immediate, cache-busted update to the current offline shell.
-const SW_VERSION = "v8";
+const SW_VERSION = "v9";
 
 export function registerSW() {
   if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
