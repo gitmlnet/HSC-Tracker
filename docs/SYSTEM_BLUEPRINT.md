@@ -118,7 +118,7 @@ Sat        Sun        Mon        Tue        Wed        Thu        Fri
 - Premium design pass: subject colour coding, soft depth, compact one-line rows, ring progress, subtle motion (120–200 ms), skeleton loading, optimistic updates, undo toasts, fully responsive down to 360 px, reduced-motion and keyboard support.
 - Honest notifications: per-target reminders and a daily digest while the app is active, quiet hours, clear note about browser limitations; no promises the platform cannot keep.
 - Backup v2 (JSON with settings, targets, revisions), CSV export, import validation, "export reminder" before clearing data.
-- PWA install, versioned offline cache, update check; deploy through the existing GitHub Pages workflow or the connected Vercel project.
+- PWA install, versioned offline cache, update check; deploy from the `tracker` branch through the connected Vercel project.
 
 ---
 
@@ -228,6 +228,6 @@ Migration runs once on load: v1 `plans` → `targets`, sessions matched to a tar
 - **G2 — Speed:** done. Today command center, one-tap wall-clock timer with pause/partial/finish, natural-language quick capture, `Ctrl/Cmd + K` palette, `N` shortcut, undo toasts.
 - **G3 — Planner:** done. Saturday–Friday board, full-screen Fast plan, guided target editor, optional drag between days, carry-forward, weekly review.
 - **G4 — Intelligence:** partially done. Coverage, subject distribution, 8-week trend and consistency heatmap are in Insights; the spaced revision queue, mastery map and weak-topic engine are still to build.
-- **G5 — Polish & ship:** done to a high standard. Responsive premium UI with platform-native typography, subject colour coding, touch-sized controls, accessible dialogs, motion with reduced-motion support, contrast-checked tokens, PWA install prompt + fallback guide, notification digest, v2 backup with undo. Vercel alias is live; GitHub Pages workflow is ready but Pages must be enabled in repository settings. See `docs/QA_CHECKLIST.md`.
+- **G5 — Polish & ship:** done to a high standard. Responsive premium UI with platform-native typography, subject colour coding, touch-sized controls, accessible dialogs, motion with reduced-motion support, contrast-checked tokens, PWA install prompt + fallback guide, notification digest, v2 backup with undo. Both Vercel aliases are live; the old Pages workflow was removed. See `docs/QA_CHECKLIST.md`.
 
 Verified with a production build plus scripted browser-DOM flows: setup → template → quick add → timer finish → history → insights, and a v1 data migration check.

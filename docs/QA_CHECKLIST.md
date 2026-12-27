@@ -58,4 +58,4 @@ Verification performed on this branch. Every item below was checked against the 
 
 - Browser notifications are checked while the app is open; a static PWA cannot guarantee delivery after the browser is closed.
 - Native install UX is browser/platform controlled: Chromium can offer `beforeinstallprompt`; iOS uses Safari Share → Add to Home Screen. If a browser offers only “Create shortcut”, the app no longer describes that as installation and instead shows readiness checks and actionable browser guidance. Native OS installation itself cannot be automated from this headless test environment.
-- GitHub Pages must be enabled in repository settings before its workflow can publish.
+- Deployment is Vercel only: pushing `tracker` publishes, and both projects skip every other ref through their ignored build steps.

@@ -46,6 +46,7 @@ npm run preview
 
 ## GitHub Pages
 
-Not enabled, and not needed. `.github/workflows/deploy.yml` targets pushes to
-`main`, which no longer holds this app; leaving Pages off keeps one deployment
-target instead of two. `https://gitmlnet.github.io/HSC-Tracker/` returns 404.
+Not enabled, and not needed. The Pages workflow that targeted pushes to `main`
+was deleted on 2026-12-27: `main` holds the shelf, not this app. Vercel is the
+single deployment target, and `https://gitmlnet.github.io/HSC-Tracker/` returns
+404.

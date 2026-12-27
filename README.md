@@ -58,7 +58,7 @@ npm run build
 npm run preview
 ```
 
-The Vite base is relative, so the same build works at a domain root (Vercel) or under a repository path. Deployment is handled by Vercel; GitHub Pages is not enabled for this repository.
+The Vite base is relative, so the same build also works under a repository path. Deployment is handled by Vercel only.
 
 ## Data model
 
@@ -81,7 +81,7 @@ src/
   App.tsx      shell, navigation, timer, notifications, toasts
 docs/
   SYSTEM_BLUEPRINT.md  full product and architecture plan
-  DEPLOYMENT.md        Vercel and GitHub Pages setup
+  DEPLOYMENT.md        Vercel deployment notes
   QA_CHECKLIST.md      verified production checks
   QUALITY_STANDARD.md  permanent project-wide quality bar and completion gate
   USER_GUIDE.md        complete written manual for every feature
