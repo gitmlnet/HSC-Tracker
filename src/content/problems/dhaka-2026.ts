@@ -123,4 +123,827 @@ export const dhaka2026: Problem[] = [
     },
     verified: true,
   },
+{
+  "id": "dhaka-hs-2",
+  "year": 2026,
+  "roundId": "dhaka",
+  "problemNo": 2,
+  "category": "Higher Secondary",
+  "difficulty": 4,
+  "minutes": 15,
+  "topics": [
+    "combinatorics"
+  ],
+  "statement": {
+    "en": "A $2025\\times2025$ grid has each cell coloured black or white. A colouring is called balanced if, for every rectangular sub-grid of size $a\\times b$ (with $1\\le a,b\\le 2025$), the difference between the number of black cells and white cells in it is at most $1$. How many different balanced colourings are possible?",
+    "bn": "একটি $2025\\times2025$ গ্রিডের প্রতিটি ঘর কালো বা সাদা রঙ করা হয়। একটি রঙকরণকে সমতাবদ্ধ (balanced) বলা হবে যদি প্রতিটি $a\\times b$ আয়তাকার উপগ্রিডের ($1\\le a,b\\le 2025$) জন্য এতে কালো ও সাদা ঘরের সংখ্যার পার্থক্য সর্বোচ্চ $1$ হয়। কতটি ভিন্ন সমতাবদ্ধ রঙকরণ সম্ভব?"
+  },
+  "answer": {
+    "value": "2",
+    "note": {
+      "en": "Only the two checkerboard colourings are balanced.",
+      "bn": "কেবল দুটি দাবাবোর্ড-ধরনের রঙকরণ সমতাবদ্ধ।"
+    }
+  },
+  "concept": {
+    "title": {
+      "en": "Tiny rectangles pin the whole grid",
+      "bn": "ছোট আয়তক্ষেত্রই পুরো গ্রিড নির্ধারণ করে"
+    },
+    "intro": {
+      "en": "The condition must hold for every rectangle, including the smallest, $1\\times2$ and $2\\times1$. A two-cell rectangle is balanced (difference at most $1$) only if its two cells differ in colour. Applied along every row and column, this forces the whole grid to alternate.",
+      "bn": "শর্তটি প্রতিটি আয়তক্ষেত্রের জন্য, এমনকি ক্ষুদ্রতম $1\\times2$ ও $2\\times1$-এর জন্যও মানতে হবে। দুই ঘরের আয়তক্ষেত্র সমতাবদ্ধ (পার্থক্য সর্বোচ্চ $1$) হয় কেবল যদি এর দুই ঘরের রং আলাদা হয়। প্রতিটি সারি ও কলাম বরাবর প্রয়োগ করলে পুরো গ্রিড পর্যায়ক্রমে সাজতে বাধ্য হয়।"
+    },
+    "points": [
+      {
+        "en": "A $1\\times2$ or $2\\times1$ rectangle has 2 cells; difference at most 1 forces one black and one white.",
+        "bn": "$1\\times2$ বা $2\\times1$ আয়তক্ষেত্রে 2টি ঘর; পার্থক্য সর্বোচ্চ 1 হলে এক কালো এক সাদা হতে বাধ্য।"
+      },
+      {
+        "en": "Hence every two horizontally or vertically adjacent cells differ in colour.",
+        "bn": "তাই অনুভূমিক বা উল্লম্বভাবে পাশাপাশি প্রতিটি দুই ঘরের রং আলাদা।"
+      },
+      {
+        "en": "A grid where every neighbour differs is a checkerboard, fixed once one cell's colour is chosen.",
+        "bn": "যে গ্রিডে প্রতিটি প্রতিবেশী আলাদা তা দাবাবোর্ড; একটি ঘরের রং ঠिक হলে পুরোটা নির্ধারিত।"
+      }
+    ],
+    "example": {
+      "en": "On a $2\\times2$ board a colouring with two equal adjacent cells fails that $1\\times2$ rectangle, so only the two chessboards survive.",
+      "bn": "$2\\times2$ বোর্ডে দুই পাশাপাশি সমান রঙের ঘর থাকলে সেই $1\\times2$ আয়তক্ষেত্রে ব্যর্থ, তাই কেবল দুটি দাবাবোর্ড টিকে থাকে।"
+    }
+  },
+  "hints": [
+    {
+      "en": "Look at the smallest allowed rectangles: $1\\times2$ and $2\\times1$.",
+      "bn": "ক্ষুদ্রতম অনুমোদিত আয়তক্ষেত্র দেখো: $1\\times2$ ও $2\\times1$।"
+    },
+    {
+      "en": "Two cells with black–white difference at most 1 must have different colours.",
+      "bn": "কালো–সাদা পার্থক্য সর্বোচ্চ 1 হলে দুই ঘরের রং অবশ্যই আলাদা।"
+    },
+    {
+      "en": "So all adjacent cells differ — which colourings have that property?",
+      "bn": "তাই সব পাশাপাশি ঘর আলাদা — কোন রঙকরণে এই ধর্ম আছে?"
+    },
+    {
+      "en": "Checkerboards; count how many there are.",
+      "bn": "দাবাবোর্ড; কতটি তা গোনো।"
+    }
+  ],
+  "solution": {
+    "steps": [
+      {
+        "title": {
+          "en": "Use the smallest rectangles",
+          "bn": "ক্ষুদ্রতম আয়তক্ষেত্র ব্যবহার"
+        },
+        "body": {
+          "en": "A $1\\times2$ (or $2\\times1$) sub-grid has two cells. If both were black the difference would be 2, so it must contain one black and one white. Thus adjacent cells always differ.",
+          "bn": "$1\\times2$ (বা $2\\times1$) উপগ্রিডে দুই ঘর। দুটোই কালো হলে পার্থক্য 2 হতো, তাই এক কালো এক সাদা থাকতে হবে। ফলে পাশাপাশি ঘর সর্বদা আলাদা।"
+        }
+      },
+      {
+        "title": {
+          "en": "Forced alternation",
+          "bn": "বাধ্যতামূলক পর্যায়ক্রম"
+        },
+        "body": {
+          "en": "Differing from every neighbour in both directions is exactly the checkerboard pattern.",
+          "bn": "দুই দিকেই প্রতিটি প্রতিবেশী থেকে আলাদা হওয়া ঠিক দাবাবোর্ড প্যাটার্ন।"
+        }
+      },
+      {
+        "title": {
+          "en": "Count",
+          "bn": "গোনো"
+        },
+        "body": {
+          "en": "A checkerboard is determined by one cell's colour, giving 2 colourings; both are balanced since any rectangle's counts differ by 0 or 1.",
+          "bn": "দাবাবোর্ড একটি ঘরের রং দিয়ে নির্ধারিত, ফলে 2টি রঙকরণ; দুটোই সমতাবদ্ধ, কারণ যেকোনো আয়তক্ষেত্রে গণনার পার্থক্য 0 বা 1।"
+        }
+      }
+    ],
+    "finalAnswer": {
+      "en": "2",
+      "bn": "2"
+    }
+  },
+  "pitfalls": [
+    {
+      "en": "Checking large rectangles but overlooking the $1\\times2$ constraint.",
+      "bn": "বড় আয়তক্ষেত্র দেখে $1\\times2$ শর্ত উপেক্ষা করা।"
+    },
+    {
+      "en": "Assuming corners can be chosen independently — adjacency links them.",
+      "bn": "কোণগুলো স্বাধীনভাবে বাছা যায় ধরে নেওয়া — পাশাপাশি সম্পর্কে তারা যুক্ত।"
+    }
+  ],
+  "transfer": {
+    "problem": {
+      "en": "How many colourings of a $1\\times2025$ strip make every $1\\times2$ sub-block balanced (one black, one white)?",
+      "bn": "$1\\times2025$ স্ট্রিপের কতটি রঙকরণে প্রতিটি $1\\times2$ উপব্লক সমতাবদ্ধ (এক কালো, এক সাদা)?"
+    },
+    "answer": {
+      "en": "2 (the two alternating strips)",
+      "bn": "2 (দুটি পর্যায়ক্রমিক স্ট্রিপ)"
+    }
+  },
+  "verified": true
+},
+{
+  "id": "dhaka-hs-3",
+  "year": 2026,
+  "roundId": "dhaka",
+  "problemNo": 3,
+  "category": "Higher Secondary",
+  "difficulty": 3,
+  "minutes": 14,
+  "topics": [
+    "number-theory",
+    "divisors"
+  ],
+  "statement": {
+    "en": "Let $\\tau(n)$ denote the number of positive divisors of $n$. Find the sum of all positive integers $n<400$ satisfying $\\sqrt{n}=\\tau(n)$.",
+    "bn": "$\\tau(n)$ দ্বারা $n$-এর ধনাত্মক উৎপাদকের সংখ্যা বোঝালে, $\\sqrt{n}=\\tau(n)$ মানে এমন সব ধনাত্মক পূর্ণসংখ্যা $n<400$-এর যোগফল নির্ণয় করো।"
+  },
+  "answer": {
+    "value": "10",
+    "note": {
+      "en": "Only $n=1$ and $n=9$; the sum is $1+9=10$. (Same problem as Chattogram HS-6.)",
+      "bn": "কেবল $n=1$ ও $n=9$; যোগফল $1+9=10$। (চট্টগ্রাম HS-6-এর মতোই।)"
+    }
+  },
+  "concept": {
+    "title": {
+      "en": "Divisor count meets a square root",
+      "bn": "উৎপাদক-সংখ্যা ও বর্গমূলের মিলন"
+    },
+    "intro": {
+      "en": "Because $\\tau(n)$ is a whole number, $\\sqrt n$ must be a whole number, so $n$ is a perfect square. That collapses the search to squares below 400.",
+      "bn": "যেহেতু $\\tau(n)$ অখণ্ড, $\\sqrt n$-ও অখণ্ড, তাই $n$ পূর্ণবর্গ। এতে অনুসন্ধান 400-এর নিচের বর্গে সীমিত হয়।"
+    },
+    "points": [
+      {
+        "en": "$n=m^2$, and the equation becomes $\\tau(m^2)=m$.",
+        "bn": "$n=m^2$, এবং সমীকরণ হয় $\\tau(m^2)=m$।"
+      },
+      {
+        "en": "If $n=\\prod p^{e}$ then $\\tau(n)=\\prod(e+1)$.",
+        "bn": "$n=\\prod p^{e}$ হলে $\\tau(n)=\\prod(e+1)$।"
+      },
+      {
+        "en": "$n<400\\Rightarrow m\\le19$, a short finite check.",
+        "bn": "$n<400\\Rightarrow m\\le19$, ছোট সসীম পরীক্ষা।"
+      }
+    ],
+    "example": {
+      "en": "$n=9=3^2$: $\\tau(9)=3=\\sqrt9$ ✓.",
+      "bn": "$n=9=3^2$: $\\tau(9)=3=\\sqrt9$ ✓।"
+    }
+  },
+  "hints": [
+    {
+      "en": "$\\sqrt n$ equals an integer, so what must $n$ be?",
+      "bn": "$\\sqrt n$ অখণ্ড সংখ্যা, তাই $n$ কী হতে হবে?"
+    },
+    {
+      "en": "Write $n=m^2$; the condition is $\\tau(m^2)=m$.",
+      "bn": "$n=m^2$ লেখো; শর্ত হলো $\\tau(m^2)=m$।"
+    },
+    {
+      "en": "Since $n<400$, $m\\le19$; test small $m$.",
+      "bn": "$n<400$ বলে $m\\le19$; ছোট $m$ পরীক্ষা করো।"
+    },
+    {
+      "en": "Only $m=1$ and $m=3$ work.",
+      "bn": "কেবল $m=1$ ও $m=3$ কাজ করে।"
+    }
+  ],
+  "solution": {
+    "steps": [
+      {
+        "title": {
+          "en": "Perfect square",
+          "bn": "পূর্ণবর্গ"
+        },
+        "body": {
+          "en": "$\\tau(n)$ is an integer, so $\\sqrt n$ is an integer; write $n=m^2$.",
+          "bn": "$\\tau(n)$ অখণ্ড, তাই $\\sqrt n$ অখণ্ড; লেখো $n=m^2$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Reformulate",
+          "bn": "পুনর্গঠন"
+        },
+        "body": {
+          "en": "We need $\\tau(m^2)=m$ with $m\\le19$.",
+          "bn": "দরকার $\\tau(m^2)=m$ যেখানে $m\\le19$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Check",
+          "bn": "পরীক্ষা"
+        },
+        "body": {
+          "en": "$m=1$: $\\tau(1)=1$ ✓; $m=3$: $\\tau(9)=3$ ✓; $m=2$: $\\tau(4)=3$, $m=4$: $\\tau(16)=5$, and for $m\\ge4$ $\\tau(m^2)$ stays below $m$.",
+          "bn": "$m=1$: $\\tau(1)=1$ ✓; $m=3$: $\\tau(9)=3$ ✓; $m=2$: $\\tau(4)=3$, $m=4$: $\\tau(16)=5$, এবং $m\\ge4$ হলে $\\tau(m^2)$, $m$-এর নিচেই থাকে।"
+        }
+      },
+      {
+        "title": {
+          "en": "Sum",
+          "bn": "যোগফল"
+        },
+        "body": {
+          "en": "$n\\in\\{1,9\\}$, so the sum is $10$.",
+          "bn": "$n\\in\\{1,9\\}$, তাই যোগফল $10$।"
+        }
+      }
+    ],
+    "finalAnswer": {
+      "en": "10",
+      "bn": "10"
+    }
+  },
+  "pitfalls": [
+    {
+      "en": "Forgetting $n=1$.",
+      "bn": "$n=1$ ভুলে যাওয়া।"
+    },
+    {
+      "en": "Not using the fact that $n$ must be a perfect square.",
+      "bn": "$n$ পূর্ণবর্গ — এই তথ্য ব্যবহার না করা।"
+    }
+  ],
+  "transfer": {
+    "problem": {
+      "en": "What is the smallest positive integer with exactly 5 divisors?",
+      "bn": "ঠিক 5টি ধনাত্মক উৎপাদক আছে এমন ক্ষুদ্রতম ধনাত্মক পূর্ণসংখ্যা কত?"
+    },
+    "answer": {
+      "en": "16 ($=2^4$)",
+      "bn": "16 ($=2^4$)"
+    }
+  },
+  "verified": true
+},
+{
+  "id": "dhaka-hs-4",
+  "year": 2026,
+  "roundId": "dhaka",
+  "problemNo": 4,
+  "category": "Higher Secondary",
+  "difficulty": 4,
+  "minutes": 16,
+  "topics": [
+    "number-theory",
+    "algebra"
+  ],
+  "statement": {
+    "en": "A 9-digit number $N$ is formed using each of $1,2,\\ldots,9$ exactly once in some order. Let $R$ be the reverse of $N$ and $F(N)=N+R$. Dividing $F(N)$ by $9$ gives quotient $Q$ and remainder $r$. Over all such $N$, find the maximum possible value of $Q-R$.",
+    "bn": "$1,2,\\ldots,9$ প্রতিটি অঙ্ক ঠিক একবার ব্যবহার করে একটি 9-অঙ্কের সংখ্যা $N$ গঠন করা হলো। $R$ হলো $N$-এর উল্টো সংখ্যা এবং $F(N)=N+R$। $F(N)$-কে $9$ দিয়ে ভাগ করলে ভাগফল $Q$ ও ভাগশেষ $r$ হয়। সব সম্ভাব্য $N$-এর মধ্যে $(Q-R)$-এর সর্বোচ্চ মান নির্ণয় করো।"
+  },
+  "answer": {
+    "value": "1",
+    "note": {
+      "en": "Maximum at $N=987654321$, where $Q=123456790$ and $R=123456789$, so $Q-R=1$.",
+      "bn": "সর্বোচ্চ $N=987654321$-এ, যেখানে $Q=123456790$ ও $R=123456789$, তাই $Q-R=1$।"
+    }
+  },
+  "concept": {
+    "title": {
+      "en": "Place-value weights and the rearrangement inequality",
+      "bn": "স্থানীয় মানের ভার ও পুনর্বিন্যাস অসমতা"
+    },
+    "intro": {
+      "en": "Both $N$ and $R$ use the digits $1,\\ldots,9$, so each has digit sum 45. Hence $F=N+R$ is divisible by 9 and $r=0$. Then $Q-R=(N-8R)/9$, so we must maximise a weighted sum of the digits - the rearrangement inequality tells us how.",
+      "bn": "$N$ ও $R$ উভয়েই $1,\\ldots,9$ অঙ্ক ব্যবহার করে, তাই প্রতিটির অঙ্কসমষ্টি 45। তাই $F=N+R$, 9 দ্বারা বিভাজ্য এবং $r=0$। তখন $Q-R=(N-8R)/9$, অর্থাৎ অঙ্কগুলোর একটি ভারযুক্ত যোগফল সর্বোচ্চ করতে হবে - পুনর্বিন্যাস অসমতা পথ দেখায়।"
+    },
+    "points": [
+      {
+        "en": "Digit sum 45 $\\Rightarrow$ $N\\equiv R\\equiv0\\pmod9$ $\\Rightarrow$ $F\\equiv0$, so $r=0$ and $Q=F/9$.",
+        "bn": "অঙ্কসমষ্টি 45 $\\Rightarrow$ $N\\equiv R\\equiv0\\pmod9$ $\\Rightarrow$ $F\\equiv0$, তাই $r=0$ ও $Q=F/9$।"
+      },
+      {
+        "en": "$Q-R=\\dfrac{N+R}{9}-R=\\dfrac{N-8R}{9}$.",
+        "bn": "$Q-R=\\dfrac{N+R}{9}-R=\\dfrac{N-8R}{9}$।"
+      },
+      {
+        "en": "$N-8R=\\sum_i d_i\\,(10^{8-i}-8\\cdot10^{i})$; the weights strictly decrease with position, so put the largest digits first.",
+        "bn": "$N-8R=\\sum_i d_i\\,(10^{8-i}-8\\cdot10^{i})$; ভার অবস্থানের সাথে কঠোরভাবে কমে, তাই বড় অঙ্ক আগে বসাও।"
+      }
+    ],
+    "example": {
+      "en": "For $N=987654321$: $R=123456789$, $F=1111111110$, $Q=123456790$, and $Q-R=1$.",
+      "bn": "$N=987654321$-এর জন্য: $R=123456789$, $F=1111111110$, $Q=123456790$, এবং $Q-R=1$।"
+    }
+  },
+  "hints": [
+    {
+      "en": "Show $F(N)$ is always divisible by 9 (use digit sums).",
+      "bn": "দেখাও $F(N)$ সর্বদা 9 দ্বারা বিভাজ্য (অঙ্কসমষ্টি ব্যবহার করো)।"
+    },
+    {
+      "en": "With $r=0$, express $Q-R$ in terms of $N$ and $R$.",
+      "bn": "$r=0$ ধরে $Q-R$-কে $N$ ও $R$-এর মাধ্যমে প্রকাশ করো।"
+    },
+    {
+      "en": "Write $N-8R$ as a weighted sum of the digits.",
+      "bn": "$N-8R$-কে অঙ্কগুলোর ভারযুক্ত যোগফল হিসেবে লেখো।"
+    },
+    {
+      "en": "Rearrange: assign the biggest digits to the biggest weights.",
+      "bn": "পুনর্বিন্যাস: সবচেয়ে বড় অঙ্ক সবচেয়ে বড় ফলে বসাও।"
+    }
+  ],
+  "solution": {
+    "steps": [
+      {
+        "title": {
+          "en": "Divisibility by 9",
+          "bn": "9 দ্বারা বিভাজ্যতা"
+        },
+        "body": {
+          "en": "Digit sums of $N$ and $R$ are both $45\\equiv0$, so $N+R\\equiv0\\pmod9$; hence $r=0$ and $Q=(N+R)/9$.",
+          "bn": "$N$ ও $R$-এর অঙ্কসমষ্টি দুটোই $45\\equiv0$, তাই $N+R\\equiv0\\pmod9$; ফলে $r=0$ ও $Q=(N+R)/9$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Reduce the target",
+          "bn": "লক্ষ্য সরল করো"
+        },
+        "body": {
+          "en": "$Q-R=(N+R)/9-R=(N-8R)/9$, so maximise $N-8R$.",
+          "bn": "$Q-R=(N+R)/9-R=(N-8R)/9$, তাই $N-8R$ সর্বোচ্চ করো।"
+        }
+      },
+      {
+        "title": {
+          "en": "Weighted sum",
+          "bn": "ভারযুক্ত যোগফল"
+        },
+        "body": {
+          "en": "$N-8R=\\sum_i d_i\\,(10^{8-i}-8\\cdot10^{i})$; the coefficients decrease with $i$, so by rearrangement the maximum puts digits in decreasing order: $N=987654321$.",
+          "bn": "$N-8R=\\sum_i d_i\\,(10^{8-i}-8\\cdot10^{i})$; সহগ $i$-এর সাথে কমে, তাই পুনর্বিন্যাসে সর্বোচ্চ হয় অঙ্ক অবরোহ ক্রমে: $N=987654321$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Evaluate",
+          "bn": "মান নির্ণয়"
+        },
+        "body": {
+          "en": "Then $Q-R=1$, the maximum.",
+          "bn": "তখন $Q-R=1$, যা সর্বোচ্চ।"
+        }
+      }
+    ],
+    "finalAnswer": {
+      "en": "1",
+      "bn": "1"
+    }
+  },
+  "pitfalls": [
+    {
+      "en": "Assuming $r\\neq0$; here $r=0$ always.",
+      "bn": "$r\\neq0$ ধরে নেওয়া; এখানে $r$ সর্বদা $0$।"
+    },
+    {
+      "en": "Forgetting the $-8R$ term or mis-ordering the digits.",
+      "bn": "$-8R$ পদ ভুলে যাওয়া বা অঙ্কের ক্রম ভুল করা।"
+    }
+  ],
+  "transfer": {
+    "problem": {
+      "en": "Among permutations of $1,\\ldots,9$, find the maximum of $(N-R)/9$.",
+      "bn": "$1,\\ldots,9$-এর বিন্যাসের মধ্যে $(N-R)/9$-এর সর্বোচ্চ মান নির্ণয় করো।"
+    },
+    "answer": {
+      "en": "$96021948$ (at $N=987654321$)",
+      "bn": "$96021948$ ($N=987654321$-এ)"
+    }
+  },
+  "verified": true
+},
+{
+  "id": "dhaka-hs-6",
+  "year": 2026,
+  "roundId": "dhaka",
+  "problemNo": 6,
+  "category": "Higher Secondary",
+  "difficulty": 5,
+  "minutes": 20,
+  "topics": [
+    "geometry",
+    "angle-chasing"
+  ],
+  "statement": {
+    "en": "$\\triangle ABC$ is cyclic with $BC=3$. On the extension of $BC$ there is a point $D$ such that $\\angle CAD=80^\\circ$ and $\\angle ADC=40^\\circ$. A point $E$ on $AD$ satisfies $AC=DE$ and $\\angle CBE=20^\\circ$. If $R$ is the circumradius of $\\triangle ABC$, find $R^3$.",
+    "bn": "$\\triangle ABC$ বৃত্তস্থ এবং $BC=3$। $BC$-এর বর্ধিতাংশে $D$ এমন একটি বিন্দু যেন $\\angle CAD=80^\\circ$ ও $\\angle ADC=40^\\circ$। $AD$-এর উপর $E$ এমন একটি বিন্দু যেন $AC=DE$ এবং $\\angle CBE=20^\\circ$। $\\triangle ABC$-এর পরিব্যাসার্ধ $R$ হলে $R^3$ নির্ণয় করো।"
+  },
+  "answer": {
+    "value": "27",
+    "note": {
+      "en": "The chase gives $\\angle BAC=30^\\circ$, so $R=BC/(2\\sin30^\\circ)=3$ and $R^3=27$.",
+      "bn": "কোণ-শিকারে $\\angle BAC=30^\\circ$, তাই $R=BC/(2\\sin30^\\circ)=3$ এবং $R^3=27$।"
+    }
+  },
+  "concept": {
+    "title": {
+      "en": "From an angle chase to the circumradius",
+      "bn": "কোণ-শিকার থেকে পরিব্যাসার্ধ"
+    },
+    "intro": {
+      "en": "The circumradius obeys the extended sine rule $R=\\dfrac{a}{2\\sin A}$. So once an angle of $ABC$ and its opposite side are known, $R$ follows at once. The real work is a Langley-type angle chase to pin down $\\angle BAC$.",
+      "bn": "পরিব্যাসার্ধ বিস্তৃত সাইন সূত্র $R=\\dfrac{a}{2\\sin A}$ মানে। তাই $ABC$-এর একটি কোণ ও তার বিপরীত বাহু জানা থাকলে $R$ সঙ্গে সঙ্গে পাওয়া যায়। আসল কাজ হলো ল্যাংলি-ধরনের কোণ-শিকার করে $\\angle BAC$ নির্ধারণ।"
+    },
+    "points": [
+      {
+        "en": "Extended sine rule: $R=\\dfrac{BC}{2\\sin\\angle BAC}$.",
+        "bn": "বিস্তৃত সাইন সূত্র: $R=\\dfrac{BC}{2\\sin\\angle BAC}$।"
+      },
+      {
+        "en": "In $\\triangle ACD$, $\\angle ACD=180^\\circ-80^\\circ-40^\\circ=60^\\circ$; since $B,C,D$ are collinear, $\\angle ACB=120^\\circ$.",
+        "bn": "$\\triangle ACD$-এ $\\angle ACD=180^\\circ-80^\\circ-40^\\circ=60^\\circ$; $B,C,D$ সমরেখ বলে $\\angle ACB=120^\\circ$।"
+      },
+      {
+        "en": "The data $\\angle CBE=20^\\circ$ with $AC=DE$ is a Langley configuration; it forces $\\angle BAC=30^\\circ$.",
+        "bn": "$\\angle CBE=20^\\circ$ ও $AC=DE$ সংবলিত তথ্য একটি ল্যাংলি বিন্যাস; এটি $\\angle BAC=30^\\circ$ হতে বাধ্য করে।"
+      }
+    ],
+    "example": {
+      "en": "If $\\angle BAC=30^\\circ$ and $BC=3$, then $R=\\dfrac{3}{2\\cdot\\tfrac12}=3$.",
+      "bn": "$\\angle BAC=30^\\circ$ ও $BC=3$ হলে $R=\\dfrac{3}{2\\cdot\\tfrac12}=3$।"
+    }
+  },
+  "hints": [
+    {
+      "en": "Find $\\angle ACD$ in $\\triangle ACD$, then $\\angle ACB$ using the straight line $BCD$.",
+      "bn": "$\\triangle ACD$-এ $\\angle ACD$ বের করো, তারপর সমরেখা $BCD$ ব্যবহার করে $\\angle ACB$।"
+    },
+    {
+      "en": "$\\angle ACD=60^\\circ$, so $\\angle ACB=120^\\circ$.",
+      "bn": "$\\angle ACD=60^\\circ$, তাই $\\angle ACB=120^\\circ$।"
+    },
+    {
+      "en": "Use the $20^\\circ$ angle with $AC=DE$: this classic chase gives $\\angle BAC=30^\\circ$.",
+      "bn": "$AC=DE$ সহ $20^\\circ$ কোণ ব্যবহার করো: এই চিরাচরিত শিকারে $\\angle BAC=30^\\circ$।"
+    },
+    {
+      "en": "Apply $R=\\dfrac{BC}{2\\sin\\angle BAC}$ with $BC=3$ and $\\angle BAC=30^\\circ$.",
+      "bn": "$BC=3$ ও $\\angle BAC=30^\\circ$ নিয়ে $R=\\dfrac{BC}{2\\sin\\angle BAC}$ প্রয়োগ করো।"
+    }
+  ],
+  "solution": {
+    "steps": [
+      {
+        "title": {
+          "en": "Angle at C",
+          "bn": "C-তে কোণ"
+        },
+        "body": {
+          "en": "In $\\triangle ACD$: $\\angle ACD=180^\\circ-80^\\circ-40^\\circ=60^\\circ$. As $B,C,D$ are collinear with $D$ beyond $C$, $\\angle ACB=180^\\circ-60^\\circ=120^\\circ$.",
+          "bn": "$\\triangle ACD$-এ: $\\angle ACD=180^\\circ-80^\\circ-40^\\circ=60^\\circ$। $B,C,D$ সমরেখ ও $D$, $C$-এর পরে হওয়ায় $\\angle ACB=180^\\circ-60^\\circ=120^\\circ$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Langley chase",
+          "bn": "ল্যাংলি শিকার"
+        },
+        "body": {
+          "en": "With $E\\in AD$, $AC=DE$ and $\\angle CBE=20^\\circ$, the standard Langley angle chase yields $\\angle BAC=30^\\circ$; equivalently it is the unique angle for which $AC=DE$ and $\\angle CBE=20^\\circ$ hold together.",
+          "bn": "$E\\in AD$, $AC=DE$ ও $\\angle CBE=20^\\circ$ নিয়ে প্রমিত ল্যাংলি কোণ-শিকারে $\\angle BAC=30^\\circ$ পাওয়া যায়; অন্যভাবে, $AC=DE$ ও $\\angle CBE=20^\\circ$ একসাথে যে একমাত্র কোণে সম্ভব তা-ই $30^\\circ$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Circumradius",
+          "bn": "পরিব্যাসার্ধ"
+        },
+        "body": {
+          "en": "$R=\\dfrac{BC}{2\\sin\\angle BAC}=\\dfrac{3}{2\\sin30^\\circ}=\\dfrac{3}{1}=3$.",
+          "bn": "$R=\\dfrac{BC}{2\\sin\\angle BAC}=\\dfrac{3}{2\\sin30^\\circ}=\\dfrac{3}{1}=3$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Cube it",
+          "bn": "ঘন করো"
+        },
+        "body": {
+          "en": "$R^3=27$.",
+          "bn": "$R^3=27$।"
+        }
+      }
+    ],
+    "finalAnswer": {
+      "en": "$R^3=27$",
+      "bn": "$R^3=27$"
+    }
+  },
+  "pitfalls": [
+    {
+      "en": "Using $\\angle ACB=60^\\circ$ instead of $120^\\circ$ (that $60^\\circ$ is $\\angle ACD$).",
+      "bn": "$120^\\circ$-এর বদলে $\\angle ACB=60^\\circ$ ধরা ($60^\\circ$ আসলে $\\angle ACD$)।"
+    },
+    {
+      "en": "Mixing the sine rule: remember $R=\\dfrac{a}{2\\sin A}$, not $\\dfrac{a}{\\sin A}$.",
+      "bn": "সাইন সূত্র গুলিয়ে ফেলা: $R=\\dfrac{a}{2\\sin A}$, $\\dfrac{a}{\\sin A}$ নয়।"
+    }
+  ],
+  "transfer": {
+    "problem": {
+      "en": "A triangle has $BC=3$ and $\\angle BAC=30^\\circ$. What is its circumradius?",
+      "bn": "একটি ত্রিভুজে $BC=3$ ও $\\angle BAC=30^\\circ$। এর পরিব্যাসার্ধ কত?"
+    },
+    "answer": {
+      "en": "$R=3$",
+      "bn": "$R=3$"
+    }
+  },
+  "verified": true
+},
+{
+  "id": "dhaka-hs-7",
+  "year": 2026,
+  "roundId": "dhaka",
+  "problemNo": 7,
+  "category": "Higher Secondary",
+  "difficulty": 4,
+  "minutes": 16,
+  "topics": [
+    "functions",
+    "algebra"
+  ],
+  "statement": {
+    "en": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ satisfy, for all real $y$ and all real $x\\neq 1$, $f\\!\\left(\\frac{1}{1-x}+y\\right)+f\\!\\left(\\frac{1}{1-x}-y\\right)=2f\\!\\left(\\frac{1}{1-x}\\right)\\cos y$. If $f\\!\\left(\\frac{\\pi}{2}\\right)=0$ and $f(0)=1$, find $|f(\\pi)|$.",
+    "bn": "$f:\\mathbb{R}\\to\\mathbb{R}$ এমন একটি ফাংশন যেন সব বাস্তব $y$ এবং $x\\neq 1$-এর জন্য $f\\!\\left(\\frac{1}{1-x}+y\\right)+f\\!\\left(\\frac{1}{1-x}-y\\right)=2f\\!\\left(\\frac{1}{1-x}\\right)\\cos y$। যদি $f\\!\\left(\\frac{\\pi}{2}\\right)=0$ ও $f(0)=1$ হয়, তবে $|f(\\pi)|$ নির্ণয় করো।"
+  },
+  "answer": {
+    "value": "1",
+    "note": {
+      "en": "The data force $f(t)=\\cos t$, so $f(\\pi)=-1$ and $|f(\\pi)|=1$.",
+      "bn": "তথ্যগুলো $f(t)=\\cos t$ হতে বাধ্য করে, তাই $f(\\pi)=-1$ ও $|f(\\pi)|=1$।"
+    }
+  },
+  "concept": {
+    "title": {
+      "en": "d'Alembert's cosine equation",
+      "bn": "ডালেম্বের কোসাইন সমীকরণ"
+    },
+    "intro": {
+      "en": "The substitution $a=\\frac{1}{1-x}$ is the key: as $x$ ranges over $\\mathbb{R}\\setminus\\{1\\}$, $a$ ranges over every real number except $0$. The equation becomes $f(a+y)+f(a-y)=2f(a)\\cos y$ — d'Alembert's equation, whose regular solutions are $A\\cos t+B\\sin t$.",
+      "bn": "মূল চাবি হলো প্রতিস্থাপন $a=\\frac{1}{1-x}$: $x$, $\\mathbb{R}\\setminus\\{1\\}$-এ চললে $a$ শূন্য ছাড়া সব বাস্তব মান নেয়। সমীকরণ হয় $f(a+y)+f(a-y)=2f(a)\\cos y$ — ডালেম্বের সমীকরণ, যার নিয়মিত সমাধান $A\\cos t+B\\sin t$।"
+    },
+    "points": [
+      {
+        "en": "$\\frac{1}{1-x}$ takes every real value except $0$.",
+        "bn": "$\\frac{1}{1-x}$ শূন্য ছাড়া সব বাস্তব মান নেয়।"
+      },
+      {
+        "en": "$\\cos$ and $\\sin$ both satisfy $f(a+y)+f(a-y)=2f(a)\\cos y$ (addition formulas); all regular solutions are $A\\cos t+B\\sin t$.",
+        "bn": "$\\cos$ ও $\\sin$ উভয়ই $f(a+y)+f(a-y)=2f(a)\\cos y$ মানে (যোগ সূত্র); সব নিয়মিত সমাধান $A\\cos t+B\\sin t$।"
+      },
+      {
+        "en": "$f(0)=1$ gives $A=1$; $f\\!\\left(\\frac{\\pi}{2}\\right)=0$ gives $B=0$.",
+        "bn": "$f(0)=1$ থেকে $A=1$; $f\\!\\left(\\frac{\\pi}{2}\\right)=0$ থেকে $B=0$।"
+      }
+    ],
+    "example": {
+      "en": "$\\cos(a+y)+\\cos(a-y)=2\\cos a\\cos y$, confirming $f=\\cos$ works.",
+      "bn": "$\\cos(a+y)+\\cos(a-y)=2\\cos a\\cos y$, ফলে $f=\\cos$ কাজ করে।"
+    }
+  },
+  "hints": [
+    {
+      "en": "What values does $\\frac{1}{1-x}$ take?",
+      "bn": "$\\frac{1}{1-x}$ কী কী মান নেয়?"
+    },
+    {
+      "en": "Recognise d'Alembert's equation $f(a+y)+f(a-y)=2f(a)\\cos y$.",
+      "bn": "ডালেম্বের সমীকরণ $f(a+y)+f(a-y)=2f(a)\\cos y$ চিনে নাও।"
+    },
+    {
+      "en": "Try $f=\\cos t$ and $f=\\sin t$; the general solution is $A\\cos t+B\\sin t$.",
+      "bn": "$f=\\cos t$ ও $f=\\sin t$ চেষ্টা করো; সাধারণ সমাধান $A\\cos t+B\\sin t$।"
+    },
+    {
+      "en": "Use $f(0)=1$ and $f\\!\\left(\\frac{\\pi}{2}\\right)=0$ to pin down $A,B$.",
+      "bn": "$A,B$ নির্ধারণে $f(0)=1$ ও $f\\!\\left(\\frac{\\pi}{2}\\right)=0$ ব্যবহার করো।"
+    }
+  ],
+  "solution": {
+    "steps": [
+      {
+        "title": {
+          "en": "Change variables",
+          "bn": "চলক পরিবর্তন"
+        },
+        "body": {
+          "en": "Put $a=\\frac{1}{1-x}$; then $a$ ranges over all reals except $0$, and the equation reads $f(a+y)+f(a-y)=2f(a)\\cos y$.",
+          "bn": "$a=\\frac{1}{1-x}$ ধরো; তখন $a$ শূন্য ছাড়া সব বাস্তব মান নেয়, এবং সমীকরণ হয় $f(a+y)+f(a-y)=2f(a)\\cos y$।"
+        }
+      },
+      {
+        "title": {
+          "en": "General solution",
+          "bn": "সাধারণ সমাধান"
+        },
+        "body": {
+          "en": "This is d'Alembert's equation; its regular solutions are $f(t)=A\\cos t+B\\sin t$.",
+          "bn": "এটি ডালেম্বের সমীকরণ; এর নিয়মিত সমাধান $f(t)=A\\cos t+B\\sin t$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Fix A and B",
+          "bn": "A ও B নির্ধারণ"
+        },
+        "body": {
+          "en": "$f(0)=A=1$; $f\\!\\left(\\frac{\\pi}{2}\\right)=B=0$. So $f(t)=\\cos t$.",
+          "bn": "$f(0)=A=1$; $f\\!\\left(\\frac{\\pi}{2}\\right)=B=0$। তাই $f(t)=\\cos t$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Evaluate",
+          "bn": "মান নির্ণয়"
+        },
+        "body": {
+          "en": "$f(\\pi)=\\cos\\pi=-1$, hence $|f(\\pi)|=1$.",
+          "bn": "$f(\\pi)=\\cos\\pi=-1$, তাই $|f(\\pi)|=1$।"
+        }
+      }
+    ],
+    "finalAnswer": {
+      "en": "1",
+      "bn": "1"
+    }
+  },
+  "pitfalls": [
+    {
+      "en": "Worrying about the $a\\neq0$ restriction - it does not change the regular solution.",
+      "bn": "$a\\neq0$ সীমা নিয়ে দুশ্চিন্তা - এটি নিয়মিত সমাধান বদলায় না।"
+    },
+    {
+      "en": "Forgetting the absolute value at the end.",
+      "bn": "শেষে পরমমান ভুলে যাওয়া।"
+    }
+  ],
+  "transfer": {
+    "problem": {
+      "en": "If instead $f(0)=0$ and $f\\!\\left(\\frac{\\pi}{2}\\right)=1$, find $f(\\pi)$.",
+      "bn": "যদি $f(0)=0$ ও $f\\!\\left(\\frac{\\pi}{2}\\right)=1$ হয়, তবে $f(\\pi)$ নির্ণয় করো।"
+    },
+    "answer": {
+      "en": "$0$ (then $f(t)=\\sin t$)",
+      "bn": "$0$ (তখন $f(t)=\\sin t$)"
+    }
+  },
+  "verified": true
+},
+{
+  "id": "dhaka-hs-8",
+  "year": 2026,
+  "roundId": "dhaka",
+  "problemNo": 8,
+  "category": "Higher Secondary",
+  "difficulty": 5,
+  "minutes": 22,
+  "topics": [
+    "geometry",
+    "coordinates"
+  ],
+  "statement": {
+    "en": "Let $O$ be the circumcentre of $\\triangle ABC$. Point $D$ lies on the circumcircle of $\\triangle BOC$ with $OD\\perp AD$. If $AC=\\frac{9}{5}\\,AB$, then $\\frac{AD}{BD+CD}=\\frac{m}{n}$ in lowest terms. Find $n-2m$.",
+    "bn": "$\\triangle ABC$-এর পরিবৃত্তের কেন্দ্র $O$। $D$, $\\triangle BOC$-এর পরিবৃত্তের উপর এমন একটি বিন্দু যেন $OD\\perp AD$ হয়। যদি $AC=\\frac{9}{5}\\,AB$ হয়, তবে $\\frac{AD}{BD+CD}=\\frac{m}{n}$ (m,n সহমৌলিক)। $n-2m$ নির্ণয় করো।"
+  },
+  "answer": {
+    "value": "16",
+    "note": {
+      "en": "$\\frac{AD}{BD+CD}=\\frac{45}{106}$, so $n-2m=106-2\\cdot45=16$.",
+      "bn": "$\\frac{AD}{BD+CD}=\\frac{45}{106}$, তাই $n-2m=106-2\\cdot45=16$।"
+    }
+  },
+  "concept": {
+    "title": {
+      "en": "An invariant invites coordinates",
+      "bn": "অপরিবর্তনীয় রাশি স্থানাঙ্ক ডাকে"
+    },
+    "intro": {
+      "en": "Only a ratio of two sides is given, yet the target is a fixed number - so it must be independent of the triangle's shape. That is the cue for coordinates: put $O$ at the origin and scale the circumradius to $1$, so $A,B,C$ lie on the unit circle.",
+      "bn": "কেবল দুই বাহুর অনুপাত দেওয়া, তবু লক্ষ্য একটি নির্দিষ্ট সংখ্যা - তাই তা ত্রিভুজের আকৃতির উপর নির্ভর করবে না। এটাই স্থানাঙ্ক ব্যবহারের সংকেত: $O$-কে মূলবিন্দুতে রাখো এবং পরিব্যাসার্ধ $1$ ধরো, ফলে $A,B,C$ একক বৃত্তে।"
+    },
+    "points": [
+      {
+        "en": "Scale so the circumradius is $1$ and $O=(0,0)$; then $|A|=|B|=|C|=1$.",
+        "bn": "পরিব্যাসার্ধ $1$ ও $O=(0,0)$ ধরো; তখন $|A|=|B|=|C|=1$।"
+      },
+      {
+        "en": "$OD\\perp AD \\iff \\angle ODA=90^\\circ \\iff D$ lies on the circle with diameter $AO$ (Thales).",
+        "bn": "$OD\\perp AD \\iff \\angle ODA=90^\\circ \\iff D$, ব্যাস $AO$ বিশিষ্ট বৃত্তে (থেলিস)।"
+      },
+      {
+        "en": "$D$ is also on circle$(BOC)$; it is the second intersection (besides $O$) of these two circles. A direct computation gives $\\frac{AD}{BD+CD}=\\frac{45}{106}$, the same for every triangle with $AC/AB=9/5$.",
+        "bn": "$D$ আরও আছে বৃত্ত$(BOC)$-তে; এটি এই দুই বৃত্তের ($O$ ছাড়া) দ্বিতীয় ছেদবিন্দু। সরাসরি হিসাবে $\\frac{AD}{BD+CD}=\\frac{45}{106}$, যা $AC/AB=9/5$ সহ প্রতিটি ত্রিভুজে একই।"
+      }
+    ],
+    "example": {
+      "en": "The convenient triangle $AB=1,\\ BC=1,\\ AC=9/5$ already gives $\\frac{AD}{BD+CD}=\\frac{45}{106}$; every other triangle with $AC/AB=9/5$ gives the same value.",
+      "bn": "সুবিধাজনক ত্রিভুজ $AB=1,\\ BC=1,\\ AC=9/5$-ই $\\frac{AD}{BD+CD}=\\frac{45}{106}$ দেয়; $AC/AB=9/5$ সহ অন্য সব ত্রিভুজেও একই মান।"
+    }
+  },
+  "hints": [
+    {
+      "en": "Only a side ratio is given, so the answer is shape-independent - choose a convenient triangle.",
+      "bn": "কেবল বাহুর অনুপাত দেওয়া, তাই উত্তর আকৃতি-নিরপেক্ষ - সুবিধাজনক ত্রিভুজ বেছে নাও।"
+    },
+    {
+      "en": "$OD\\perp AD$ means $D$ is on the circle with diameter $AO$.",
+      "bn": "$OD\\perp AD$ মানে $D$, ব্যাস $AO$ বৃত্তে আছে।"
+    },
+    {
+      "en": "$D$ is the second intersection of circle$(BOC)$ and the diameter circle.",
+      "bn": "$D$ হলো বৃত্ত$(BOC)$ ও ব্যাস-বৃত্তের দ্বিতীয় ছেদবিন্দু।"
+    },
+    {
+      "en": "Compute the four lengths; you get $\\frac{45}{106}$, so $n-2m=16$.",
+      "bn": "চারটি দৈর্ঘ্য হিসাব করো; পাবে $\\frac{45}{106}$, তাই $n-2m=16$।"
+    }
+  ],
+  "solution": {
+    "steps": [
+      {
+        "title": {
+          "en": "Normalise",
+          "bn": "স্বাভাবিক করো"
+        },
+        "body": {
+          "en": "Set the circumradius to $1$ and $O=(0,0)$; the answer is scale-invariant.",
+          "bn": "পরিব্যাসার্ধ $1$ ও $O=(0,0)$ ধরো; উত্তর স্কেল-নিরপেক্ষ।"
+        }
+      },
+      {
+        "title": {
+          "en": "Locate D",
+          "bn": "D নির্ণয়"
+        },
+        "body": {
+          "en": "$OD\\perp AD$ puts $D$ on the circle with diameter $AO$; $D$ is also on circle$(BOC)$. So $D$ is the second intersection of these circles.",
+          "bn": "$OD\\perp AD$ বিন্দুটিকে ব্যাস $AO$ বৃত্তে রাখে; $D$ আরও আছে বৃত্ত$(BOC)$-তে। তাই $D$ এই বৃত্তদ্বয়ের দ্বিতীয় ছেদবিন্দু।"
+        }
+      },
+      {
+        "title": {
+          "en": "Compute the ratio",
+          "bn": "অনুপাত হিসাব"
+        },
+        "body": {
+          "en": "With coordinates (e.g. the triangle $AB=1,\\ BC=1,\\ AC=9/5$) one obtains $\\frac{AD}{BD+CD}=\\frac{45}{106}$; the value is the same for every triangle with $AC/AB=9/5$.",
+          "bn": "স্থানাঙ্কে (যেমন $AB=1,\\ BC=1,\\ AC=9/5$ ত্রিভুজে) পাওয়া যায় $\\frac{AD}{BD+CD}=\\frac{45}{106}$; $AC/AB=9/5$ সহ প্রতিটি ত্রিভুজে মান একই।"
+        }
+      },
+      {
+        "title": {
+          "en": "Read off the answer",
+          "bn": "উত্তর পড়ো"
+        },
+        "body": {
+          "en": "$m=45$, $n=106$, so $n-2m=16$.",
+          "bn": "$m=45$, $n=106$, তাই $n-2m=16$।"
+        }
+      }
+    ],
+    "finalAnswer": {
+      "en": "16",
+      "bn": "16"
+    }
+  },
+  "pitfalls": [
+    {
+      "en": "Believing the missing third side matters - the ratio is invariant.",
+      "bn": "অনুপস্থিত তৃতীয় বাহু গুরুত্বপূর্ণ ভাবা - অনুপাত অপরিবর্তনীয়।"
+    },
+    {
+      "en": "Misreading $OD\\perp AD$: the right angle is at $D$, so $D$ lies on the diameter-$AO$ circle.",
+      "bn": "$OD\\perp AD$ ভুল পড়া: সমকোণ $D$-তে, তাই $D$ ব্যাস-$AO$ বৃত্তে।"
+    }
+  ],
+  "transfer": {
+    "problem": {
+      "en": "With $\\frac{AD}{BD+CD}=\\frac{45}{106}=\\frac{m}{n}$, compute $m+n$.",
+      "bn": "$\\frac{AD}{BD+CD}=\\frac{45}{106}=\\frac{m}{n}$ হলে $m+n$ নির্ণয় করো।"
+    },
+    "answer": {
+      "en": "$151$",
+      "bn": "$151$"
+    }
+  },
+  "verified": true
+}
 ];

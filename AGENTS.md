@@ -82,3 +82,4 @@ new answer before marking verified.)
 - Dhaka HS: 2 done so far -> `dhaka-hs-1` (primes p,p+2,p+4 -> sum = 3), `dhaka-hs-5` (sum gcd(k,2026) = 6075, since 2026=2*1013). Both code-verified.
   - Dhaka HS remaining: 2,3,4,6,7,8. NOTE: Dhaka HS-3 is IDENTICAL to Chattogram HS-6 (sqrt(n)=tau(n)) -> dedupe when authoring.
 - All authored answers must pass a code check before `verified: true`.
+- Dhaka HS COMPLETE 8/8. Answers: 1=3, 2=2, 3=10, 4=1, 5=6075, 6=27, 7=1, 8=16 (all code-verified; HS-8 ratio 45/106 so n-2m=16). HS-3 duplicates Chattogram HS-6 (both authored).
