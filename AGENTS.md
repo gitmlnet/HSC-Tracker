@@ -76,3 +76,9 @@ new answer before marking verified.)
 - Keep the design study-first; reject purely decorative additions.
 - Update docs/DECISIONS.md change-log when you change a locked decision.
 - Do not push to `main`. Work on `BDMO`.
+
+## Content status (2026) — continuously updated
+- Chattogram & Cumilla HS: 8/8 done. Answers: 110, 648, 10, 10, 55, 10, 20 deg, 45 deg (all code-verified).
+- Dhaka HS: 2 done so far -> `dhaka-hs-1` (primes p,p+2,p+4 -> sum = 3), `dhaka-hs-5` (sum gcd(k,2026) = 6075, since 2026=2*1013). Both code-verified.
+  - Dhaka HS remaining: 2,3,4,6,7,8. NOTE: Dhaka HS-3 is IDENTICAL to Chattogram HS-6 (sqrt(n)=tau(n)) -> dedupe when authoring.
+- All authored answers must pass a code check before `verified: true`.
