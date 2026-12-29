@@ -1,0 +1,142 @@
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import type { Lang, L10n } from "../content/types";
+
+type Dict = Record<string, L10n>;
+
+const dict: Dict = {
+  appName: { en: "BDMO Ascend", bn: "BDMO Ascend" },
+  tagline: { en: "Concept-first olympiad training", bn: "কনসেপ্ট-প্রথম অলিম্পিয়াড প্রস্তুতি" },
+  nav_home: { en: "Home", bn: "হোম" },
+  nav_rounds: { en: "Rounds", bn: "রাউন্ড" },
+  nav_tracks: { en: "Tracks", bn: "টপিক" },
+  nav_mock: { en: "Mock Test", bn: "মক টেস্ট" },
+  nav_progress: { en: "Progress", bn: "অগ্রগতি" },
+  nav_about: { en: "About", bn: "পরিচিতি" },
+  hero_kicker: { en: "BDMO 2026 · Higher Secondary", bn: "BDMO 2026 · উচ্চমাধ্যমিক" },
+  hero_title: { en: "Master the concept. Then win the problem.", bn: "আগে ধারণা আয়ত্ত করো। তারপর সমস্যা জিতে নাও।" },
+  hero_sub: {
+    en: "A deadline-driven trainer for the BDMO Higher Secondary exam: learn the tool, attempt the real problem, then reveal a rigorous bilingual solution.",
+    bn: "BDMO উচ্চমাধ্যমিক পরীক্ষার জন্য ডেডলাইন-কেন্দ্রিক ট্রেনার: আগে হাতিয়ার শেখো, তারপর আসল সমস্যায় চেষ্টা করো, শেষে দেখো কঠোর দ্বিভাষিক সমাধান।",
+  },
+  cta_start: { en: "Start where you left off", bn: "যেখানে থেমেছিলে সেখান থেকে শুরু করো" },
+  cta_rounds: { en: "Browse rounds", bn: "রাউন্ড দেখো" },
+  stat_problems: { en: "Problems", bn: "সমস্যা" },
+  stat_verified: { en: "Verified answers", bn: "যাচাইকৃত উত্তর" },
+  stat_solved: { en: "Solved", bn: "সমাধান হয়েছে" },
+  how_title: { en: "How it works", bn: "যেভাবে কাজ করে" },
+  how_1_t: { en: "1 · Learn", bn: "1 · শেখো" },
+  how_1_d: { en: "A tight micro-lesson on the one tool the problem needs.", bn: "সমস্যার প্রয়োজনীয় একটি হাতিয়ারের সংক্ষিপ্ত মাইক্রো-লেসন।" },
+  how_2_t: { en: "2 · Attempt", bn: "2 · চেষ্টা করো" },
+  how_2_d: { en: "The real olympiad problem, with a timer and staged hints.", bn: "আসল অলিম্পিয়াড সমস্যা, টাইমার ও ধাপে ধাপে ইঙ্গিতসহ।" },
+  how_3_t: { en: "3 · Reveal", bn: "3 · উত্তর দেখো" },
+  how_3_d: { en: "A full step-by-step solution, and the transferable technique.", bn: "পূর্ণ ধাপে ধাপে সমাধান, এবং স্থানান্তরযোগ্য কৌশল।" },
+  how_4_t: { en: "4 · Track", bn: "4 · ট্র্যাক করো" },
+  how_4_d: { en: "Progress, mastery and a review queue.", bn: "অগ্রগতি, দক্ষতা ও পুনরালোচনা তালিকা।" },
+  rounds_title: { en: "Rounds", bn: "রাউন্ড" },
+  rounds_sub: { en: "Seven regional rounds plus the National round.", bn: "সাতটি আঞ্চলিক রাউন্ড এবং জাতীয় রাউন্ড।" },
+  national: { en: "National", bn: "জাতীয়" },
+  regional: { en: "Regional", bn: "আঞ্চলিক" },
+  coming_soon: { en: "Content coming soon", bn: "কনটেন্ট শীঘ্রই আসছে" },
+  open_round: { en: "Open round", bn: "রাউন্ড খোলো" },
+  problem: { en: "Problem", bn: "সমস্যা" },
+  back_to_round: { en: "Back to round", bn: "রাউন্ডে ফিরো" },
+  difficulty: { en: "Difficulty", bn: "কঠিনতা" },
+  est_time: { en: "Est. time", bn: "আনুমানিক সময়" },
+  minutes_short: { en: "min", bn: "মিনিট" },
+  verified: { en: "Verified", bn: "যাচাইকৃত" },
+  concept: { en: "Concept", bn: "ধারণা" },
+  key_ideas: { en: "Key ideas", bn: "মূল ধারণা" },
+  worked_example: { en: "Worked example", bn: "উদাহরণ" },
+  attempt_title: { en: "Your turn", bn: "এবার তোমার পালা" },
+  attempt_hint: { en: "Solve it on paper first. Reveal hints only when truly needed.", bn: "আগে কাগজে সমাধান করো। সত্যিই দরকার হলেই ইঙ্গিত দেখো।" },
+  start_timer: { en: "Start", bn: "শুরু" },
+  pause_timer: { en: "Pause", bn: "বিরতি" },
+  reset_timer: { en: "Reset", bn: "রিসেট" },
+  show_hint: { en: "Show next hint", bn: "পরের ইঙ্গিত দেখাও" },
+  hint: { en: "Hint", bn: "ইঙ্গিত" },
+  hints: { en: "Hints", bn: "ইঙ্গিত" },
+  hide_hints: { en: "Hide hints", bn: "ইঙ্গিত লুকাও" },
+  reveal_solution: { en: "Reveal solution", bn: "সমাধান দেখাও" },
+  solution: { en: "Solution", bn: "সমাধান" },
+  final_answer: { en: "Final answer", bn: "চূড়ান্ত উত্তর" },
+  pitfalls: { en: "Common pitfalls", bn: "সাধারণ ভুল" },
+  transfer: { en: "Transfer check", bn: "স্থানান্তর যাচাই" },
+  transfer_d: { en: "Can you reuse the idea? Try this sibling problem.", bn: "ধারণাটি পুনরায় ব্যবহার করতে পারো? এই অনুরূপ সমস্যাটি চেষ্টা করো।" },
+  show_transfer_answer: { en: "Show answer", bn: "উত্তর দেখাও" },
+  mark_learning: { en: "Mark: Learning", bn: "চিহ্নিত: শিখছি" },
+  mark_solved: { en: "Mark: Solved", bn: "চিহ্নিত: সমাধান হয়েছে" },
+  mark_mastered: { en: "Mark: Mastered", bn: "চিহ্নিত: আয়ত্ত" },
+  next_problem: { en: "Next problem", bn: "পরের সমস্যা" },
+  prev_problem: { en: "Previous", bn: "আগের" },
+  topics: { en: "Topics", bn: "টপিক" },
+  tracks_title: { en: "Topic tracks", bn: "টপিক ট্র্যাক" },
+  tracks_sub: { en: "Repair a weak area across all rounds.", bn: "সব রাউন্ড জুড়ে দুর্বল দিক ঠিক করো।" },
+  progress_title: { en: "Your progress", bn: "তোমার অগ্রগতি" },
+  solved: { en: "Solved", bn: "সমাধান" },
+  mastered: { en: "Mastered", bn: "আয়ত্ত" },
+  learning: { en: "Learning", bn: "শিখছি" },
+  not_started: { en: "Not started", bn: "শুরু হয়নি" },
+  reset_progress: { en: "Reset progress", bn: "অগ্রগতি মুছো" },
+  export_progress: { en: "Export", bn: "রপ্তানি" },
+  import_progress: { en: "Import", bn: "আমদানি" },
+  about_title: { en: "How to use this trainer", bn: "এই ট্রেনার যেভাবে ব্যবহার করবে" },
+  mock_title: { en: "Mock test", bn: "মক টেস্ট" },
+  mock_sub: { en: "Full timed paper, no hints. Then a scored review.", bn: "পূর্ণ সময়বদ্ধ পত্র, ইঙ্গিত ছাড়া। শেষে স্কোরসহ পুনরালোচনা।" },
+  mock_start: { en: "Start mock test", bn: "মক টেস্ট শুরু" },
+  plain_toggle: { en: "Plain math", bn: "সহজ গণিত" },
+  notes: { en: "Notes", bn: "নোট" },
+  note_placeholder: { en: "What will you remember for next time?", bn: "পরেরবারের জন্য কী মনে রাখবে?" },
+  save: { en: "Save", bn: "সংরক্ষণ" },
+  close: { en: "Close", bn: "বন্ধ" },
+  status_label: { en: "Status", bn: "অবস্থা" },
+  footer: { en: "Built for BDMO Higher Secondary aspirants. Answers independently verified.", bn: "BDMO উচ্চমাধ্যমিক শিক্ষার্থীদের জন্য নির্মিত। উত্তর স্বাধীনভাবে যাচাইকৃত।" },
+  empty_topic: { en: "No problems tagged here yet.", bn: "এখানে এখনো কোনো সমস্যা নেই।" },
+  all_rounds: { en: "All rounds", bn: "সব রাউন্ড" },
+};
+
+interface Ctx {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  plain: boolean;
+  setPlain: (p: boolean) => void;
+  t: (key: keyof typeof dict) => string;
+  L: (x: L10n) => string;
+}
+
+const SettingsContext = createContext<Ctx | null>(null);
+
+export function SettingsProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>(() => {
+    const v = localStorage.getItem("bdmo.lang");
+    return v === "bn" ? "bn" : "en";
+  });
+  const [plain, setPlainState] = useState<boolean>(() => localStorage.getItem("bdmo.plain") === "1");
+
+  useEffect(() => {
+    localStorage.setItem("bdmo.lang", lang);
+    document.documentElement.lang = lang;
+  }, [lang]);
+  useEffect(() => {
+    localStorage.setItem("bdmo.plain", plain ? "1" : "0");
+  }, [plain]);
+
+  const value = useMemo<Ctx>(
+    () => ({
+      lang,
+      setLang: setLangState,
+      plain,
+      setPlain: setPlainState,
+      t: (key) => (dict[key] ? dict[key][lang] : String(key)),
+      L: (x) => (lang === "bn" ? x.bn : x.en),
+    }),
+    [lang, plain]
+  );
+
+  return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
+}
+
+export function useSettings(): Ctx {
+  const c = useContext(SettingsContext);
+  if (!c) throw new Error("useSettings must be used within SettingsProvider");
+  return c;
+}
