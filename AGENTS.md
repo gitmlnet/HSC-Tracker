@@ -43,6 +43,7 @@ It is inspired by Art of Problem Solving's rigor, but laser-focused and deadline
 - `docs/CONTENT-GUIDE.md` — authoring template + bilingual rules + verification workflow.
 - `docs/ROADMAP.md` — milestones, multi-year content plan, definition of done.
 - `docs/ARCHITECTURE.md` — code structure, data flow, conventions.
+- `docs/DEPLOYMENT.md` — Vercel live URL, project, deploy steps.
 - `src/content/` — typed content: `types.ts`, `rounds.ts`, `problems/<round>.ts`.
 - `src/` — app (components, pages, lib, styles).
 - `papers/2026/bdmo-2026-regional-and-national.pdf` — SOURCE booklet (Bangla+English). Keep for verification.
@@ -65,7 +66,8 @@ new answer before marking verified.)
 - Dev: `npm run dev`
 - Build: `npm run build` (tsc --noEmit && vite build) -> outputs `dist/`
 - Preview build: `npm run preview`
-- Deploy: push to `BDMO`; Vercel auto-deploys. Manual: `vercel --prod` (token via env).
+- Deploy: Vercel project `bdmo-ascend` (team vercel-be18). LIVE: https://bdmo-ascend.vercel.app
+- See docs/DEPLOYMENT.md. Manual: `npx --yes vercel@latest deploy --prod --yes --name bdmo-ascend --token $VERCEL_TOKEN`
 
 ## Ground rules for future agents
 - Read AGENTS.md + docs before editing.
