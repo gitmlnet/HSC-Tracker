@@ -4,7 +4,7 @@
 - Production URL: https://bdmo-ascend.vercel.app
 - Vercel project: `bdmo-ascend` (team `vercel-be18`)
 - Inspect: https://vercel.com/vercel-be18/bdmo-ascend
-- Source repo: github.com/gitmlnet/HSC-Tracker (branch `BDMO`)
+- Source repo: github.com/gitmlnet/study-hub (repo renamed from HSC-Tracker) (branch `BDMO`)
 
 ## How it builds
 - Vercel detects Vite: Build `npm run build`, Output `dist/` (see vercel.json).
