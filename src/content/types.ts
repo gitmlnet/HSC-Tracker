@@ -23,6 +23,9 @@ export interface ConceptCheck {
   explain: L10n;
 }
 
+export interface TermDef { term: L10n; meaning: L10n; example?: L10n; }
+export interface LessonStep { title: L10n; body: L10n; example?: L10n; }
+
 export type ConceptVisual = { kind: "factor-pairs"; items: { n: number }[] };
 
 export interface ConceptBlock {
@@ -45,6 +48,10 @@ export interface ConceptBlock {
   check?: ConceptCheck;
   /** Formal statement, shown last. */
   formal?: L10n;
+  terms?: TermDef[];
+  lesson?: LessonStep[];
+  traps?: L10n[];
+  checks?: ConceptCheck[];
   visual?: ConceptVisual;
 }
 

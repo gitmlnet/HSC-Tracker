@@ -469,3 +469,21 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
 .ok-text { color:var(--ok); margin-right:6px; }
 .wrong-text { color:var(--danger); }
 @media (pointer: coarse) { .check-opt { min-height:44px; } }
+
+/* --- concept terms, step-by-step lesson, traps --- */
+.terms { margin-top:16px; border-top:1px solid var(--border); padding-top:12px; }
+.terms-grid { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+.term-card { background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 14px; }
+.term-name { font-weight:600; margin-bottom:4px; }
+.term-meaning { font-size:0.94rem; }
+.term-example { color:var(--muted); font-size:0.85rem; margin-top:6px; }
+.lesson { margin-top:16px; border-top:1px solid var(--border); padding-top:12px; }
+.lesson-steps { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+.lesson-step { background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 16px; }
+.lesson-step-head { display:flex; gap:10px; align-items:baseline; margin-bottom:6px; }
+.lesson-step-no { flex:none; width:26px; height:26px; border-radius:50%; background:var(--accent-soft); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; }
+.lesson-step-title { font-weight:600; }
+.lesson-step-example { margin-top:8px; padding:8px 12px; border-left:3px solid var(--accent); background:var(--surface); border-radius:0 8px 8px 0; color:var(--muted); font-size:0.9rem; }
+.traps { margin-top:16px; border-top:1px solid var(--border); padding-top:12px; }
+.traps-list { margin:0; padding-left:1.2em; }
+.traps-list li { margin-bottom:8px; }

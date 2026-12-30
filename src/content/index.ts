@@ -4,9 +4,14 @@ import { chattogram2026 } from "./problems/chattogram-2026";
 import { dhaka2026 } from "./problems/dhaka-2026";
 import { national2026 } from "./problems/national-2026";
 import { conceptExtras } from "./concept-depth";
+import { conceptLessons } from "./concept-lessons";
 
-const applyExtras = (p: Problem): Problem =>
-  conceptExtras[p.id] ? { ...p, concept: { ...p.concept, ...conceptExtras[p.id] } } : p;
+const applyExtras = (p: Problem): Problem => {
+  const extra = conceptExtras[p.id];
+  const lesson = conceptLessons[p.id];
+  if (!extra && !lesson) return p;
+  return { ...p, concept: { ...p.concept, ...extra, ...lesson } };
+};
 
 export const allProblems: Problem[] = [...chattogram2026, ...dhaka2026, ...national2026].map(applyExtras);
 export { rounds, topics };
