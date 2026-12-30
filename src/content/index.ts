@@ -3,6 +3,7 @@ import { rounds, topics } from "./rounds";
 import { chattogram2026 } from "./problems/chattogram-2026";
 import { khulna2026 } from "./problems/khulna-2026";
 import { chattogramJunior2026 } from "./problems/chattogram-junior-2026";
+import { dhakaJunior2026 } from "./problems/dhaka-junior-2026";
 import { dhaka2026 } from "./problems/dhaka-2026";
 import { national2026 } from "./problems/national-2026";
 import { conceptExtras } from "./concept-depth";
@@ -22,7 +23,7 @@ const applyExtras = (p: Problem): Problem => {
   return { ...p, concept: { ...p.concept, ...extra, ...lesson, ...cg, ...dh, ...nt, ...alias } };
 };
 
-export const allProblems: Problem[] = [...khulna2026, ...chattogramJunior2026, ...chattogram2026, ...dhaka2026, ...national2026].map(applyExtras);
+export const allProblems: Problem[] = [...khulna2026, ...chattogramJunior2026, ...dhakaJunior2026, ...chattogram2026, ...dhaka2026, ...national2026].map(applyExtras);
 export { rounds, topics };
 
 export const getProblem = (id: string): Problem | undefined =>
