@@ -157,13 +157,13 @@ export function ConceptSection({ concept, openFoundation = false }: { concept: C
   return (
     <section className="card concept-card">
       <div className="card-eyebrow">{t("concept")}</div>
-      <h2 className="card-title">{L(concept.title)}</h2>
+      <h2 className="card-title"><MathText text={L(concept.title)} /></h2>
       <p><MathText text={L(concept.intro)} /></p>
 
       {concept.prereq && concept.prereq.length ? (
         <div className="prereq">
           <span className="prereq-label">{t("prereq_label")}</span>
-          {concept.prereq.map((x, i) => (<span key={i} className="topic-chip">{L(x)}</span>))}
+          {concept.prereq.map((x, i) => (<span key={i} className="topic-chip"><MathText text={L(x)} /></span>))}
         </div>
       ) : null}
 
