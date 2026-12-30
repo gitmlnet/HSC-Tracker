@@ -83,3 +83,4 @@ new answer before marking verified.)
   - Dhaka HS remaining: 2,3,4,6,7,8. NOTE: Dhaka HS-3 is IDENTICAL to Chattogram HS-6 (sqrt(n)=tau(n)) -> dedupe when authoring.
 - All authored answers must pass a code check before `verified: true`.
 - Dhaka HS COMPLETE 8/8. Answers: 1=3, 2=2, 3=10, 4=1, 5=6075, 6=27, 7=1, 8=16 (all code-verified; HS-8 ratio 45/106 so n-2m=16). HS-3 duplicates Chattogram HS-6 (both authored).
+- National HS COMPLETE 10/10. Answers: 1=3/20, 2=2026, 3=PQ∥AB (proof), 4=112, 5=k=1, 6=Beta formula (I_1=4/15), 7=n=3, 8=(3,3,0)&(3,5,6), 9=S≡3 mod10 (S odd & ≡3 mod5, last digit 3), 10=NO such n (double count forces n=21, but srg(21,8,4,2) has non-integer eigenvalue multiplicities). All numeric answers code-verified.
