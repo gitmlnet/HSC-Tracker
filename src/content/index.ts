@@ -1,4 +1,4 @@
-import type { Problem } from "./types";
+import type { Category, Problem } from "./types";
 import { rounds, topics } from "./rounds";
 import { chattogram2026 } from "./problems/chattogram-2026";
 import { dhaka2026 } from "./problems/dhaka-2026";
@@ -43,6 +43,29 @@ export const roundProgress = (roundId: string) => {
 
 export const topicNameOf = (id: string) =>
   topics.find((t) => t.id === id)?.name ?? { en: id, bn: id };
+
+
+export const problemsIn = (cat: Category): Problem[] =>
+  allProblems.filter((p) => p.category === cat);
+
+export const problemsByRoundIn = (roundId: string, cat: Category): Problem[] =>
+  problemsIn(cat)
+    .filter((p) => p.roundId === roundId)
+    .sort((a, b) => a.problemNo - b.problemNo);
+
+export const problemsByTopicIn = (topicId: string, cat: Category): Problem[] =>
+  problemsIn(cat).filter((p) => p.topics.includes(topicId));
+
+export const roundsFor = (cat: Category) =>
+  rounds.filter((r) => problemsIn(cat).some((p) => p.roundId === r.id));
+
+export const topicsFor = (cat: Category) =>
+  topics.filter((tp) => problemsIn(cat).some((p) => p.topics.includes(tp.id)));
+
+export const statsIn = (cat: Category) => {
+  const list = problemsIn(cat);
+  return { total: list.length, verified: list.filter((p) => p.verified).length };
+};
 
 export const stats = () => {
   const total = allProblems.length;

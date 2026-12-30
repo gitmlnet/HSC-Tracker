@@ -1,15 +1,19 @@
-import { problemsByRound, getRound } from "../content";
+import { problemsByRoundIn, problemsIn, getRound } from "../content";
 import { useSettings } from "../lib/i18n";
 import { useProgress } from "../lib/progress";
 import { navigate } from "../lib/router";
 import { Badge, DifficultyDots } from "../components/ui";
 import { topicNameOf } from "../content";
+import { useProfile, CATEGORY_LABELS } from "../lib/profile";
+import { CategoryEmpty } from "../components/CategoryEmpty";
 
 export function Round({ roundId }: { roundId: string }) {
   const { t, L, lang } = useSettings();
   const prog = useProgress();
+  const { category } = useProfile();
+  const catProblems = problemsIn(category);
   const round = getRound(roundId);
-  const list = problemsByRound(roundId);
+  const list = problemsByRoundIn(roundId, category);
 
   if (!round) return <div className="page"><p>Round not found.</p></div>;
 
@@ -25,16 +29,18 @@ export function Round({ roundId }: { roundId: string }) {
         ← {t("rounds_title")}
       </button>
       <div className="page-head">
-        <h1>{L(round.name)} · Higher Secondary</h1>
+        <h1>{L(round.name)} · {L(CATEGORY_LABELS[category])}</h1>
         <p className="muted">
           {round.date} · {list.length} {lang === "bn" ? "টি সমস্যা" : "problems"}
         </p>
       </div>
 
       {list.length === 0 ? (
-        <div className="empty-state">
-          <p className="muted">{t("coming_soon")}</p>
-        </div>
+        catProblems.length === 0 ? <CategoryEmpty /> : (
+          <div className="empty-state">
+            <p className="muted">{t("coming_soon")}</p>
+          </div>
+        )
       ) : (
         <div className="problem-list">
           {list.map((p) => {

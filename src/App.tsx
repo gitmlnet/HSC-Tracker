@@ -9,6 +9,7 @@ import { Tracks } from "./pages/Tracks";
 import { ProgressPage } from "./pages/ProgressPage";
 import { Mock } from "./pages/Mock";
 import { About } from "./pages/About";
+import { Settings } from "./pages/Settings";
 
 function NotFound() {
   return (
@@ -33,6 +34,7 @@ function Shell() {
   else if (seg[0] === "tracks") page = <Tracks />;
   else if (seg[0] === "progress") page = <ProgressPage />;
   else if (seg[0] === "mock") page = <Mock />;
+  else if (seg[0] === "settings") page = <Settings />;
   else if (seg[0] === "about") page = <About />;
   else page = <NotFound />;
   return <Layout>{page}</Layout>;

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getProblem, problemsByRound, problemsByTopic, getRound, topicNameOf, relatedProblems } from "../content";
 import { ConceptSection } from "../components/ConceptSection";
 import { useSettings } from "../lib/i18n";
+import { CATEGORY_LABELS } from "../lib/profile";
 import { useProgress, setStatus as markStatus, setNote as storeNote, getProblemState } from "../lib/progress";
 import type { Status } from "../lib/progress";
 import { navigate } from "../lib/router";
@@ -55,7 +56,7 @@ export function Problem({ problemId }: { problemId: string }) {
       <header className="prob-head">
         <div className="prob-head-top">
           <span className="eyebrow">
-            {round ? L(round.name) : ""} · {t("problem")} {p.problemNo} · Higher Secondary
+            {round ? L(round.name) : ""} · {t("problem")} {p.problemNo} · {L(CATEGORY_LABELS[p.category])}
           </span>
           {p.verified ? <Badge variant="ok">✓ {t("verified")}</Badge> : null}
         </div>

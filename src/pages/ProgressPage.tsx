@@ -1,14 +1,21 @@
 import { useRef, useState } from "react";
-import { allProblems, rounds, problemsByRound } from "../content";
+import { problemsIn, problemsByRoundIn, rounds } from "../content";
 import { useSettings } from "../lib/i18n";
-import { useProgress, counts, resetAll, exportProgress, importProgress } from "../lib/progress";
+import { useProgress, resetAll, exportProgress, importProgress } from "../lib/progress";
 import { ProgressRing } from "../components/ui";
+import { useProfile, CATEGORY_LABELS } from "../lib/profile";
+import { CategoryEmpty } from "../components/CategoryEmpty";
 
 export function ProgressPage() {
   const { t, L, lang } = useSettings();
   const prog = useProgress();
-  const c = counts();
-  const doneAll = c.solved + c.mastered;
+  const { category } = useProfile();
+  const catProblems = problemsIn(category);
+  const catIds = new Set(catProblems.map((p) => p.id));
+  const mastered = Object.entries(prog.problems).filter(([id, v]) => catIds.has(id) && v.status === "mastered").length;
+  const solved = Object.entries(prog.problems).filter(([id, v]) => catIds.has(id) && v.status === "solved").length;
+  const learning = Object.entries(prog.problems).filter(([id, v]) => catIds.has(id) && v.status === "learning").length;
+  const doneAll = mastered + solved;
   const fileRef = useRef<HTMLInputElement>(null);
   const [flash, setFlash] = useState("");
 
@@ -18,7 +25,7 @@ export function ProgressPage() {
   };
 
   const doneForRound = (roundId: string) => {
-    const ids = new Set(problemsByRound(roundId).map((p) => p.id));
+    const ids = new Set(problemsByRoundIn(roundId, category).map((p) => p.id));
     return Object.entries(prog.problems).filter(
       ([id, v]) => ids.has(id) && (v.status === "solved" || v.status === "mastered")
     ).length;
@@ -61,23 +68,25 @@ export function ProgressPage() {
     <div className="page">
       <div className="page-head">
         <h1>{t("progress_title")}</h1>
+        <p className="muted small">{L(CATEGORY_LABELS[category])}</p>
       </div>
+      {catProblems.length === 0 ? <CategoryEmpty /> : null}
 
       <div className="progress-top">
         <div className="progress-ring-wrap">
-          <ProgressRing value={doneAll} total={allProblems.length} size={132} stroke={12} />
+          <ProgressRing value={doneAll} total={catProblems.length} size={132} stroke={12} />
         </div>
         <div className="progress-stats">
-          <div className="pstat"><span className="pstat-num">{c.mastered}</span><span className="muted small">{t("mastered")}</span></div>
-          <div className="pstat"><span className="pstat-num">{c.solved}</span><span className="muted small">{t("solved")}</span></div>
-          <div className="pstat"><span className="pstat-num">{c.learning}</span><span className="muted small">{t("learning")}</span></div>
-          <div className="pstat"><span className="pstat-num">{allProblems.length - doneAll - c.learning}</span><span className="muted small">{t("not_started")}</span></div>
+          <div className="pstat"><span className="pstat-num">{mastered}</span><span className="muted small">{t("mastered")}</span></div>
+          <div className="pstat"><span className="pstat-num">{solved}</span><span className="muted small">{t("solved")}</span></div>
+          <div className="pstat"><span className="pstat-num">{learning}</span><span className="muted small">{t("learning")}</span></div>
+          <div className="pstat"><span className="pstat-num">{catProblems.length - doneAll - learning}</span><span className="muted small">{t("not_started")}</span></div>
         </div>
       </div>
 
       <div className="cards-block">
         {rounds.map((r) => {
-          const total = problemsByRound(r.id).length;
+          const total = problemsByRoundIn(r.id, category).length;
           if (total === 0) return null;
           const done = doneForRound(r.id);
           const pct = Math.round((done / total) * 100);

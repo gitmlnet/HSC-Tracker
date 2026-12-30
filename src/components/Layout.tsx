@@ -24,6 +24,7 @@ export function Layout({ children }: { children: ReactNode }) {
     { key: "nav_tracks", path: "/tracks", label: t("nav_tracks") },
     { key: "nav_mock", path: "/mock", label: t("nav_mock") },
     { key: "nav_progress", path: "/progress", label: t("nav_progress") },
+    { key: "nav_settings", path: "/settings", label: t("nav_settings") },
     { key: "nav_about", path: "/about", label: t("nav_about") },
   ] as const;
 

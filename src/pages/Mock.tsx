@@ -1,22 +1,32 @@
-import { useState } from "react";
-import { rounds, problemsByRound } from "../content";
+import { useEffect, useState } from "react";
+import { rounds, problemsByRoundIn } from "../content";
 import { useSettings } from "../lib/i18n";
 import { navigate } from "../lib/router";
 import { MathText } from "../components/MathText";
 import { Timer } from "../components/Timer";
 import { Badge } from "../components/ui";
+import { useProfile, CATEGORY_LABELS } from "../lib/profile";
+import { CategoryEmpty } from "../components/CategoryEmpty";
 
 export function Mock() {
   const { t, L, lang } = useSettings();
-  const available = rounds.filter((r) => problemsByRound(r.id).length > 0);
+  const { category } = useProfile();
+  const available = rounds.filter((r) => problemsByRoundIn(r.id, category).length > 0);
   const [roundId, setRoundId] = useState(available[0]?.id ?? "");
   const [started, setStarted] = useState(false);
   const [reveal, setReveal] = useState(false);
-  const list = problemsByRound(roundId);
+  const list = problemsByRoundIn(roundId, category);
   const totalMin = list.reduce((a, p) => a + p.minutes, 0);
 
+  useEffect(() => {
+    if (!available.some((r) => r.id === roundId)) {
+      setRoundId(available[0]?.id ?? "");
+      setStarted(false);
+    }
+  }, [category]);
+
   if (available.length === 0) {
-    return <div className="page"><p className="muted">{t("coming_soon")}</p></div>;
+    return <div className="page"><CategoryEmpty /></div>;
   }
 
   return (
@@ -49,7 +59,7 @@ export function Mock() {
       ) : (
         <>
           <div className="mock-bar">
-            <strong>{L(rounds.find((r) => r.id === roundId)?.name ?? { en: "", bn: "" })} · Higher Secondary</strong>
+            <strong>{L(rounds.find((r) => r.id === roundId)?.name ?? { en: "", bn: "" })} · {L(CATEGORY_LABELS[category])}</strong>
             <Timer targetMin={totalMin} />
           </div>
           <div className="paper">

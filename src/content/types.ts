@@ -55,12 +55,14 @@ export interface ConceptBlock {
   visual?: ConceptVisual;
 }
 
+export type Category = "Primary" | "Junior" | "Secondary" | "Higher Secondary";
+
 export interface Problem {
   id: string; // e.g. "chattogram-hs-1"
   year: number;
   roundId: string;
   problemNo: number;
-  category: "Higher Secondary";
+  category: Category;
   difficulty: 1 | 2 | 3 | 4 | 5;
   minutes: number;
   /** Tool tags used for topic tracks. */

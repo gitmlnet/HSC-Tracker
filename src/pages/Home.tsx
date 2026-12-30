@@ -1,28 +1,36 @@
 import { useMemo } from "react";
-import { allProblems, rounds, problemsByRound, getProblem } from "../content";
+import { rounds, problemsIn } from "../content";
 import { useSettings } from "../lib/i18n";
 import { useProgress } from "../lib/progress";
+import { CATEGORY_LABELS, useProfile } from "../lib/profile";
 import { navigate } from "../lib/router";
 import { ProgressRing } from "../components/ui";
+import { CategoryEmpty } from "../components/CategoryEmpty";
 
 export function Home() {
   const { t, L, lang } = useSettings();
   const prog = useProgress();
+  const { name, category } = useProfile();
 
-  const solved = Object.values(prog.problems).filter((p) => p.status === "solved" || p.status === "mastered").length;
-  const verified = allProblems.filter((p) => p.verified).length;
+  const catProblems = problemsIn(category);
+  const catIds = new Set(catProblems.map((p) => p.id));
+  const solved = Object.entries(prog.problems).filter(
+    ([id, v]) => catIds.has(id) && (v.status === "solved" || v.status === "mastered")
+  ).length;
+  const verified = catProblems.filter((p) => p.verified).length;
 
   const resumeId = useMemo(() => {
+    const ids = new Set(problemsIn(category).map((p) => p.id));
     const entries = Object.entries(prog.problems)
-      .filter(([, v]) => v.status !== "new")
+      .filter(([id, v]) => ids.has(id) && v.status !== "new")
       .sort((a, b) => b[1].lastSeen - a[1].lastSeen);
     if (entries.length) return entries[0][0];
-    return allProblems[0]?.id ?? "";
-  }, [prog]);
+    return problemsIn(category)[0]?.id ?? "";
+  }, [prog, category]);
 
-  const resume = resumeId ? getProblem(resumeId) : undefined;
-  const chattogram = rounds.find((r) => r.id === "chattogram");
-  const chTotal = problemsByRound("chattogram").length;
+  const resume = catProblems.find((p) => p.id === resumeId);
+  const focusRound = rounds.find((r) => catProblems.some((p) => p.roundId === r.id));
+  const focusTotal = focusRound ? catProblems.filter((p) => p.roundId === focusRound.id).length : 0;
 
   const how = [
     { tt: t("how_1_t"), dd: t("how_1_d") },
@@ -31,10 +39,19 @@ export function Home() {
     { tt: t("how_4_t"), dd: t("how_4_d") },
   ];
 
+  const greeting = name ? `${t("welcome")}, ${name}` : t("welcome");
+
   return (
     <div className="page">
       <section className="hero">
         <p className="kicker">{t("hero_kicker")}</p>
+        <p className="profile-line">
+          <span className="profile-dot" aria-hidden="true" />
+          <span>{greeting} · {L(CATEGORY_LABELS[category])}</span>
+          <button type="button" className="link profile-edit" onClick={() => navigate("/settings")}>
+            {t("nav_settings")}
+          </button>
+        </p>
         <h1>{t("hero_title")}</h1>
         <p className="hero-sub">{t("hero_sub")}</p>
         <div className="hero-actions">
@@ -49,7 +66,7 @@ export function Home() {
         </div>
         <div className="stat-row">
           <div className="stat">
-            <span className="stat-num">{allProblems.length}</span>
+            <span className="stat-num">{catProblems.length}</span>
             <span className="stat-lbl">{t("stat_problems")}</span>
           </div>
           <div className="stat">
@@ -63,19 +80,21 @@ export function Home() {
         </div>
       </section>
 
-      {chattogram ? (
+      {catProblems.length === 0 ? <CategoryEmpty /> : null}
+
+      {focusRound ? (
         <section className="focus-card">
           <div className="focus-ring">
-            <ProgressRing value={solved} total={allProblems.length} size={76} />
+            <ProgressRing value={solved} total={catProblems.length} size={76} />
           </div>
           <div className="focus-body">
             <span className="eyebrow">{lang === "bn" ? "এই মুহূর্তে" : "Now available"}</span>
-            <h3>{L(chattogram.name)} · Higher Secondary</h3>
+            <h3>{L(focusRound.name)} · {L(CATEGORY_LABELS[category])}</h3>
             <p className="muted">
-              {chTotal} {lang === "bn" ? "টি সমস্যা — ধারণা, ইঙ্গিত ও পূর্ণ সমাধানসহ।" : "problems with concept, hints and full solutions."}
+              {focusTotal} {lang === "bn" ? "টি সমস্যা — ধারণা, ইঙ্গিত ও পূর্ণ সমাধানসহ।" : "problems with concept, hints and full solutions."}
             </p>
           </div>
-          <button type="button" className="btn btn-primary" onClick={() => navigate("/round/chattogram")}>
+          <button type="button" className="btn btn-primary" onClick={() => navigate(`/round/${focusRound.id}`)}>
             {t("open_round")} →
           </button>
         </section>
