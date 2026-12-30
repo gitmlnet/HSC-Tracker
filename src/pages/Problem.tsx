@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getProblem, problemsByRound, getRound, topicNameOf } from "../content";
+import { getProblem, problemsByRound, getRound, topicNameOf, relatedProblems } from "../content";
 import { useSettings } from "../lib/i18n";
 import { useProgress, setStatus as markStatus, setNote as storeNote, getProblemState } from "../lib/progress";
 import type { Status } from "../lib/progress";
@@ -28,6 +28,7 @@ export function Problem({ problemId }: { problemId: string }) {
   if (!p) return <div className="page"><p>Problem not found.</p></div>;
 
   const totalSteps = p.solution.steps.length;
+  const related = relatedProblems(p.id);
   const round = getRound(p.roundId);
   const list = problemsByRound(p.roundId);
   const idx = list.findIndex((x) => x.id === p.id);
@@ -195,6 +196,37 @@ export function Problem({ problemId }: { problemId: string }) {
           )}
         </section>
       ) : null}
+
+      <section className="card related-card">
+        <div className="card-eyebrow">{t("related_title")}</div>
+        <p className="muted small">{t("related_sub")}</p>
+        {related.length ? (
+          <div className="related-list">
+            {related.map(({ problem, shared }) => {
+              const rr = getRound(problem.roundId);
+              return (
+                <button
+                  type="button"
+                  key={problem.id}
+                  className="related-item"
+                  onClick={() => navigate(`/problem/${problem.id}`)}
+                >
+                  <span className="ri-round">{rr ? L(rr.name) : ""} · #{problem.problemNo}</span>
+                  <DifficultyDots level={problem.difficulty} />
+                  <span className="ri-concepts">
+                    {shared.map((s) => (lang === "bn" ? topicNameOf(s).bn : topicNameOf(s).en)).join(" · ")}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="muted small">—</p>
+        )}
+        <button type="button" className="btn btn-sm btn-ghost" onClick={() => navigate("/tracks")}>
+          {t("view_tracks")} →
+        </button>
+      </section>
 
       <section className="card notes-card">
         <h4>{t("notes")}</h4>

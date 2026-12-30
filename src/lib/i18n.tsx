@@ -99,6 +99,9 @@ const dict: Dict = {
   glossary_title: { en: "Glossary of symbols and terms", bn: "প্রতীক ও পরিভাষার অভিধান" },
   glossary_sub: { en: "Tap a term for a plain-language meaning.", bn: "সহজ ভাষায় অর্থ দেখতে শব্দে চাপ দাও।" },
   figure_label: { en: "Diagram", bn: "চিত্র" },
+  related_title: { en: "Related problems", bn: "সম্পর্কিত সমস্যা" },
+  related_sub: { en: "Same idea, different surface - practise the transfer.", bn: "একই ধারণা, ভিন্ন রূপ - স্থানান্তর অনুশীলন করো।" },
+  view_tracks: { en: "View topic tracks", bn: "টপিক ট্র্যাক দেখো" },
 };
 
 interface Ctx {

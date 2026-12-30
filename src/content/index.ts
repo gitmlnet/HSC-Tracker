@@ -33,3 +33,24 @@ export const stats = () => {
   const verified = allProblems.filter((p) => p.verified).length;
   return { total, verified };
 };
+
+/** Problems sharing concepts with `id`. Uses curated `related` if present, else shared topics. */
+export function relatedProblems(id: string, limit = 4): { problem: Problem; shared: string[] }[] {
+  const base = getProblem(id);
+  if (!base) return [];
+  const cur = new Set(base.topics);
+  const pool: Problem[] =
+    base.related && base.related.length
+      ? base.related.map((x) => getProblem(x)).filter((x): x is Problem => !!x)
+      : allProblems.filter((p) => p.id !== id);
+  return pool
+    .map((p) => ({ problem: p, shared: p.topics.filter((tp) => cur.has(tp)) }))
+    .filter((x) => x.shared.length > 0)
+    .sort(
+      (a, b) =>
+        b.shared.length - a.shared.length ||
+        a.problem.difficulty - b.problem.difficulty ||
+        a.problem.problemNo - b.problem.problemNo
+    )
+    .slice(0, limit);
+}

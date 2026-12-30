@@ -330,3 +330,9 @@ ul, ol { margin: 0.2em 0 0.8em; padding-left: 1.2em; }
 .gloss-tex { color:var(--accent); }
 .gloss-def { margin:4px 0 0; color:var(--muted); font-size:0.92rem; line-height:1.55; }
 .step-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+
+.related-list { display:flex; flex-direction:column; gap:8px; margin:12px 0; }
+.related-item { display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:var(--elev); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; cursor:pointer; color:var(--text); }
+.related-item:hover { border-color:var(--border-strong); }
+.ri-round { font-weight:600; white-space:nowrap; }
+.ri-concepts { color:var(--muted); font-size:0.85rem; margin-left:auto; text-align:right; }
