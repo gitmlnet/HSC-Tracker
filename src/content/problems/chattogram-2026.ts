@@ -259,19 +259,52 @@ export const chattogram2026: Problem[] = [
     },
     concept: {
       title: { en: "Divisor parity and perfect squares", bn: "উৎপাদকের জোড়-বিজোড় ও পূর্ণবর্গ" },
+      depth: 3,
+      prereq: [
+        { en: "Divisor", bn: "উৎপাদক" },
+        { en: "Factor pairs", bn: "উৎপাদক জোড়া" },
+        { en: "Perfect square", bn: "পূর্ণবর্গ" },
+      ],
       intro: {
-        en: "If a lid is flipped once per divisor of its box number, then a box ends open exactly when it has been flipped an odd number of times. Odd divisor counts have one clean characterization: perfect squares.",
-        bn: "যদি কোনো ঢাকনা তার বাক্স-নম্বরের প্রতিটি উৎপাদকের জন্য একবার উল্টায়, তবে বাক্সটি খোলা থাকে ঠিক যখন বিজোড় সংখ্যকবার উল্টেছে। বিজোড় উৎপাদক-সংখ্যার একটি পরিষ্কার চরিত্রায়ণ আছে: পূর্ণবর্গ।",
+        en: "Each lid is flipped once for every divisor of its box number. So the question becomes: which numbers are flipped an odd number of times? The answer hides in how divisors pair up.",
+        bn: "প্রতিটি ঢাকনা তার বাক্স-নম্বরের প্রতিটি উৎপাদকের জন্য একবার উল্টায়। তাই প্রশ্ন দাঁড়ায়: কোন সংখ্যাগুলো বিজোড়বার উল্টায়? উত্তর লুকিয়ে আছে উৎপাদকগুলো কীভাবে জোড়া বাঁধে তার মধ্যে।",
       },
       points: [
         { en: "Box $i$ is flipped once for each divisor of $i$.", bn: "$i$ নম্বর বাক্স $i$-এর প্রতিটি উৎপাদকের জন্য একবার উল্টায়।" },
-        { en: "It ends open iff the number of divisors of $i$ is odd.", bn: "এটি খোলা থাকে ঠিক যখন $i$-এর উৎপাদকসংখ্যা বিজোড়।" },
-        { en: "Divisors pair up as $(d, i/d)$; only $d=\\sqrt{i}$ is unpaired, so the count is odd iff $i$ is a perfect square.", bn: "উৎপাদকগুলো $(d, i/d)$ জোড়া বাঁধে; কেবল $d=\\sqrt{i}$ জোড়াহীন থাকে, তাই সংখ্যাটি বিজোড় ঠিক যখন $i$ পূর্ণবর্গ।" },
+        { en: "It ends open exactly when it is flipped an odd number of times.", bn: "এটি খোলা থাকে ঠিক যখন বিজোড় সংখ্যকবার উল্টায়।" },
+        { en: "An odd number of divisors happens exactly for perfect squares.", bn: "বিজোড় সংখ্যক উৎপাদক হয় ঠিক পূর্ণবর্গগুলোর ক্ষেত্রে।" },
+      ],
+      why: [
+        { en: "Look at $24$. Its divisors come in pairs that multiply to $24$: $1\\times24$, $2\\times12$, $3\\times8$, $4\\times6$. Eight divisors — an even number, so a lid on box $24$ ends where it started.", bn: "$24$-কে দেখো। এর উৎপাদকগুলো জোড়ায় আসে, গুণফল $24$: $1\\times24$, $2\\times12$, $3\\times8$, $4\\times6$। আটটি উৎপাদক — জোড় সংখ্যা, তাই $24$ নম্বর বাক্সের ঢাকনা যেখানে ছিল সেখানেই ফিরে আসে।" },
+        { en: "Now $25$: its pairs are $1\\times25$ and $5\\times5$. The $5$ pairs with itself, so it is counted once, not twice. That leaves three divisors — odd.", bn: "এবার $25$: এর জোড়া $1\\times25$ এবং $5\\times5$। $5$ নিজের সাথে জোড়া বাঁধে, তাই এটি একবারই গোনা হয়, দুইবার নয়। ফলে থাকে তিনটি উৎপাদক — বিজোড়।" },
+        { en: "In any number $n$, a divisor $d$ always has the partner $n/d$. The partner is a different number unless $d=n/d$, i.e. $n=d^2$. So the only unpaired divisor is the square root — which is why exactly the perfect squares have an odd number of divisors.", bn: "যেকোনো সংখ্যা $n$-এ প্রতিটি উৎপাদক $d$-এর সঙ্গী থাকে $n/d$। সঙ্গীটি আলাদা সংখ্যা, যদি না $d=n/d$, অর্থাৎ $n=d^2$। তাই একমাত্র জোড়াহীন উৎপাদকটি বর্গমূল — এজন্যই কেবল পূর্ণবর্গগুলোর উৎপাদকসংখ্যা বিজোড়।" },
+        { en: "Back to the cats: the open lids are the perfect squares up to $100$ — $1,4,9,\\ldots,100$ — so $\\lfloor\\sqrt{100}\\rfloor=10$ lids stay open.", bn: "বিড়ালদের কাছে ফিরে আসি: খোলা ঢাকনাগুলো $100$ পর্যন্ত পূর্ণবর্গ — $1,4,9,\\ldots,100$ — তাই $\\lfloor\\sqrt{100}\\rfloor=10$টি ঢাকনা খোলা থাকে।" },
+      ],
+      ifNew: [
+        { en: "A divisor of $n$ is a whole number that divides $n$ with no remainder. Every $n$ has at least $1$ and $n$ as divisors.", bn: "$n$-এর উৎপাদক হলো এমন পূর্ণসংখ্যা যা $n$-কে ভাগশেষ ছাড়া ভাগ করে। প্রতিটি $n$-এর অন্তত $1$ ও $n$ উৎপাদক থাকে।" },
+        { en: "Divisors come in pairs: if $d$ divides $n$, so does $n/d$. For $12$ the pairs are $1\\times12$, $2\\times6$, $3\\times4$.", bn: "উৎপাদক জোড়ায় আসে: $d$ যদি $n$-কে ভাগ করে, তবে $n/d$-ও ভাগ করে। $12$-এর জোড়া $1\\times12$, $2\\times6$, $3\\times4$।" },
+        { en: "A perfect square is a number you get by multiplying a whole number by itself: $9=3\\times3$, $25=5\\times5$, $36=6\\times6$.", bn: "পূর্ণবর্গ হলো এমন সংখ্যা যা একটি পূর্ণসংখ্যাকে নিজের সাথে গুণ করে পাওয়া যায়: $9=3\\times3$, $25=5\\times5$, $36=6\\times6$।" },
+        { en: "With just those three ideas — divisors, factor pairs, squares — the whole problem unfolds.", bn: "শুধু এই তিনটি ধারণা — উৎপাদক, উৎপাদক জোড়া, পূর্ণবর্গ — নিয়েই পুরো সমস্যাটি খুলে যায়।" },
       ],
       example: {
-        en: "Box 9 has divisors 1, 3, 9 (three, odd) so it ends open; box 10 has 1, 2, 5, 10 (four, even) so it ends closed.",
-        bn: "9 নম্বর বাক্সের উৎপাদক 1, 3, 9 (তিনটি, বিজোড়) তাই খোলা থাকে; 10 নম্বরের 1, 2, 5, 10 (চারটি, জোড়) তাই বন্ধ থাকে।",
+        en: "Box $9$: divisors $1,3,9$ — three flips, so it ends open. Box $10$: divisors $1,2,5,10$ — four flips, so it ends closed.",
+        bn: "বাক্স $9$: উৎপাদক $1,3,9$ — তিনবার উল্টায়, তাই খোলা থাকে। বাক্স $10$: উৎপাদক $1,2,5,10$ — চারবার উল্টায়, তাই বন্ধ থাকে।",
       },
+      visual: { kind: "factor-pairs", items: [{ n: 24 }, { n: 25 }] },
+      check: {
+        q: { en: "Box $36$ is a perfect square. If its lid follows the same rule, how many flips does it get — odd or even?", bn: "বাক্স $36$ একটি পূর্ণবর্গ। একই নিয়মে চললে এর ঢাকনা কতবার উল্টায় — বিজোড় না জোড়?" },
+        options: [
+          { en: "$9$ flips — odd, so it ends open", bn: "$9$ বার — বিজোড়, তাই খোলা থাকে" },
+          { en: "$10$ flips — even, so it ends closed", bn: "$10$ বার — জোড়, তাই বন্ধ থাকে" },
+          { en: "$8$ flips — even, so it ends closed", bn: "$8$ বার — জোড়, তাই বন্ধ থাকে" },
+        ],
+        answer: 0,
+        explain: { en: "$36=6^2$. Its pairs are $1\\times36$, $2\\times18$, $3\\times12$, $4\\times9$, and $6\\times6$; the $6$ pairs with itself, giving $9$ divisors — odd.", bn: "$36=6^2$। এর জোড়া $1\\times36$, $2\\times18$, $3\\times12$, $4\\times9$ এবং $6\\times6$; $6$ নিজের সাথে জোড়া বাঁধে, ফলে $9$টি উৎপাদক — বিজোড়।" },
+      },
+      formal: {
+        en: "Let $n=\\prod p_i^{a_i}$. Then $\\tau(n)=\\prod(a_i+1)$ is odd iff every $a_i$ is even — that is, iff $n$ is a perfect square.",
+        bn: "ধরি $n=\\prod p_i^{a_i}$। তাহলে $\\tau(n)=\\prod(a_i+1)$ বিজোড় হবে ঠিক যখন প্রতিটি $a_i$ জোড় — অর্থাৎ $n$ পূর্ণবর্গ।",
+      }
     },
     hints: [
       { en: "For box $i$, how many times is its lid toggled in total?", bn: "$i$ নম্বর বাক্সের ঢাকনা মোট কতবার উল্টায়?" },

@@ -11,6 +11,20 @@ export interface SolutionStep {
   body: L10n;
 }
 
+/** 1 = recall a tool, 2 = one idea to apply, 3 = a foundational insight. */
+export type ConceptDepth = 1 | 2 | 3;
+
+export interface ConceptCheck {
+  q: L10n;
+  options: L10n[];
+  /** Index of the correct option. */
+  answer: number;
+  /** Shown after a correct answer. */
+  explain: L10n;
+}
+
+export type ConceptVisual = { kind: "factor-pairs"; items: { n: number }[] };
+
 export interface ConceptBlock {
   /** The transferable tool/technique name. */
   title: L10n;
@@ -20,6 +34,18 @@ export interface ConceptBlock {
   points: L10n[];
   /** A tiny worked example (optional). */
   example?: L10n;
+  depth?: ConceptDepth;
+  /** What this builds on, shown as small chips. */
+  prereq?: L10n[];
+  /** "Why it is true" moves, concrete first. */
+  why?: L10n[];
+  /** A foundation mini-lesson for a student who has not met the prerequisites. */
+  ifNew?: L10n[];
+  /** One ungraded self-check. */
+  check?: ConceptCheck;
+  /** Formal statement, shown last. */
+  formal?: L10n;
+  visual?: ConceptVisual;
 }
 
 export interface Problem {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getProblem, problemsByRound, getRound, topicNameOf, relatedProblems } from "../content";
+import { ConceptSection } from "../components/ConceptSection";
 import { useSettings } from "../lib/i18n";
 import { useProgress, setStatus as markStatus, setNote as storeNote, getProblemState } from "../lib/progress";
 import type { Status } from "../lib/progress";
@@ -74,25 +75,7 @@ export function Problem({ problemId }: { problemId: string }) {
         <ProblemFigure problemId={p.id} />
       </section>
 
-      <section className="card concept-card">
-        <div className="card-eyebrow">{t("concept")}</div>
-        <h2 className="card-title">{L(p.concept.title)}</h2>
-        <p><MathText text={L(p.concept.intro)} /></p>
-        <div className="key-ideas">
-          <h4>{t("key_ideas")}</h4>
-          <ul>
-            {p.concept.points.map((pt, i) => (
-              <li key={i}><MathText text={L(pt)} /></li>
-            ))}
-          </ul>
-        </div>
-        {p.concept.example ? (
-          <div className="worked">
-            <h4>{t("worked_example")}</h4>
-            <p><MathText text={L(p.concept.example)} /></p>
-          </div>
-        ) : null}
-      </section>
+      <ConceptSection concept={p.concept} />
 
       <section className="card attempt-card">
         <div className="attempt-head">

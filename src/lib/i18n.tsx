@@ -107,6 +107,17 @@ const dict: Dict = {
   view_tracks: { en: "View topic tracks", bn: "টপিক ট্র্যাক দেখো" },
   skip_to_content: { en: "Skip to content", bn: "মূল কন্টেন্টে যাও" },
   theme_toggle: { en: "Toggle theme", bn: "থিম বদলাও" },
+  why_title: { en: "Why it's true", bn: "এটা কেন সত্য" },
+  if_new_title: { en: "New to this? Start here", bn: "এটা নতুন? এখান থেকে শুরু করো" },
+  check_title: { en: "Check yourself", bn: "নিজেকে যাচাই করো" },
+  formal_title: { en: "Formal statement", bn: "আনুষ্ঠানিক রূপ" },
+  prereq_label: { en: "Builds on", bn: "যার উপর দাঁড়িয়ে" },
+  correct: { en: "Correct", bn: "সঠিক" },
+  not_quite: { en: "Not quite — think about the pairs", bn: "ঠিক নয় — জোড়াগুলো ভাবো" },
+  fp_title: { en: "Factor pairs", bn: "উৎপাদক জোড়া" },
+  fp_same: { en: "pairs with itself", bn: "নিজের সাথে জোড়া" },
+  fp_count: { en: "divisors", bn: "উৎপাদক" },
+  fp_caption: { en: "Every divisor d pairs with n ÷ d; the square root is the only one that pairs with itself.", bn: "প্রতিটি উৎপাদক d জোড়া বাঁধে n ÷ d-এর সাথে; কেবল বর্গমূলই নিজের সাথে জোড়া বাঁধে।" },
 };
 
 interface Ctx {
