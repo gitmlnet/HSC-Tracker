@@ -114,6 +114,7 @@ const dict: Dict = {
   prereq_label: { en: "Builds on", bn: "যার উপর দাঁড়িয়ে" },
   correct: { en: "Correct", bn: "সঠিক" },
   not_quite: { en: "Not quite — think about the pairs", bn: "ঠিক নয় — জোড়াগুলো ভাবো" },
+  symbols_title: { en: "Symbols you need", bn: "যে চিহ্নগুলো দরকার" },
   terms_title: { en: "Words you need", bn: "যে শব্দগুলো দরকার" },
   lesson_title: { en: "The idea, step by step", bn: "ধারণাটি ধাপে ধাপে" },
   traps_title: { en: "Common traps", bn: "সাধারণ ভুল" },

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { useSettings } from "../lib/i18n";
 import { MathText } from "./MathText";
+import { symbolsFor } from "../content/symbols";
 import type {
   ConceptBlock,
   ConceptVisual,
@@ -63,11 +64,11 @@ function Visual({ visual }: { visual: ConceptVisual }) {
   return null;
 }
 
-function Terms({ terms }: { terms: TermDef[] }) {
+function Terms({ title, terms }: { title?: string; terms: TermDef[] }) {
   const { t, L } = useSettings();
   return (
     <div className="terms">
-      <h4 className="layer-heading">{t("terms_title")}</h4>
+      <h4 className="layer-heading">{title ?? t("terms_title")}</h4>
       <div className="terms-grid">
         {terms.map((tm, i) => (
           <div className="term-card" key={i}>
@@ -151,6 +152,7 @@ export function ConceptSection({ concept, openFoundation = false }: { concept: C
   const depth = concept.depth ?? 1;
   const hasLesson = !!(concept.lesson && concept.lesson.length);
   const checks = concept.checks && concept.checks.length ? concept.checks : concept.check ? [concept.check] : [];
+  const syms = symbolsFor(concept);
 
   return (
     <section className="card concept-card">
@@ -164,6 +166,8 @@ export function ConceptSection({ concept, openFoundation = false }: { concept: C
           {concept.prereq.map((x, i) => (<span key={i} className="topic-chip">{L(x)}</span>))}
         </div>
       ) : null}
+
+      {syms.length ? <Terms title={t("symbols_title")} terms={syms} /> : null}
 
       {hasLesson ? (
         <>
