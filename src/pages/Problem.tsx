@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getProblem, problemsByRound, getRound, topicNameOf, relatedProblems } from "../content";
+import { getProblem, problemsByRound, problemsByTopic, getRound, topicNameOf, relatedProblems } from "../content";
 import { ConceptSection } from "../components/ConceptSection";
 import { useSettings } from "../lib/i18n";
 import { useProgress, setStatus as markStatus, setNote as storeNote, getProblemState } from "../lib/progress";
@@ -36,6 +36,10 @@ export function Problem({ problemId }: { problemId: string }) {
   const prev = idx > 0 ? list[idx - 1] : undefined;
   const next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : undefined;
 
+  const topicList = problemsByTopic(p.topics[0]);
+  const topicMastered = topicList.filter((x) => prog.problems[x.id]?.status === "mastered").length;
+  const openFoundation =
+    (p.concept.depth ?? 1) >= 3 && (topicList.length ? topicMastered / topicList.length : 0) < 0.34;
   const st: Status = prog.problems[p.id]?.status ?? "new";
   const statusText =
     st === "mastered" ? t("mastered") : st === "solved" ? t("solved") : st === "learning" ? t("learning") : t("not_started");
@@ -75,7 +79,7 @@ export function Problem({ problemId }: { problemId: string }) {
         <ProblemFigure problemId={p.id} />
       </section>
 
-      <ConceptSection concept={p.concept} />
+      <ConceptSection key={p.id} concept={p.concept} openFoundation={openFoundation} />
 
       <section className="card attempt-card">
         <div className="attempt-head">

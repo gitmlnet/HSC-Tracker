@@ -88,7 +88,7 @@ function Check({ check }: { check: ConceptCheck }) {
   );
 }
 
-export function ConceptSection({ concept }: { concept: ConceptBlock }) {
+export function ConceptSection({ concept, openFoundation = false }: { concept: ConceptBlock; openFoundation?: boolean }) {
   const { t, L } = useSettings();
   const depth = concept.depth ?? 1;
   return (
@@ -105,7 +105,7 @@ export function ConceptSection({ concept }: { concept: ConceptBlock }) {
       ) : null}
 
       {concept.ifNew && concept.ifNew.length ? (
-        <Disclosure title={t("if_new_title")}>
+        <Disclosure title={t("if_new_title")} defaultOpen={openFoundation}>
           <ul className="ifnew-list">
             {concept.ifNew.map((m, i) => (<li key={i}><MathText text={L(m)} /></li>))}
           </ul>
@@ -127,9 +127,15 @@ export function ConceptSection({ concept }: { concept: ConceptBlock }) {
       {depth >= 2 && concept.why && concept.why.length ? (
         <Disclosure title={t("why_title")} defaultOpen>
           {concept.visual ? <Visual visual={concept.visual} /> : null}
-          <ol className="why-list">
-            {concept.why.map((m, i) => (<li key={i}><MathText text={L(m)} /></li>))}
-          </ol>
+          {concept.why.length === 1 ? (
+            <ul className="why-list">
+              <li><MathText text={L(concept.why[0])} /></li>
+            </ul>
+          ) : (
+            <ol className="why-list">
+              {concept.why.map((m, i) => (<li key={i}><MathText text={L(m)} /></li>))}
+            </ol>
+          )}
         </Disclosure>
       ) : null}
 

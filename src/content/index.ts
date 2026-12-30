@@ -3,8 +3,12 @@ import { rounds, topics } from "./rounds";
 import { chattogram2026 } from "./problems/chattogram-2026";
 import { dhaka2026 } from "./problems/dhaka-2026";
 import { national2026 } from "./problems/national-2026";
+import { conceptExtras } from "./concept-depth";
 
-export const allProblems: Problem[] = [...chattogram2026, ...dhaka2026, ...national2026];
+const applyExtras = (p: Problem): Problem =>
+  conceptExtras[p.id] ? { ...p, concept: { ...p.concept, ...conceptExtras[p.id] } } : p;
+
+export const allProblems: Problem[] = [...chattogram2026, ...dhaka2026, ...national2026].map(applyExtras);
 export { rounds, topics };
 
 export const getProblem = (id: string): Problem | undefined =>
