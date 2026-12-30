@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { allProblems, rounds, problemsByRound } from "../content";
 import { useSettings } from "../lib/i18n";
 import { useProgress, counts, resetAll, exportProgress, importProgress } from "../lib/progress";
@@ -10,6 +10,12 @@ export function ProgressPage() {
   const c = counts();
   const doneAll = c.solved + c.mastered;
   const fileRef = useRef<HTMLInputElement>(null);
+  const [flash, setFlash] = useState("");
+
+  const say = (msg: string) => {
+    setFlash(msg);
+    window.setTimeout(() => setFlash(""), 2600);
+  };
 
   const doneForRound = (roundId: string) => {
     const ids = new Set(problemsByRound(roundId).map((p) => p.id));
@@ -25,8 +31,12 @@ export function ProgressPage() {
     const a = document.createElement("a");
     a.href = url;
     a.download = "bdmo-progress.json";
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    // Defer revocation so browsers that cancel an immediate revoke still save the file.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    say(t("exported_msg"));
   };
 
   const onImport = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -34,10 +44,17 @@ export function ProgressPage() {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === "string") importProgress(reader.result);
+      if (typeof reader.result !== "string") return;
+      const ok = importProgress(reader.result);
+      say(ok ? t("imported_msg") : t("import_invalid"));
     };
     reader.readAsText(file);
     e.target.value = "";
+  };
+
+  const confirmImport = () => {
+    const msg = lang === "bn" ? "বর্তমান অগ্রগতি প্রতিস্থাপন করবে?" : "Replace your current progress with this file?";
+    if (window.confirm(msg)) fileRef.current?.click();
   };
 
   return (
@@ -76,7 +93,7 @@ export function ProgressPage() {
 
       <div className="btn-row">
         <button type="button" className="btn btn-ghost btn-sm" onClick={onExport}>{t("export_progress")}</button>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => fileRef.current?.click()}>{t("import_progress")}</button>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={confirmImport}>{t("import_progress")}</button>
         <button
           type="button"
           className="btn btn-sm btn-ghost danger"
@@ -86,6 +103,7 @@ export function ProgressPage() {
         >
           {t("reset_progress")}
         </button>
+        <span className="muted small" role="status" aria-live="polite">{flash}</span>
         <input ref={fileRef} type="file" accept="application/json" hidden onChange={onImport} />
       </div>
     </div>

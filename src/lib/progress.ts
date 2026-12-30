@@ -81,15 +81,25 @@ export function exportProgress(): string {
 
 export function importProgress(json: string): boolean {
   try {
-    const p = JSON.parse(json) as Progress;
-    if (p && typeof p === "object" && p.problems) {
-      commit(p);
-      return true;
+    const parsed = JSON.parse(json) as { problems?: Record<string, unknown> };
+    const src = parsed && typeof parsed === "object" ? parsed.problems : null;
+    if (!src || typeof src !== "object") return false;
+    const valid = new Set<Status>(["new", "learning", "solved", "mastered"]);
+    const problems: Record<string, PState> = {};
+    for (const [id, raw] of Object.entries(src)) {
+      const v = (raw ?? {}) as Partial<PState>;
+      problems[id] = {
+        status: v.status && valid.has(v.status) ? v.status : "new",
+        attempts: Number.isFinite(v.attempts) ? (v.attempts as number) : 0,
+        lastSeen: Number.isFinite(v.lastSeen) ? (v.lastSeen as number) : 0,
+        note: typeof v.note === "string" ? v.note : "",
+      };
     }
+    commit({ problems });
+    return true;
   } catch {
-    /* ignore */
+    return false;
   }
-  return false;
 }
 
 export function useProgress(): Progress {
