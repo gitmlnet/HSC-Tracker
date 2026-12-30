@@ -307,3 +307,26 @@ ul, ol { margin: 0.2em 0 0.8em; padding-left: 1.2em; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* --- Learning aids: figures, glossary, step-by-step reveal --- */
+.statement-top { display:flex; gap:14px; align-items:flex-start; justify-content:space-between; }
+.statement-top .statement { flex:1 1 auto; }
+.fig-wrap { margin:18px 0 2px; display:flex; flex-direction:column; align-items:center; }
+.fig { width:100%; max-width:460px; height:auto; }
+.fig-circle { fill:none; stroke:var(--border-strong); stroke-width:1.4; }
+.fig-line { stroke:var(--muted); stroke-width:1.6; stroke-linecap:round; }
+.fig-dash { stroke-dasharray:5 5; }
+.fig-pt { fill:var(--accent); }
+.fig-lbl { fill:var(--text); font-size:15px; font-weight:600; font-family:var(--font-serif); }
+.fig-wrap figcaption { margin-top:6px; font-size:0.78rem; color:var(--muted); letter-spacing:0.04em; }
+.glossary-btn { white-space:nowrap; }
+.glossary-overlay { position:fixed; inset:0; background:rgba(5,9,16,0.62); display:flex; align-items:center; justify-content:center; padding:18px; z-index:50; }
+.glossary-panel { background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--radius); box-shadow:var(--shadow); width:min(560px,100%); max-height:82vh; overflow:auto; padding:20px 22px; }
+.glossary-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.glossary-head h3 { font-family:var(--font-serif); font-size:1.15rem; }
+.glossary-list { margin:14px 0 0; }
+.gloss-item { padding:10px 0; border-top:1px solid var(--border); }
+.gloss-term { display:flex; align-items:baseline; gap:10px; font-weight:600; color:var(--text); }
+.gloss-tex { color:var(--accent); }
+.gloss-def { margin:4px 0 0; color:var(--muted); font-size:0.92rem; line-height:1.55; }
+.step-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px; }

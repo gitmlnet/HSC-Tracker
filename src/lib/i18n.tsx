@@ -92,6 +92,13 @@ const dict: Dict = {
   footer: { en: "Built for BDMO Higher Secondary aspirants. Answers independently verified.", bn: "BDMO উচ্চমাধ্যমিক শিক্ষার্থীদের জন্য নির্মিত। উত্তর স্বাধীনভাবে যাচাইকৃত।" },
   empty_topic: { en: "No problems tagged here yet.", bn: "এখানে এখনো কোনো সমস্যা নেই।" },
   all_rounds: { en: "All rounds", bn: "সব রাউন্ড" },
+  reveal_next_step: { en: "Reveal next step", bn: "পরের ধাপ দেখাও" },
+  show_all_steps: { en: "Reveal all steps", bn: "সব ধাপ দেখাও" },
+  step: { en: "Step", bn: "ধাপ" },
+  glossary: { en: "Glossary", bn: "পরিভাষা" },
+  glossary_title: { en: "Glossary of symbols and terms", bn: "প্রতীক ও পরিভাষার অভিধান" },
+  glossary_sub: { en: "Tap a term for a plain-language meaning.", bn: "সহজ ভাষায় অর্থ দেখতে শব্দে চাপ দাও।" },
+  figure_label: { en: "Diagram", bn: "চিত্র" },
 };
 
 interface Ctx {

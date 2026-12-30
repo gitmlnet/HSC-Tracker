@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getProblem, problemsByRound, getRound, topicNameOf } from "../content";
 import { useSettings } from "../lib/i18n";
 import { useProgress, setStatus as markStatus, setNote as storeNote, getProblemState } from "../lib/progress";
@@ -6,6 +6,8 @@ import type { Status } from "../lib/progress";
 import { navigate } from "../lib/router";
 import { MathText } from "../components/MathText";
 import { HintLadder } from "../components/HintLadder";
+import { ProblemFigure } from "../components/ProblemFigure";
+import { Glossary } from "../components/Glossary";
 import { Timer } from "../components/Timer";
 import { Badge, DifficultyDots } from "../components/ui";
 
@@ -13,12 +15,19 @@ export function Problem({ problemId }: { problemId: string }) {
   const { t, L, lang } = useSettings();
   const prog = useProgress();
   const p = getProblem(problemId);
-  const [revealed, setRevealed] = useState(false);
+  const [stepsShown, setStepsShown] = useState(0);
   const [transferShown, setTransferShown] = useState(false);
   const [note, setNote] = useState(() => getProblemState(problemId).note);
 
+  useEffect(() => {
+    setStepsShown(0);
+    setTransferShown(false);
+    setNote(getProblemState(problemId).note);
+  }, [problemId]);
+
   if (!p) return <div className="page"><p>Problem not found.</p></div>;
 
+  const totalSteps = p.solution.steps.length;
   const round = getRound(p.roundId);
   const list = problemsByRound(p.roundId);
   const idx = list.findIndex((x) => x.id === p.id);
@@ -28,6 +37,8 @@ export function Problem({ problemId }: { problemId: string }) {
   const st: Status = prog.problems[p.id]?.status ?? "new";
   const statusText =
     st === "mastered" ? t("mastered") : st === "solved" ? t("solved") : st === "learning" ? t("learning") : t("not_started");
+
+  const revealNext = () => setStepsShown((n) => Math.min(n + 1, totalSteps));
 
   return (
     <div className="page problem-page">
@@ -55,7 +66,11 @@ export function Problem({ problemId }: { problemId: string }) {
       </header>
 
       <section className="card statement-card">
-        <MathText text={L(p.statement)} className="statement" />
+        <div className="statement-top">
+          <MathText text={L(p.statement)} className="statement" />
+          <Glossary />
+        </div>
+        <ProblemFigure problemId={p.id} />
       </section>
 
       <section className="card concept-card">
@@ -88,24 +103,40 @@ export function Problem({ problemId }: { problemId: string }) {
         </div>
         <HintLadder hints={p.hints} />
         <div className="reveal-row">
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => {
-              setRevealed(true);
-              if (st === "new") markStatus(p.id, "learning");
-            }}
-          >
-            {revealed ? t("solution") : t("reveal_solution")} →
-          </button>
+          {stepsShown === 0 ? (
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                setStepsShown(1);
+                if (st === "new") markStatus(p.id, "learning");
+              }}
+            >
+              {t("reveal_solution")} →
+            </button>
+          ) : stepsShown < totalSteps ? (
+            <>
+              <button type="button" className="btn btn-primary" onClick={revealNext}>
+                {t("reveal_next_step")} →
+              </button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setStepsShown(totalSteps)}>
+                {t("show_all_steps")}
+              </button>
+              <span className="muted small">{stepsShown} / {totalSteps}</span>
+            </>
+          ) : (
+            <span className="muted small">✓ {t("solution")}</span>
+          )}
         </div>
       </section>
 
-      {revealed ? (
+      {stepsShown > 0 ? (
         <section className="card solution-card">
-          <div className="card-eyebrow">{t("solution")}</div>
+          <div className="card-eyebrow">
+            {t("solution")} · {stepsShown} / {totalSteps}
+          </div>
           <ol className="steps">
-            {p.solution.steps.map((s, i) => (
+            {p.solution.steps.slice(0, stepsShown).map((s, i) => (
               <li key={i} className="step">
                 <div className="step-title">
                   <span className="step-no">{i + 1}</span>
@@ -115,39 +146,53 @@ export function Problem({ problemId }: { problemId: string }) {
               </li>
             ))}
           </ol>
-          <div className="final-answer">
-            <span className="fa-label">{t("final_answer")}</span>
-            <span className="fa-val"><MathText text={L(p.solution.finalAnswer)} /></span>
-          </div>
 
-          {p.pitfalls && p.pitfalls.length ? (
-            <div className="pitfalls">
-              <h4>{t("pitfalls")}</h4>
-              <ul>
-                {p.pitfalls.map((x, i) => (
-                  <li key={i}><MathText text={L(x)} /></li>
-                ))}
-              </ul>
+          {stepsShown < totalSteps ? (
+            <div className="step-actions">
+              <button type="button" className="btn btn-primary" onClick={revealNext}>
+                {t("reveal_next_step")} →
+              </button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setStepsShown(totalSteps)}>
+                {t("show_all_steps")}
+              </button>
             </div>
-          ) : null}
+          ) : (
+            <>
+              <div className="final-answer">
+                <span className="fa-label">{t("final_answer")}</span>
+                <span className="fa-val"><MathText text={L(p.solution.finalAnswer)} /></span>
+              </div>
 
-          {p.transfer ? (
-            <div className="transfer">
-              <div className="card-eyebrow">{t("transfer")}</div>
-              <p className="muted small">{t("transfer_d")}</p>
-              <p className="transfer-q"><MathText text={L(p.transfer.problem)} /></p>
-              {transferShown ? (
-                <div className="transfer-ans">
-                  <span className="muted small">{t("final_answer")}: </span>
-                  <MathText text={L(p.transfer.answer)} />
+              {p.pitfalls && p.pitfalls.length ? (
+                <div className="pitfalls">
+                  <h4>{t("pitfalls")}</h4>
+                  <ul>
+                    {p.pitfalls.map((x, i) => (
+                      <li key={i}><MathText text={L(x)} /></li>
+                    ))}
+                  </ul>
                 </div>
-              ) : (
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => setTransferShown(true)}>
-                  {t("show_transfer_answer")}
-                </button>
-              )}
-            </div>
-          ) : null}
+              ) : null}
+
+              {p.transfer ? (
+                <div className="transfer">
+                  <div className="card-eyebrow">{t("transfer")}</div>
+                  <p className="muted small">{t("transfer_d")}</p>
+                  <p className="transfer-q"><MathText text={L(p.transfer.problem)} /></p>
+                  {transferShown ? (
+                    <div className="transfer-ans">
+                      <span className="muted small">{t("final_answer")}: </span>
+                      <MathText text={L(p.transfer.answer)} />
+                    </div>
+                  ) : (
+                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => setTransferShown(true)}>
+                      {t("show_transfer_answer")}
+                    </button>
+                  )}
+                </div>
+              ) : null}
+            </>
+          )}
         </section>
       ) : null}
 
