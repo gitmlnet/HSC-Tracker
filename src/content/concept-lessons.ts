@@ -431,8 +431,8 @@ export const conceptLessons: Record<string, Partial<ConceptBlock>> = {
           "bn": "উৎপাদক সূত্র"
         },
         "meaning": {
-          "en": "If $n=p_1^{a_1}\\cdots p_r^{a_r}$ then $\\tau(n)=(a_1+1)\\cdots(a_r+1)$.",
-          "bn": "যদি $n=p_1^{a_1}\\cdots p_r^{a_r}$ হয় তবে $\\tau(n)=(a_1+1)\\cdots(a_r+1)$।"
+          "en": "If $n=p_1^{a_1}p_2^{a_2}\\cdots$, then $\\tau(n)=(a_1+1)(a_2+1)\\cdots$: for each prime you may use it $0,1,\\ldots,a_i$ times, giving $a_i+1$ choices.",
+          "bn": "যদি $n=p_1^{a_1}p_2^{a_2}\\cdots$ হয়, তবে $\\tau(n)=(a_1+1)(a_2+1)\\cdots$: প্রতিটি মৌলিক $0,1,\\ldots,a_i$ বার ব্যবহার করা যায়, তাই $a_i+1$টি নির্বাচন।"
         },
         "example": {
           "en": "$72=2^3\\cdot3^2$, so $\\tau(72)=4\\cdot3=12$.",
@@ -471,16 +471,30 @@ export const conceptLessons: Record<string, Partial<ConceptBlock>> = {
       },
       {
         "title": {
-          "en": "Use the divisor formula on $m^2$",
-          "bn": "$m^2$-এ উৎপাদক সূত্র ব্যবহার করো"
+          "en": "Write $m$ using its primes",
+          "bn": "m-কে তার মৌলিকগুলো দিয়ে লেখো"
         },
         "body": {
-          "en": "Write $m=\\prod p^{b}$. Then $m^2=\\prod p^{2b}$, so $\\tau(m^2)=\\prod(2b+1)$ is always odd. The condition becomes $m=\\tau(m^2)$.",
-          "bn": "$m=\\prod p^{b}$ লেখো। তখন $m^2=\\prod p^{2b}$, তাই $\\tau(m^2)=\\prod(2b+1)$ সর্বদা বিজোড়। শর্ত দাঁড়ায় $m=\\tau(m^2)$।"
+          "en": "Every whole number is a product of primes: $m=p_1^{b_1}\\times p_2^{b_2}\\times\\cdots$, where each $p$ is a prime and $b$ says how many times it appears. The symbol $\\prod$ just means “multiply these factors”.",
+          "bn": "প্রতিটি পূর্ণসংখ্যা মৌলিকের গুণফল: $m=p_1^{b_1}\\times p_2^{b_2}\\times\\cdots$, যেখানে প্রতিটি $p$ মৌলিক এবং $b$ বলে এটি কতবার আছে। $\\prod$ চিহ্নের মানে “এই উৎপাদকগুলো গুণ করো”।"
         },
         "example": {
-          "en": "$m=6$: $m^2=36=2^2\\cdot3^2$, $\\tau=9$.",
-          "bn": "$m=6$: $m^2=36=2^2\\cdot3^2$, $\\tau=9$।"
+          "en": "$m=6=2^1\\times3^1$: here $p_1=2,b_1=1$ and $p_2=3,b_2=1$.",
+          "bn": "$m=6=2^1\\times3^1$: এখানে $p_1=2,b_1=1$ এবং $p_2=3,b_2=1$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Square $m$, then count divisors",
+          "bn": "m-এর বর্গ করো, তারপর উৎপাদক গোনো"
+        },
+        "body": {
+          "en": "Squaring doubles every exponent: $m^2=p_1^{2b_1}\\times p_2^{2b_2}\\times\\cdots$. The divisor formula gives one factor $(e+1)$ for each exponent $e$, so $\\tau(m^2)=(2b_1+1)(2b_2+1)\\cdots$. Every factor is odd, so $\\tau(m^2)$ is odd. We must test $m=\\tau(m^2)$.",
+          "bn": "বর্গ করলে প্রতিটি ঘাত দ্বিগুণ হয়: $m^2=p_1^{2b_1}\\times p_2^{2b_2}\\times\\cdots$। উৎপাদক সূত্র প্রতিটি ঘাত $e$-এর জন্য একটি $(e+1)$ উৎপাদক দেয়, তাই $\\tau(m^2)=(2b_1+1)(2b_2+1)\\cdots$। প্রতিটি উৎপাদক বিজোড়, তাই $\\tau(m^2)$ বিজোড়। এখন $m=\\tau(m^2)$ পরীক্ষা করতে হবে।"
+        },
+        "example": {
+          "en": "$m=6=2^1\\times3^1\\Rightarrow m^2=36=2^2\\times3^2$, so $\\tau(36)=(2+1)(2+1)=9$.",
+          "bn": "$m=6=2^1\\times3^1\\Rightarrow m^2=36=2^2\\times3^2$, তাই $\\tau(36)=(2+1)(2+1)=9$।"
         }
       },
       {
