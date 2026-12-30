@@ -9,3 +9,11 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>
 );
+
+// Register the offline service worker (production only).
+const viteEnv = (import.meta as unknown as { env?: { PROD?: boolean } }).env;
+if (viteEnv?.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}

@@ -26,6 +26,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="app">
+      <a href="#main" className="skip-link">{t("skip_to_content")}</a>
       <header className="topbar">
         <a className="brand" href="#/" aria-label={t("appName")}>
           <span className="brand-mark" aria-hidden="true" />
@@ -37,6 +38,7 @@ export function Layout({ children }: { children: ReactNode }) {
               key={n.key}
               type="button"
               className={isActive(n.path) ? "navlink active" : "navlink"}
+              aria-current={isActive(n.path) ? "page" : undefined}
               onClick={() => navigate(n.path)}
             >
               {n.label}
@@ -45,10 +47,10 @@ export function Layout({ children }: { children: ReactNode }) {
         </nav>
         <div className="controls">
           <div className="lang-switch" role="group" aria-label="Language">
-            <button type="button" className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>
+            <button type="button" aria-pressed={lang === "en"} className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>
               EN
             </button>
-            <button type="button" className={lang === "bn" ? "on" : ""} onClick={() => setLang("bn")}>
+            <button type="button" aria-pressed={lang === "bn"} className={lang === "bn" ? "on" : ""} onClick={() => setLang("bn")}>
               বাংলা
             </button>
           </div>
@@ -56,22 +58,23 @@ export function Layout({ children }: { children: ReactNode }) {
             type="button"
             className="icon-btn"
             aria-pressed={plain}
+            aria-label={t("plain_toggle")}
             title={t("plain_toggle")}
             onClick={() => setPlain(!plain)}
           >
-            <span className="plain-label">∑</span>
+            <span className="plain-label" aria-hidden="true">∑</span>
           </button>
           <button
             type="button"
             className="icon-btn"
-            aria-label="Toggle theme"
+            aria-label={t("theme_toggle")}
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           >
-            {theme === "dark" ? "☀" : "☾"}
+            <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
           </button>
         </div>
       </header>
-      <main className="main">{children}</main>
+      <main id="main" className="main" tabIndex={-1}>{children}</main>
       <footer className="footer">
         <span>{t("footer")}</span>
       </footer>

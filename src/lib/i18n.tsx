@@ -105,6 +105,8 @@ const dict: Dict = {
   related_title: { en: "Related problems", bn: "সম্পর্কিত সমস্যা" },
   related_sub: { en: "Same idea, different surface - practise the transfer.", bn: "একই ধারণা, ভিন্ন রূপ - স্থানান্তর অনুশীলন করো।" },
   view_tracks: { en: "View topic tracks", bn: "টপিক ট্র্যাক দেখো" },
+  skip_to_content: { en: "Skip to content", bn: "মূল কন্টেন্টে যাও" },
+  theme_toggle: { en: "Toggle theme", bn: "থিম বদলাও" },
 };
 
 interface Ctx {

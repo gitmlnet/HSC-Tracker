@@ -336,3 +336,12 @@ ul, ol { margin: 0.2em 0 0.8em; padding-left: 1.2em; }
 .related-item:hover { border-color:var(--border-strong); }
 .ri-round { font-weight:600; white-space:nowrap; }
 .ri-concepts { color:var(--muted); font-size:0.85rem; margin-left:auto; text-align:right; }
+
+/* --- Accessibility: skip link, focus visibility, reduced motion --- */
+.skip-link { position:absolute; left:-9999px; top:8px; z-index:100; background:var(--accent); color:var(--accent-ink); padding:8px 14px; border-radius:8px; font-weight:600; }
+.skip-link:focus { left:12px; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.main:focus { outline:none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+}

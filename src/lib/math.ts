@@ -6,7 +6,7 @@ export function renderTex(tex: string, display = false): string {
       displayMode: display,
       throwOnError: false,
       strict: false,
-      output: "html",
+      output: "htmlAndMathml",
     });
   } catch {
     return escapeHtml(tex);
