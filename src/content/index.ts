@@ -5,12 +5,19 @@ import { dhaka2026 } from "./problems/dhaka-2026";
 import { national2026 } from "./problems/national-2026";
 import { conceptExtras } from "./concept-depth";
 import { conceptLessons } from "./concept-lessons";
+import { conceptLessonsCg } from "./concept-lessons-cg";
+import { conceptLessonsDh } from "./concept-lessons-dh";
+import { conceptLessonsNt } from "./concept-lessons-nt";
 
 const applyExtras = (p: Problem): Problem => {
   const extra = conceptExtras[p.id];
   const lesson = conceptLessons[p.id];
-  if (!extra && !lesson) return p;
-  return { ...p, concept: { ...p.concept, ...extra, ...lesson } };
+  const cg = conceptLessonsCg[p.id];
+  const dh = conceptLessonsDh[p.id];
+  const nt = conceptLessonsNt[p.id];
+  const alias = p.id === "dhaka-hs-3" ? conceptLessons["chattogram-hs-6"] : undefined;
+  if (!extra && !lesson && !cg && !dh && !nt && !alias) return p;
+  return { ...p, concept: { ...p.concept, ...extra, ...lesson, ...cg, ...dh, ...nt, ...alias } };
 };
 
 export const allProblems: Problem[] = [...chattogram2026, ...dhaka2026, ...national2026].map(applyExtras);
