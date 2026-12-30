@@ -345,3 +345,91 @@ ul, ol { margin: 0.2em 0 0.8em; padding-left: 1.2em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
 }
+
+/* ============ Responsive hardening: phone / tablet / desktop ============ */
+html { -webkit-text-size-adjust: 100%; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+.app { min-height: 100dvh; }
+#main { scroll-margin-top: 84px; }
+
+/* flex items must be allowed to shrink, or long content overflows the page */
+.statement-top > .statement, .pr-left, .focus-body, .attempt-head > div, .related-item > * { min-width: 0; }
+.statement, .step-body, .paper-stmt, .gloss-def, .related-item, .final-answer { overflow-wrap: break-word; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+.mathblock { -webkit-overflow-scrolling: touch; }
+.nav { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+
+/* tablet */
+@media (max-width: 1024px) { .paper { padding: 20px; } }
+@media (max-width: 900px) {
+  .hero h1 { max-width: 26ch; }
+  .hero-sub { font-size: 1rem; }
+}
+
+/* phone */
+@media (max-width: 640px) {
+  .page { padding: 18px 14px 44px; }
+  .card { padding: 16px; }
+  .statement { font-size: 1.04rem; line-height: 1.7; }
+  .statement-top { flex-wrap: wrap; }
+  .glossary-btn { margin-left: auto; }
+  .fig-wrap { margin-top: 14px; }
+  .related-item { flex-wrap: wrap; }
+  .ri-concepts { flex-basis: 100%; margin-left: 0; text-align: left; }
+  .pager { flex-wrap: wrap; }
+  .mock-bar { position: static; }
+  .glossary-overlay { padding: 10px; align-items: flex-start; padding-top: max(10px, env(safe-area-inset-top)); }
+  .glossary-panel { padding: 16px; max-height: 86vh; width: 100%; }
+  .final-answer { padding: 12px 14px; }
+  .fa-val { font-size: 1.15rem; }
+  .progress-stats { width: 100%; }
+  .stat-row { gap: 8px; }
+  .stat { padding: 10px 12px; }
+  .stat-num { font-size: 1.5rem; }
+  .track-card, .round-card { padding: 14px; }
+}
+
+/* very small phones */
+@media (max-width: 380px) {
+  .brand-name { display: none; }
+  .controls { gap: 6px; }
+  .icon-btn { width: 34px; height: 34px; }
+  .lang-switch button { padding: 6px 8px; }
+  .page { padding: 16px 12px 40px; }
+  .btn { padding: 9px 13px; }
+  .navlink { padding: 8px 10px; }
+  .stat-row { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .progress-stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+}
+
+/* touch devices: comfortable tap targets */
+@media (pointer: coarse) {
+  .navlink, .btn, .chip, .track-chip, .lang-switch button { min-height: 42px; }
+  .icon-btn { width: 40px; height: 40px; }
+  .related-item { padding: 12px; }
+}
+
+/* notches / safe-area insets (viewport-fit=cover) */
+@supports (padding: env(safe-area-inset-top)) {
+  .topbar { padding-top: calc(12px + env(safe-area-inset-top)); padding-left: max(22px, env(safe-area-inset-left)); padding-right: max(22px, env(safe-area-inset-right)); }
+  .page { padding-left: max(22px, env(safe-area-inset-left)); padding-right: max(22px, env(safe-area-inset-right)); }
+  .footer { padding-bottom: calc(26px + env(safe-area-inset-bottom)); }
+  @media (max-width: 640px) {
+    .page { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  }
+}
+
+/* short landscape phones: don't let the sticky bar eat the screen */
+@media (max-height: 480px) and (orientation: landscape) {
+  .topbar { position: static; }
+  .hero { padding: 14px 0; }
+  .mock-bar { position: static; }
+}
+
+/* tablet portrait: give the nav its own row so nothing truncates */
+@media (max-width: 820px) {
+  .topbar { flex-wrap: wrap; }
+  .nav { order: 3; width: 100%; margin-left: 0; }
+  .mock-bar { position: static; }
+}

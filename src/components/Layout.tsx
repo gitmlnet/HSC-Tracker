@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSettings } from "../lib/i18n";
 import { useHashRoute, navigate } from "../lib/router";
 
@@ -12,6 +12,11 @@ export function Layout({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("bdmo.theme", theme);
   }, [theme]);
+
+  const activeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    activeRef.current?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [route]);
 
   const nav = [
     { key: "nav_home", path: "/", label: t("nav_home") },
@@ -36,6 +41,7 @@ export function Layout({ children }: { children: ReactNode }) {
           {nav.map((n) => (
             <button
               key={n.key}
+              ref={isActive(n.path) ? activeRef : undefined}
               type="button"
               className={isActive(n.path) ? "navlink active" : "navlink"}
               aria-current={isActive(n.path) ? "page" : undefined}
