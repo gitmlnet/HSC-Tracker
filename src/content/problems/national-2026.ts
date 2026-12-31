@@ -779,17 +779,17 @@ export const national2026: Problem[] = [
       "value": "3",
       "note": {
         "en": "The cubic factors as $(x-1)(x^2-x+1)$; the factors are coprime, so a prime-power value forces $x-1=1$, giving $n=3$.",
-        "bn": "ঘনকটি $(x-1)(x^2-x+1)$; উৎপাদকদ্বয় সহমৌলিক, তাই মৌলিক ঘাত হতে $x-1=1$, ফলে $n=3$।"
+        "bn": "ঘনকটি $(x-1)(x^2-x+1)$; উৎপাদকদ্বয় সহমৌলিক, তাই মৌলিক ঘাত হতে $x-1=1$ হতে হয়, ফলে $n=3$।"
       }
     },
     "concept": {
       "title": {
-        "en": "A prime power hiding in a cubic",
-        "bn": "ঘনকের মান থেকে মৌলিক ঘাত বের করা"
+        "en": "Find all prime-power values of $x^3-2x^2+2x-1$",
+        "bn": "$x^3-2x^2+2x-1$-এর সব মৌলিক ঘাত মান নির্ণয় করো"
       },
       "intro": {
-        "en": "A prime power contains only one prime. The cubic can be split into two factors that share no prime, and that rigidity leaves only one possible value.",
-        "bn": "মৌলিক ঘাতে কেবল একটি মৌলিক সংখ্যা থাকে। ঘনকটিকে এমন দুইটি সংখ্যার গুণফল হিসেবে লেখা যায় যাদের কোনো সাধারণ মৌলিক ভাজক নেই। এই কারণে সম্ভাব্য মান একটিই।"
+        "en": "We need every value of $n=x^3-2x^2+2x-1$ that is a prime power. The cubic factors into two coprime factors. If their product is a prime power, one of the factors must be $1$.",
+        "bn": "আমাদের $n=x^3-2x^2+2x-1$-এর সেই সব মান দরকার যেগুলো মৌলিক ঘাত। ঘনকটিকে দুইটি সহমৌলিক উৎপাদকের গুণফলে লেখা যায়। তাদের গুণফল মৌলিক ঘাত হলে একটি উৎপাদককে $1$ হতে হবে।"
       },
       "points": [
         {
@@ -797,12 +797,12 @@ export const national2026: Problem[] = [
           "bn": "উৎপাদকে ভাঙো: $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$।"
         },
         {
-          "en": "With $m=x-1$, $n=m(m^2+m+1)$ and $\\gcd(m,m^2+m+1)=1$.",
-          "bn": "$m=x-1$ ধরলে $n=m(m^2+m+1)$ এবং $\\gcd(m,m^2+m+1)=1$; অর্থাৎ দুইটির কোনো সাধারণ মৌলিক ভাজক নেই।"
+          "en": "With $m=x-1$, $n=m(m^2+m+1)$ and $\\gcd(m,m^2+m+1)=1$; the factors have no common prime divisor.",
+          "bn": "$m=x-1$ ধরলে $n=m(m^2+m+1)$ এবং $\\gcd(m,m^2+m+1)=1$; দুই উৎপাদকের কোনো সাধারণ মৌলিক ভাজক নেই।"
         },
         {
-          "en": "Coprime factors of $p^k$: one must be $1$.",
-          "bn": "$p^k$-এর দুইটি সহমৌলিক উৎপাদক থাকলে তার একটি অবশ্যই $1$ হবে।"
+          "en": "If coprime factors multiply to $p^k$, one factor must be $1$.",
+          "bn": "সহমৌলিক উৎপাদকের গুণফল $p^k$ হলে একটি উৎপাদককে $1$ হতে হবে।"
         },
         {
           "en": "$m^2+m+1\\ge3$, so $m=1$, $x=2$, $n=3$.",
@@ -876,7 +876,7 @@ export const national2026: Problem[] = [
         },
         {
           "title": {
-            "en": "Conclude and check",
+            "en": "Finish and check",
             "bn": "শেষ করো ও যাচাই করো"
           },
           "body": {

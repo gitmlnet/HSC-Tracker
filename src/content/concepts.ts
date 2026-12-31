@@ -35,16 +35,16 @@ export const conceptArticles: Record<string, ConceptArticle> = {
     },
     intuition: [
       {
-        en: "Factor a number into primes, and you see what it is built from. Most numbers use several primes: $12=2^2\\cdot3$. A prime power uses only one ingredient, repeated.",
-        bn: "কোনো সংখ্যাকে মৌলিক সংখ্যায় ভাঙলে বোঝা যায় এটি কোন কোন মৌলিক দিয়ে তৈরি। বেশিরভাগ সংখ্যায় একাধিক মৌলিক থাকে: $12=2^2\\cdot3$। মৌলিক ঘাতে থাকে একটিই মৌলিক, যা বারবার গুণ করা হয়।",
+        en: "Write a number as a product of primes. Those primes are its prime factors. Most numbers have several: $12=2^2\\cdot3$. A prime power has only one prime factor, repeated.",
+        bn: "কোনো সংখ্যাকে মৌলিক সংখ্যার গুণফল হিসেবে লেখো। ওই মৌলিক সংখ্যাগুলো তার মৌলিক উৎপাদক। বেশিরভাগ সংখ্যার একাধিক মৌলিক উৎপাদক থাকে: $12=2^2\\cdot3$। মৌলিক ঘাতের মৌলিক উৎপাদক একটিই, যা বারবার গুণ করা হয়।",
       },
       {
         en: "The exponent says how many times that prime is multiplied. $2^5=32$ means five 2s multiplied together; $7^1=7$ means one 7. So every prime is also a prime power.",
         bn: "ঘাত বলে দেয় ওই মৌলিকটি কতবার গুণ করা হয়েছে। $2^5=32$ মানে পাঁচটি 2 গুণ করা হয়েছে; $7^1=7$ মানে একটি 7। তাই প্রতিটি মৌলিক সংখ্যাও একটি মৌলিক ঘাত।",
       },
       {
-        en: "The number 1 is left out on purpose. It has no prime ingredients at all, so it cannot be written as a power of a prime.",
-        bn: "১-কে ইচ্ছে করেই বাদ দেওয়া হয়েছে। ১-এর কোনো মৌলিক উপাদান নেই, তাই ১-কে কোনো মৌলিকের ঘাত হিসেবে লেখা যায় না।",
+        en: "The number 1 is excluded because it has no prime factor, so it cannot be written as $p^k$ with $k\\ge1$.",
+        bn: "১ বাদ দেওয়া হয়েছে কারণ এর কোনো মৌলিক উৎপাদক নেই, তাই $k\\ge1$ নিয়ে ১-কে $p^k$ আকারে লেখা যায় না।",
       },
     ],
     examples: [
@@ -77,8 +77,8 @@ export const conceptArticles: Record<string, ConceptArticle> = {
         bn: "ধনাত্মক হতে হবে কেন: প্রতিটি মৌলিক ও ধনাত্মক ঘাতে $p^k>0$; তাই মৌলিক ঘাত সর্বদা ধনাত্মক।",
       },
       {
-        en: "Why the form is unique. If $p^k=q^\\ell$ with $p,q$ prime, unique prime factorization forces $p=q$ and $k=\\ell$.",
-        bn: "রূপটি একটিই কেন: $p^k=q^\\ell$ এবং $p,q$ মৌলিক হলে মৌলিক উৎপাদকে ভাঙার নিয়মে $p=q$ এবং $k=\\ell$ হতে হয়। তাই একই সংখ্যার মৌলিক ও ঘাত একটিই।",
+        en: "Why there is only one such form. If $p^k=q^\\ell$ with $p,q$ prime, both sides have the same prime factorization, so $p=q$ and $k=\\ell$.",
+        bn: "রূপটি একটিই কেন: $p^k=q^\\ell$ এবং $p,q$ মৌলিক হলে দুই পক্ষের মৌলিক উৎপাদক একই হতে হয়; তাই $p=q$ এবং $k=\\ell$।",
       },
     ],
     howTo: [
@@ -121,7 +121,7 @@ export const conceptArticles: Record<string, ConceptArticle> = {
       { en: "Calling any power a prime power. $36=6^2$ is a perfect square, but it is not a prime power.", bn: "যেকোনো ঘাতকে মৌলিক ঘাত ভাবা। $36=6^2$ একটি পূর্ণবর্গ, কিন্তু মৌলিক ঘাত নয়।" },
       { en: "Counting 1 as a prime power. The number 1 has no prime factor.", bn: "১-কে মৌলিক ঘাত ভাবা। ১-এর কোনো মৌলিক উৎপাদক নেই।" },
       { en: "Forgetting exponent 1. Every prime is a prime power.", bn: "ঘাত ১ ভুলে যাওয়া। প্রতিটি মৌলিক সংখ্যাই একটি মৌলিক ঘাত।" },
-      { en: "Stopping at a composite base. $216=6^3$ hides $2^3\\cdot3^3$.", bn: "যৌগিক ভিত্তি দেখেই থেমে যাওয়া। $216=6^3$-এর ভিতরে $2^3\\cdot3^3$ আছে।" },
+      { en: "Not factoring the base completely. $216=6^3$, but $6=2\\cdot3$, so $216=2^3\\cdot3^3$.", bn: "ভিত্তিকে সম্পূর্ণ উৎপাদকে না ভাঙা। $216=6^3$, কিন্তু $6=2\\cdot3$, তাই $216=2^3\\cdot3^3$।" },
     ],
     practice: [
       { q: { en: "Is 125 a prime power?", bn: "১২৫ কি মৌলিক ঘাত?" }, a: { en: "Yes: $125=5^3$.", bn: "হ্যাঁ: $125=5^3$।" } },

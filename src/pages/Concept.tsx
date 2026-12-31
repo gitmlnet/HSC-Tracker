@@ -74,7 +74,7 @@ export function Concept({ slug }: { slug: string }) {
       </section>
 
       <section className="concept-block">
-        <h2>{h("Why the definition is written this way", "সংজ্ঞাটি এভাবে লেখা কেন")}</h2>
+        <h2>{h("Why the definition has these conditions", "সংজ্ঞায় এই শর্তগুলো কেন")}</h2>
         <ul className="concept-list">
           {a.whyDefinition.map((p, i) => (
             <li key={i}><MathText text={L(p)} /></li>
