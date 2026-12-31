@@ -13,7 +13,15 @@ createRoot(document.getElementById("root")!).render(
 // Register the offline service worker (production only).
 const viteEnv = (import.meta as unknown as { env?: { PROD?: boolean } }).env;
 if (viteEnv?.PROD && "serviceWorker" in navigator) {
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hadController && !reloading) {
+      reloading = true;
+      window.location.reload();
+    }
+  });
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {});
   });
 }
