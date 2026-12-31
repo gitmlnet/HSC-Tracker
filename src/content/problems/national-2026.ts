@@ -778,92 +778,116 @@ export const national2026: Problem[] = [
   "answer": {
     "value": "3",
     "note": {
-      "en": "$x^3-2x^2+2x-1=(x-1)(x^2-x+1)$; the factors are coprime, so for a prime power one must be $1$, giving $x=2$ and $n=3$.",
-      "bn": "$x^3-2x^2+2x-1=(x-1)(x^2-x+1)$; উৎপাদকদ্বয় সহমৌলিক, তাই মৌলিক ঘাতের জন্য একটিকে $1$ হতে হবে, ফলে $x=2$ ও $n=3$।"
+      "en": "The cubic factors as $(x-1)(x^2-x+1)$; the factors are coprime, so a prime-power value forces $x-1=1$, giving $n=3$.",
+      "bn": "ঘনকটি $(x-1)(x^2-x+1)$; উৎপাদকদ্বয় সহমৌলিক, তাই মৌলিক ঘাত হতে $x-1=1$, ফলে $n=3$।"
     }
   },
   "concept": {
     "title": {
-      "en": "Factor, then use coprimality",
-      "bn": "উৎপাদকে ভাঙো, তারপর সহমৌলিকতা"
+      "en": "A prime power hiding in a cubic",
+      "bn": "ঘনকের ভিতরে লুকানো মৌলিক ঘাত"
     },
     "intro": {
-      "en": "A cubic that vanishes at $x=1$ factors nicely; the two factors are coprime, and a product of coprime numbers is a prime power only in a rigid way.",
-      "bn": "$x=1$-এ শূন্য হয় এমন ঘনকের সুন্দর উৎপাদক আছে; দুটি উৎপাদক সহমৌলিক, আর সহমৌলিক সংখ্যার গুণফল মৌলিক ঘাত হয় কেবল এক বিশেষ ভঙ্গিতে।"
+      "en": "A prime power contains only one prime. The cubic can be split into two factors that share no prime, and that rigidity leaves only one possible value.",
+      "bn": "মৌলিক ঘাতে কেবল একটি মৌলিক সংখ্যা থাকে। ঘনকটিকে এমন দুইটি উৎপাদকে ভাগ করা যায় যারা কোনো মৌলিক ভাগ করে না; এই কঠোরতা কেবল একটি মানই সম্ভব রাখে।"
     },
     "points": [
       {
-        "en": "$x^3-2x^2+2x-1=(x-1)(x^2-x+1)$.",
-        "bn": "$x^3-2x^2+2x-1=(x-1)(x^2-x+1)$।"
+        "en": "Factor: $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$.",
+        "bn": "উৎপাদকে ভাঙো: $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$।"
       },
       {
-        "en": "Put $m=x-1$: then $n=m(m^2+m+1)$ and $\\gcd(m,m^2+m+1)=1$.",
-        "bn": "$m=x-1$ ধরো: তখন $n=m(m^2+m+1)$ এবং $\\gcd(m,m^2+m+1)=1$।"
+        "en": "With $m=x-1$, $n=m(m^2+m+1)$ and $\\gcd(m,m^2+m+1)=1$.",
+        "bn": "$m=x-1$ ধরলে $n=m(m^2+m+1)$ এবং $\\gcd(m,m^2+m+1)=1$।"
       },
       {
-        "en": "$m^2+m+1>0$ always, so $n>0\\Rightarrow m>0$; a coprime product being a prime power forces $m=1$.",
-        "bn": "$m^2+m+1$ সর্বদা $>0$, তাই $n>0\\Rightarrow m>0$; সহমৌলিক গুণফল মৌলিক ঘাত হলে $m=1$ বাধ্যতামূলক।"
+        "en": "Coprime factors of $p^k$: one must be $1$.",
+        "bn": "$p^k$-এর সহমৌলিক উৎপাদকদের একটি অবশ্যই $1$ হবে।"
+      },
+      {
+        "en": "$m^2+m+1\\ge3$, so $m=1$, $x=2$, $n=3$.",
+        "bn": "$m^2+m+1\\ge3$, তাই $m=1$, $x=2$, $n=3$।"
       }
     ],
     "example": {
-      "en": "$x=2$ gives $8-8+4-1=3=3^1$, a prime power.",
-      "bn": "$x=2$ দিলে $8-8+4-1=3=3^1$, একটি মৌলিক ঘাত।"
+      "en": "Small cases: $x=2$ gives $3$; $x=3$ gives $14=2\\cdot7$; $x=4$ gives $39=3\\cdot13$ — only $3$ is a prime power.",
+      "bn": "ছোট মান: $x=2$ হলে $3$; $x=3$ হলে $14=2\\cdot7$; $x=4$ হলে $39=3\\cdot13$ — কেবল $3$ মৌলিক ঘাত।"
     }
   },
   "hints": [
     {
-      "en": "Does $x=1$ make the cubic zero? Factor it out.",
-      "bn": "$x=1$-এ ঘনক শূন্য হয় কি? সেটি উৎপাদকে নাও।"
+      "en": "What is the cubic at $x=1$? What does that tell you about a factor?",
+      "bn": "$x=1$-এ ঘনকটির মান কত? এটি কোন উৎপাদক সম্পর্কে বলে?"
     },
     {
-      "en": "Set $m=x-1$ to get $n=m(m^2+m+1)$.",
-      "bn": "$m=x-1$ ধরে $n=m(m^2+m+1)$ পাও।"
+      "en": "After factoring, set $m=x-1$ to simplify the second factor.",
+      "bn": "উৎপাদকে ভাঙার পর $m=x-1$ বসিয়ে দ্বিতীয় উৎপাদক সরল করো।"
     },
     {
-      "en": "Show the two factors are coprime.",
-      "bn": "দেখাও দুটি উৎপাদক সহমৌলিক।"
+      "en": "Do the two factors share a prime? Compute their gcd.",
+      "bn": "দুই উৎপাদক কি কোনো মৌলিক ভাগ করে? তাদের গসাগু বের করো।"
     },
     {
-      "en": "A coprime product is a prime power only if one factor is $1$.",
-      "bn": "সহমৌলিক গুণফল মৌলিক ঘাত হয় কেবল যদি একটি উৎপাদক $1$ হয়।"
+      "en": "If coprime factors multiply to $p^k$, what must one factor be? Which one can be $1$?",
+      "bn": "সহমৌলিক উৎপাদকের গুণফল $p^k$ হলে একটিকে $1$ হতে হবে। কোনটি $1$ হতে পারে?"
     }
   ],
   "solution": {
     "steps": [
       {
         "title": {
-          "en": "Factorise",
-          "bn": "উৎপাদকে ভাঙো"
+          "en": "Factor the cubic",
+          "bn": "ঘনকটি উৎপাদকে ভাঙো"
         },
         "body": {
-          "en": "$x^3-2x^2+2x-1=(x-1)(x^2-x+1)$.",
-          "bn": "$x^3-2x^2+2x-1=(x-1)(x^2-x+1)$।"
+          "en": "Test $x=1$: $1-2+2-1=0$, so $x-1$ is a factor. Dividing, $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$.",
+          "bn": "$x=1$ বসালে $1-2+2-1=0$, তাই $x-1$ উৎপাদক। ভাগ করলে $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$।"
         }
       },
       {
         "title": {
-          "en": "Coprime factors",
-          "bn": "সহমৌলিক উৎপাদক"
+          "en": "Simplify with $m=x-1$",
+          "bn": "$m=x-1$ দিয়ে সরল করো"
         },
         "body": {
-          "en": "With $m=x-1$, $n=m(m^2+m+1)$ and $\\gcd(m,m^2+m+1)=\\gcd(m,1)=1$.",
-          "bn": "$m=x-1$ ধরে $n=m(m^2+m+1)$ ও $\\gcd(m,m^2+m+1)=\\gcd(m,1)=1$।"
+          "en": "$x^2-x+1=m^2+m+1$, so $n=m(m^2+m+1)$.",
+          "bn": "$x^2-x+1=m^2+m+1$, তাই $n=m(m^2+m+1)$।"
         }
       },
       {
         "title": {
-          "en": "Prime power",
-          "bn": "মৌলিক ঘাত"
+          "en": "Prove the factors are coprime",
+          "bn": "উৎপাদক দুটি সহমৌলিক প্রমাণ করো"
         },
         "body": {
-          "en": "Since $m^2+m+1>0$ and $n>0$, we need $m>0$; a coprime product equal to $p^k$ forces $m=1$, so $x=2$ and $n=3$.",
-          "bn": "$m^2+m+1>0$ ও $n>0$ বলে $m>0$; সহমৌলিক গুণফল $p^k$ হলে $m=1$, তাই $x=2$ ও $n=3$।"
+          "en": "If $d\\mid m$ and $d\\mid m^2+m+1$, then $d\\mid (m^2+m+1)-m(m+1)=1$. Hence $\\gcd(m,m^2+m+1)=1$.",
+          "bn": "যদি $d\\mid m$ ও $d\\mid m^2+m+1$ হয়, তবে $d\\mid (m^2+m+1)-m(m+1)=1$। তাই $\\gcd(m,m^2+m+1)=1$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Use the prime-power lemma",
+          "bn": "মৌলিক ঘাতের লেমা প্রয়োগ করো"
+        },
+        "body": {
+          "en": "Coprime factors with product $p^k$ must both be powers of $p$; coprimality forces one to be $1$. Since $n>0$ and $m^2+m+1>0$, $m>0$, and $m^2+m+1\\ge3$, so $m=1$.",
+          "bn": "সহমৌলিক উৎপাদকের গুণফল $p^k$ হলে দুটিই $p$-এর ঘাত; সহমৌলিকতা একটিকে $1$ করতে বাধ্য করে। $n>0$ ও $m^2+m+1>0$ বলে $m>0$, এবং $m^2+m+1\\ge3$, তাই $m=1$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Conclude and check",
+          "bn": "শেষ করো ও যাচাই করো"
+        },
+        "body": {
+          "en": "$m=1$ gives $x=2$ and $n=3=3^1$. Conversely $x=2$ works, so $n=3$ is the only value.",
+          "bn": "$m=1$ হলে $x=2$ ও $n=3=3^1$। উল্টোদিকে $x=2$ কাজ করে, তাই একমাত্র মান $n=3$।"
         }
       }
     ],
     "finalAnswer": {
-      "en": "$n=3$",
-      "bn": "$n=3$"
+      "en": "$n=3$.",
+      "bn": "$n=3$।"
     }
   },
   "pitfalls": [

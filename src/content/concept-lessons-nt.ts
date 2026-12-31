@@ -542,7 +542,7 @@ export const conceptLessonsNt: Record<string, Partial<ConceptBlock>> = {
     }
   },
   "national-hs-7": {
-    "depth": 2,
+    "depth": 3,
     "prereq": [
       {
         "en": "Prime power",
@@ -555,6 +555,10 @@ export const conceptLessonsNt: Record<string, Partial<ConceptBlock>> = {
       {
         "en": "Factoring",
         "bn": "উৎপাদকে ভাঙা"
+      },
+      {
+        "en": "Euclid's algorithm",
+        "bn": "ইউক্লিডের অ্যালগরিদম"
       }
     ],
     "terms": [
@@ -564,12 +568,12 @@ export const conceptLessonsNt: Record<string, Partial<ConceptBlock>> = {
           "bn": "মৌলিক ঘাত"
         },
         "meaning": {
-          "en": "A number $p^k$ with $p$ prime.",
-          "bn": "$p$ মৌলিক হলে $p^k$ সংখ্যা।"
+          "en": "A number $p^k$ with $p$ prime and $k\\ge1$. Examples: $7,8,9,25$. The number $1$ is not a prime power, and $12=2^2\\cdot3$ is not one.",
+          "bn": "$p$ মৌলিক ও $k\\ge1$ হলে $p^k$ সংখ্যা। উদাহরণ: $7,8,9,25$। $1$ মৌলিক ঘাত নয়, এবং $12=2^2\\cdot3$ও নয়।"
         },
         "example": {
-          "en": "$3^4=81$.",
-          "bn": "$3^4=81$।"
+          "en": "$81=3^4$ is a prime power; $72=2^3\\cdot3^2$ is not.",
+          "bn": "$81=3^4$ মৌলিক ঘাত; $72=2^3\\cdot3^2$ নয়।"
         }
       },
       {
@@ -578,81 +582,173 @@ export const conceptLessonsNt: Record<string, Partial<ConceptBlock>> = {
           "bn": "সহমৌলিক"
         },
         "meaning": {
-          "en": "Two numbers with gcd $1$.",
-          "bn": "যাদের গসাগু $1$।"
+          "en": "Two integers with gcd $1$. They need not be prime: $8$ and $9$ are coprime, and so are $4$ and $21$.",
+          "bn": "যাদের গসাগু $1$। তারা মৌলিক হতে হবে না: $8$ ও $9$ সহমৌলিক, $4$ ও $21$ও সহমৌলিক।"
         },
         "example": {
-          "en": "$4$ and $9$ are coprime.",
-          "bn": "$4$ ও $9$ সহমৌলিক।"
+          "en": "$\\gcd(8,9)=1$ even though both are composite.",
+          "bn": "দুটিই যৌগিক হলেও $\\gcd(8,9)=1$।"
+        }
+      },
+      {
+        "term": {
+          "en": "Common-divisor trick",
+          "bn": "সাধারণ ভাজকের কৌশল"
+        },
+        "meaning": {
+          "en": "If $d$ divides both $a$ and $b$, then $d$ divides $a-qb$ for every integer $q$. This shrinks a gcd to something visible.",
+          "bn": "যদি $d$, $a$ ও $b$ উভয়কে ভাগ করে, তবে যেকোনো পূর্ণসংখ্যা $q$-এর জন্য $d$, $a-qb$-কেও ভাগ করে। এতে গসাগু সহজে দেখা যায়।"
+        },
+        "example": {
+          "en": "$\\gcd(m,m^2+m+1)=\\gcd(m,1)=1$.",
+          "bn": "$\\gcd(m,m^2+m+1)=\\gcd(m,1)=1$।"
+        }
+      },
+      {
+        "term": {
+          "en": "Coprime-product lemma",
+          "bn": "সহমৌলিক গুণফল লেমা"
+        },
+        "meaning": {
+          "en": "If $a,b$ are positive integers with $\\gcd(a,b)=1$ and $ab=p^k$, then $a=1$ or $b=1$. The proof is step 5.",
+          "bn": "যদি $a,b$ ধনাত্মক পূর্ণসংখ্যা, $\\gcd(a,b)=1$ ও $ab=p^k$ হয়, তবে $a=1$ অথবা $b=1$। প্রমাণ ধাপ ৫-এ।"
+        },
+        "example": {
+          "en": "$ab=3^4$ with coprime $a,b$ forces $\\{a,b\\}=\\{1,81\\}$.",
+          "bn": "$ab=3^4$ ও সহমৌলিক $a,b$ হলে $\\{a,b\\}=\\{1,81\\}$।"
         }
       }
     ],
     "lesson": [
       {
         "title": {
+          "en": "Read the problem twice",
+          "bn": "সমস্যাটি দুবার পড়ো"
+        },
+        "body": {
+          "en": "We are not asked to solve the cubic for $x$. We are asked: which values $n$ of the cubic are prime powers? Two conditions must hold at once: $n=x^3-2x^2+2x-1$ for some integer $x$, and $n=p^k$. A complete solution must find every such $n$ and prove there are no others.",
+          "bn": "আমাদের ঘনকটির প্রতিটি $x$-এর সমাধান চাওয়া হচ্ছে না। প্রশ্ন হলো: ঘনকটির কোন মান $n$ মৌলিক ঘাত? একসাথে দুই শর্ত: কোনো পূর্ণসংখ্যা $x$-এর জন্য $n=x^3-2x^2+2x-1$, এবং $n=p^k$। পূর্ণ সমাধানে সব $n$ বের করতে হবে এবং অন্য কোনও নেই তা প্রমাণ করতে হবে।"
+        },
+        "example": {
+          "en": "$n$ must be positive, so $x=1$ (which gives $0$) is already excluded.",
+          "bn": "$n$ ধনাত্মক, তাই $x=1$ (যেখানে $n=0$) বাদ পড়ে।"
+        }
+      },
+      {
+        "title": {
+          "en": "Explore before proving",
+          "bn": "প্রমাণের আগে পরীক্ষা করো"
+        },
+        "body": {
+          "en": "Compute the cubic for small $x$ and factor each value. A pattern is easier to trust than a formula, and it tells us what the proof must rule out.",
+          "bn": "ছোট $x$-এর জন্য ঘনকের মান বের করে উৎপাদকে ভাঙো। প্যাটার্ন সূত্রের চেয়ে সহজে বিশ্বাসযোগ্য, আর এটি বলে দেয় প্রমাণে কী বাদ দিতে হবে।"
+        },
+        "example": {
+          "en": "$x=1\\to0$; $x=2\\to3$; $x=3\\to14=2\\cdot7$; $x=4\\to39=3\\cdot13$; $x=5\\to84=2^2\\cdot3\\cdot7$; $x=6\\to155=5\\cdot31$. Only $x=2$ gives a prime power, so the answer is probably $n=3$.",
+          "bn": "$x=1\\to0$; $x=2\\to3$; $x=3\\to14=2\\cdot7$; $x=4\\to39=3\\cdot13$; $x=5\\to84=2^2\\cdot3\\cdot7$; $x=6\\to155=5\\cdot31$। কেবল $x=2$ মৌলিক ঘাত দেয়, তাই উত্তর সম্ভবত $n=3$।"
+        }
+      },
+      {
+        "title": {
           "en": "Factor the cubic",
-          "bn": "ঘন রাশিটি উৎপাদকে ভাঙো"
+          "bn": "ঘনকটিকে উৎপাদকে ভাঙো"
         },
         "body": {
-          "en": "$x^3-2x^2+2x-1=(x-1)(x^2-x+1)$. Put $m=x-1$; then $n=m(m^2+m+1)$.",
-          "bn": "$x^3-2x^2+2x-1=(x-1)(x^2-x+1)$। $m=x-1$ ধরো; তখন $n=m(m^2+m+1)$।"
+          "en": "A cubic with integer coefficients is worth testing at $x=1$. Here $1-2+2-1=0$, so $x-1$ is a factor. Dividing gives $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$. If division is unfamiliar, match coefficients: $(x-1)(x^2+ax+b)=x^3+(a-1)x^2+(b-a)x-b$, so $a=-1$ and $b=1$. The substitution $m=x-1$ simplifies the second factor: $x^2-x+1=(m+1)^2-(m+1)+1=m^2+m+1$. Therefore $n=m(m^2+m+1)$.",
+          "bn": "পূর্ণসাংখ্যিক সহগযুক্ত ঘনকে $x=1$ পরীক্ষা করা স্বাভাবিক। এখানে $1-2+2-1=0$, তাই $x-1$ উৎপাদক। ভাগ করলে $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$। ভাগ পদ্ধতি না জানলে সহগ মেলাও: $(x-1)(x^2+ax+b)=x^3+(a-1)x^2+(b-a)x-b$, তাই $a=-1$ ও $b=1$। $m=x-1$ বসালে দ্বিতীয় উৎপাদক সরল হয়: $x^2-x+1=(m+1)^2-(m+1)+1=m^2+m+1$। তাই $n=m(m^2+m+1)$।"
         },
         "example": {
-          "en": "$x=2$: $m=1$, $n=3$.",
-          "bn": "$x=2$: $m=1$, $n=3$।"
+          "en": "Check by expanding: $(x-1)(x^2-x+1)=x^3-2x^2+2x-1$.",
+          "bn": "প্রসারিত করে যাচাই: $(x-1)(x^2-x+1)=x^3-2x^2+2x-1$।"
         }
       },
       {
         "title": {
-          "en": "Check the factors are coprime",
-          "bn": "উৎপাদক দুটি সহমৌলিক কিনা"
+          "en": "The factors are coprime",
+          "bn": "উৎপাদক দুটি সহমৌলিক"
         },
         "body": {
-          "en": "$\\gcd(m,m^2+m+1)=\\gcd(m,1)=1$.",
-          "bn": "$\\gcd(m,m^2+m+1)=\\gcd(m,1)=1$।"
+          "en": "Let $d$ be a common divisor of $m$ and $m^2+m+1$. Since $d\\mid m$, it divides $m(m+1)=m^2+m$. Subtracting from $m^2+m+1$ leaves $1$. So $d\\mid1$, hence $d=1$. The two factors never share a prime, even when $m$ is composite.",
+          "bn": "ধরো $d$, $m$ ও $m^2+m+1$-এর সাধারণ ভাজক। $d\\mid m$ বলে $d$, $m(m+1)=m^2+m$-কেও ভাগ করে। $m^2+m+1$ থেকে বিয়োগ করলে $1$ থাকে। তাই $d\\mid1$, অর্থাৎ $d=1$। $m$ যৌগিক হলেও দুই উৎপাদক কোনো মৌলিক ভাগ করে না।"
         },
         "example": {
-          "en": "No prime divides both.",
-          "bn": "কোনো মৌলিক দুটিকেই ভাগ করে না।"
+          "en": "$m=4$: factors $4$ and $21$; $\\gcd(4,21)=1$. $m=5$: $5$ and $31$; gcd $1$.",
+          "bn": "$m=4$: উৎপাদক $4$ ও $21$; $\\gcd(4,21)=1$। $m=5$: $5$ ও $31$; গসাগু $1$।"
         }
       },
       {
         "title": {
-          "en": "Use the prime-power condition",
-          "bn": "মৌলিক ঘাতের শর্ত ব্যবহার করো"
+          "en": "A lemma: coprime factors of a prime power",
+          "bn": "লেমা: মৌলিক ঘাতের সহমৌলিক উৎপাদক"
         },
         "body": {
-          "en": "A product of coprime numbers equals $p^k$ only if one of them is $1$. Since $m^2+m+1>1$, we need $m=1$.",
-          "bn": "সহমৌলিক সংখ্যার গুণফল $p^k$ হয় কেবল যদি একটির মান $1$ হয়। $m^2+m+1>1$, তাই $m=1$।"
+          "en": "Suppose $a,b$ are positive integers with $\\gcd(a,b)=1$ and $ab=p^k$. Since the only prime dividing $ab$ is $p$, each of $a$ and $b$ is a power of $p$: $a=p^\\alpha$, $b=p^\\beta$. If both $\\alpha$ and $\\beta$ were at least $1$, $p$ would divide both, contradicting $\\gcd(a,b)=1$. So one exponent is $0$, and that factor is $1$. Coprimality is essential: $2\\cdot4=8=2^3$ has both factors $>1$ because $\\gcd(2,4)=2$.",
+          "bn": "ধরো $a,b$ ধনাত্মক পূর্ণসংখ্যা, $\\gcd(a,b)=1$ এবং $ab=p^k$। $ab$-এর একমাত্র মৌলিক $p$, তাই $a=p^\\alpha$, $b=p^\\beta$। $\\alpha,\\beta\\ge1$ হলে $p$ দুটিকেই ভাগ করত, যা $\\gcd(a,b)=1$-এর বিপরীত। তাই একটি ঘাত $0$, অর্থাৎ সেই উৎপাদক $1$। সহমৌলিকতা অপরিহার্য: $2\\cdot4=8=2^3$-এ দুই উৎপাদকই $>1$, কারণ $\\gcd(2,4)=2$।"
         },
         "example": {
-          "en": "$m=1\\Rightarrow x=2$.",
-          "bn": "$m=1\\Rightarrow x=2$।"
+          "en": "If $ab=3^4$ and $\\gcd(a,b)=1$, the only possibilities are $(1,81)$ and $(81,1)$.",
+          "bn": "$ab=3^4$ ও $\\gcd(a,b)=1$ হলে সম্ভাব্য জোড়া কেবল $(1,81)$ ও $(81,1)$।"
         }
       },
       {
         "title": {
-          "en": "Read $n$",
-          "bn": "$n$ পড়ো"
+          "en": "Apply the lemma",
+          "bn": "লেমাটি প্রয়োগ করো"
         },
         "body": {
-          "en": "$x=2$ gives $n=8-8+4-1=3$, a prime power.",
-          "bn": "$x=2$ দিলে $n=8-8+4-1=3$, একটি মৌলিক ঘাত।"
+          "en": "We have $n=m(m^2+m+1)=p^k$ with coprime factors. Since $m^2+m+1=(m+\\frac12)^2+\\frac34>0$ and $n>0$, we get $m>0$, so the lemma applies. It gives $m=1$ or $m^2+m+1=1$. The second equation gives $m=0$ or $m=-1$, both impossible because $m>0$. Hence $m=1$.",
+          "bn": "$n=m(m^2+m+1)=p^k$ এবং উৎপাদকদ্বয় সহমৌলিক। $m^2+m+1=(m+\\frac12)^2+\\frac34>0$ ও $n>0$ বলে $m>0$, তাই লেমা প্রযোজ্য। লেমা বলে $m=1$ অথবা $m^2+m+1=1$। দ্বিতীয় সমীকরণে $m=0$ বা $m=-1$, কিন্তু $m>0$ বলে দুটোই অসম্ভব। অতএব $m=1$।"
         },
         "example": {
-          "en": "$n=3$.",
-          "bn": "$n=3$।"
+          "en": "$m=1$ gives $x=2$ and $n=1\\cdot(1+1+1)=3$.",
+          "bn": "$m=1$ হলে $x=2$ এবং $n=1\\cdot(1+1+1)=3$।"
+        }
+      },
+      {
+        "title": {
+          "en": "Check the answer",
+          "bn": "উত্তর যাচাই করো"
+        },
+        "body": {
+          "en": "At $x=2$, the cubic is $8-8+4-1=3=3^1$, a valid prime power with $p=3$, $k=1$. At $x=1$, $n=0$, not positive. For $x\\le0$, each of $x^3$, $-2x^2$, $2x$ is $\\le0$ and $-1<0$, so the cubic is negative. Thus no other integer $x$ can work.",
+          "bn": "$x=2$-এ ঘনক $8-8+4-1=3=3^1$, বৈধ মৌলিক ঘাত ($p=3$, $k=1$)। $x=1$-এ $n=0$, ধনাত্মক নয়। $x\\le0$-এ $x^3$, $-2x^2$, $2x$ প্রত্যেকটি $\\le0$ এবং $-1<0$, তাই ঘনক ঋণাত্মক। ফলে অন্য কোনও পূর্ণসংখ্যা $x$ কাজ করে না।"
+        },
+        "example": {
+          "en": "The only solution is $n=3$.",
+          "bn": "একমাত্র সমাধান $n=3$।"
+        }
+      },
+      {
+        "title": {
+          "en": "What to carry forward",
+          "bn": "যা মনে রাখবে"
+        },
+        "body": {
+          "en": "When a polynomial value must be a prime power, factor it. If the factors are coprime, each is a power of the same prime, so all but one must be $1$. This \"coprime factors + prime power\" pattern is reusable: for example, $m(m+1)$ can never be a prime power for $m>1$, because consecutive integers are coprime and both exceed $1$.",
+          "bn": "বহুপদীর মান মৌলিক ঘাত হতে হলে তাকে উৎপাদকে ভাঙো। উৎপাদকগুলো সহমৌলিক হলে প্রতিটি একই মৌলিকের ঘাত, তাই একটি ছাড়া সবগুলোকেই $1$ হতে হয়। এই 'সহমৌলিক উৎপাদক + মৌলিক ঘাত' কৌশল পুনরায় ব্যবহারযোগ্য: যেমন $m>1$ হলে $m(m+1)$ কখনও মৌলিক ঘাত হতে পারে না, কারণ পরপর পূর্ণসংখ্যা সহমৌলিক ও দুটিই $1$-এর বেশি।"
+        },
+        "example": {
+          "en": "The technique, not this particular cubic, is the lesson.",
+          "bn": "শেখার বিষয় নির্দিষ্ট ঘনক নয়, কৌশলটি।"
         }
       }
     ],
     "traps": [
       {
-        "en": "Ignoring the sign of $m$ — $n>0$ forces $m>0$.",
-        "bn": "$m$-এর চিহ্ন উপেক্ষা — $n>0$ হলে $m>0$।"
+        "en": "$x=1$ makes the cubic $0$; $0$ is not a positive prime power.",
+        "bn": "$x=1$ দিলে ঘনক $0$; $0$ ধনাত্মক মৌলিক ঘাত নয়।"
       },
       {
-        "en": "Forgetting that a coprime product being $p^k$ forces one factor to be $1$.",
-        "bn": "সহমৌলিক গুণফল $p^k$ হলে একটি উৎপাদক $1$ — ভুলে যাওয়া।"
+        "en": "Forgetting to prove $m>0$ before rejecting $m=0,-1$.",
+        "bn": "$m=0,-1$ বাদ দেওয়ার আগে $m>0$ প্রমাণ করতে ভুলে যাওয়া।"
+      },
+      {
+        "en": "Assuming both factors can exceed $1$; coprimality forbids that for a prime power.",
+        "bn": "দুই উৎপাদকই $>1$ হতে পারে ধরে নেওয়া; মৌলিক ঘাতের জন্য সহমৌলিকতা তা নিষিদ্ধ করে।"
+      },
+      {
+        "en": "Using the lemma without checking coprimality; $2\\cdot4=8$ is a counterexample.",
+        "bn": "সহমৌলিকতা যাচাই না করে লেমা ব্যবহার; $2\\cdot4=8$ পাল্টা উদাহরণ।"
       }
     ],
     "checks": [
@@ -677,14 +773,89 @@ export const conceptLessonsNt: Record<string, Partial<ConceptBlock>> = {
         ],
         "answer": 0,
         "explain": {
-          "en": "$m^2+m+1=(m)(m+1)+1$, so the gcd is $\\gcd(m,1)=1$.",
-          "bn": "$m^2+m+1=(m)(m+1)+1$, তাই গসাগু $\\gcd(m,1)=1$।"
+          "en": "$m^2+m+1=m(m+1)+1$, so the gcd is $\\gcd(m,1)=1$.",
+          "bn": "$m^2+m+1=m(m+1)+1$, তাই গসাগু $\\gcd(m,1)=1$।"
+        }
+      },
+      {
+        "q": {
+          "en": "For $m\\ge1$, what is the least value of $m^2+m+1$?",
+          "bn": "$m\\ge1$ হলে $m^2+m+1$-এর সর্বনিম্ন মান কত?"
+        },
+        "options": [
+          {
+            "en": "$1$",
+            "bn": "$1$"
+          },
+          {
+            "en": "$2$",
+            "bn": "$2$"
+          },
+          {
+            "en": "$3$",
+            "bn": "$3$"
+          }
+        ],
+        "answer": 2,
+        "explain": {
+          "en": "$m=1$ gives $3$, and the expression increases with $m$.",
+          "bn": "$m=1$ দিলে $3$, আর $m$ বাড়লে মান বাড়ে।"
+        }
+      },
+      {
+        "q": {
+          "en": "Does $2\\cdot4=8=2^3$ contradict the lemma?",
+          "bn": "$2\\cdot4=8=2^3$ কি লেমার বিপরীত উদাহরণ?"
+        },
+        "options": [
+          {
+            "en": "Yes",
+            "bn": "হ্যাঁ"
+          },
+          {
+            "en": "No, because $\\gcd(2,4)=2$",
+            "bn": "না, কারণ $\\gcd(2,4)=2$"
+          },
+          {
+            "en": "No, because 8 is prime",
+            "bn": "না, কারণ 8 মৌলিক"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "The lemma requires the factors to be coprime; here they are not.",
+          "bn": "লেমার শর্ত হলো উৎপাদক সহমৌলিক; এখানে তা নয়।"
+        }
+      },
+      {
+        "q": {
+          "en": "If $m=1$, what is $n$?",
+          "bn": "$m=1$ হলে $n$ কত?"
+        },
+        "options": [
+          {
+            "en": "1",
+            "bn": "1"
+          },
+          {
+            "en": "3",
+            "bn": "3"
+          },
+          {
+            "en": "7",
+            "bn": "7"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "$n=1\\cdot(1+1+1)=3$.",
+          "bn": "$n=1\\cdot(1+1+1)=3$।"
         }
       }
     ],
     "formal": {
-      "en": "$x^3-2x^2+2x-1=(x-1)(x^2-x+1)$; the coprime factors force $x-1=1$, so $n=3$.",
-      "bn": "$x^3-2x^2+2x-1=(x-1)(x^2-x+1)$; সহমৌলিক উৎপাদক $x-1=1$ দেয়, তাই $n=3$।"
+      "en": "Let $n=x^3-2x^2+2x-1=p^k$. Factor: $n=(x-1)(x^2-x+1)$. With $m=x-1$, $n=m(m^2+m+1)$ and $\\gcd(m,m^2+m+1)=1$. Since $n>0$ and $m^2+m+1>0$, $m>0$. By the coprime-product lemma one factor is $1$; as $m^2+m+1\\ge3$, $m=1$. Hence $x=2$ and $n=3$. Conversely $n=3=3^1$ works. Therefore the only value is $n=3$.",
+      "bn": "ধরো $n=x^3-2x^2+2x-1=p^k$। উৎপাদকে: $n=(x-1)(x^2-x+1)$। $m=x-1$ বসালে $n=m(m^2+m+1)$ এবং $\\gcd(m,m^2+m+1)=1$। $n>0$ ও $m^2+m+1>0$ বলে $m>0$। সহমৌলিক গুণফল লেমা অনুযায়ী একটি উৎপাদক $1$; $m^2+m+1\\ge3$, তাই $m=1$। ফলে $x=2$ ও $n=3$। উল্টোদিকে $n=3=3^1$ কাজ করে। অতএব একমাত্র মান $n=3$।"
     }
   },
   "national-hs-8": {
