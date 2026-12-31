@@ -760,158 +760,158 @@ export const national2026: Problem[] = [
   "verified": true
 },
 {
-  "id": "national-hs-7",
-  "year": 2026,
-  "roundId": "national",
-  "problemNo": 7,
-  "category": "Higher Secondary",
-  "difficulty": 4,
-  "minutes": 14,
-  "topics": [
-    "number-theory",
-    "divisors"
-  ],
-  "statement": {
-    "en": "Find all positive integers $n$ of the form $n=p^k$ ($p$ prime, $k\\ge1$) such that $n=x^3-2x^2+2x-1$ has an integer solution $x$.",
-    "bn": "$n=p^k$ ($p$ মৌলিক, $k\\ge1$) আকারের এমন সব ধনাত্মক পূর্ণসংখ্যা $n$ নির্ণয় করো যার জন্য $n=x^3-2x^2+2x-1$ সমীকরণের একটি পূর্ণসাংখ্যিক সমাধান $x$ আছে।"
-  },
-  "answer": {
-    "value": "3",
-    "note": {
-      "en": "The cubic factors as $(x-1)(x^2-x+1)$; the factors are coprime, so a prime-power value forces $x-1=1$, giving $n=3$.",
-      "bn": "ঘনকটি $(x-1)(x^2-x+1)$; উৎপাদকদ্বয় সহমৌলিক, তাই মৌলিক ঘাত হতে $x-1=1$, ফলে $n=3$।"
-    }
-  },
-  "concept": {
-    "title": {
-      "en": "A prime power hiding in a cubic",
-      "bn": "ঘনকের ভিতরে লুকানো মৌলিক ঘাত"
-    },
-    "intro": {
-      "en": "A prime power contains only one prime. The cubic can be split into two factors that share no prime, and that rigidity leaves only one possible value.",
-      "bn": "মৌলিক ঘাতে কেবল একটি মৌলিক সংখ্যা থাকে। ঘনকটিকে এমন দুইটি উৎপাদকে ভাগ করা যায় যারা কোনো মৌলিক ভাগ করে না; এই কঠোরতা কেবল একটি মানই সম্ভব রাখে।"
-    },
-    "points": [
-      {
-        "en": "Factor: $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$.",
-        "bn": "উৎপাদকে ভাঙো: $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$।"
-      },
-      {
-        "en": "With $m=x-1$, $n=m(m^2+m+1)$ and $\\gcd(m,m^2+m+1)=1$.",
-        "bn": "$m=x-1$ ধরলে $n=m(m^2+m+1)$ এবং $\\gcd(m,m^2+m+1)=1$।"
-      },
-      {
-        "en": "Coprime factors of $p^k$: one must be $1$.",
-        "bn": "$p^k$-এর সহমৌলিক উৎপাদকদের একটি অবশ্যই $1$ হবে।"
-      },
-      {
-        "en": "$m^2+m+1\\ge3$, so $m=1$, $x=2$, $n=3$.",
-        "bn": "$m^2+m+1\\ge3$, তাই $m=1$, $x=2$, $n=3$।"
-      }
+    "id": "national-hs-7",
+    "year": 2026,
+    "roundId": "national",
+    "problemNo": 7,
+    "category": "Higher Secondary",
+    "difficulty": 4,
+    "minutes": 14,
+    "topics": [
+      "number-theory",
+      "divisors"
     ],
-    "example": {
-      "en": "Small cases: $x=2$ gives $3$; $x=3$ gives $14=2\\cdot7$; $x=4$ gives $39=3\\cdot13$ — only $3$ is a prime power.",
-      "bn": "ছোট মান: $x=2$ হলে $3$; $x=3$ হলে $14=2\\cdot7$; $x=4$ হলে $39=3\\cdot13$ — কেবল $3$ মৌলিক ঘাত।"
-    }
-  },
-  "hints": [
-    {
-      "en": "What is the cubic at $x=1$? What does that tell you about a factor?",
-      "bn": "$x=1$-এ ঘনকটির মান কত? এটি কোন উৎপাদক সম্পর্কে বলে?"
-    },
-    {
-      "en": "After factoring, set $m=x-1$ to simplify the second factor.",
-      "bn": "উৎপাদকে ভাঙার পর $m=x-1$ বসিয়ে দ্বিতীয় উৎপাদক সরল করো।"
-    },
-    {
-      "en": "Do the two factors share a prime? Compute their gcd.",
-      "bn": "দুই উৎপাদক কি কোনো মৌলিক ভাগ করে? তাদের গসাগু বের করো।"
-    },
-    {
-      "en": "If coprime factors multiply to $p^k$, what must one factor be? Which one can be $1$?",
-      "bn": "সহমৌলিক উৎপাদকের গুণফল $p^k$ হলে একটিকে $1$ হতে হবে। কোনটি $1$ হতে পারে?"
-    }
-  ],
-  "solution": {
-    "steps": [
-      {
-        "title": {
-          "en": "Factor the cubic",
-          "bn": "ঘনকটি উৎপাদকে ভাঙো"
-        },
-        "body": {
-          "en": "Test $x=1$: $1-2+2-1=0$, so $x-1$ is a factor. Dividing, $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$.",
-          "bn": "$x=1$ বসালে $1-2+2-1=0$, তাই $x-1$ উৎপাদক। ভাগ করলে $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$।"
-        }
-      },
-      {
-        "title": {
-          "en": "Simplify with $m=x-1$",
-          "bn": "$m=x-1$ দিয়ে সরল করো"
-        },
-        "body": {
-          "en": "$x^2-x+1=m^2+m+1$, so $n=m(m^2+m+1)$.",
-          "bn": "$x^2-x+1=m^2+m+1$, তাই $n=m(m^2+m+1)$।"
-        }
-      },
-      {
-        "title": {
-          "en": "Prove the factors are coprime",
-          "bn": "উৎপাদক দুটি সহমৌলিক প্রমাণ করো"
-        },
-        "body": {
-          "en": "If $d\\mid m$ and $d\\mid m^2+m+1$, then $d\\mid (m^2+m+1)-m(m+1)=1$. Hence $\\gcd(m,m^2+m+1)=1$.",
-          "bn": "যদি $d\\mid m$ ও $d\\mid m^2+m+1$ হয়, তবে $d\\mid (m^2+m+1)-m(m+1)=1$। তাই $\\gcd(m,m^2+m+1)=1$।"
-        }
-      },
-      {
-        "title": {
-          "en": "Use the prime-power lemma",
-          "bn": "মৌলিক ঘাতের লেমা প্রয়োগ করো"
-        },
-        "body": {
-          "en": "Coprime factors with product $p^k$ must both be powers of $p$; coprimality forces one to be $1$. Since $n>0$ and $m^2+m+1>0$, $m>0$, and $m^2+m+1\\ge3$, so $m=1$.",
-          "bn": "সহমৌলিক উৎপাদকের গুণফল $p^k$ হলে দুটিই $p$-এর ঘাত; সহমৌলিকতা একটিকে $1$ করতে বাধ্য করে। $n>0$ ও $m^2+m+1>0$ বলে $m>0$, এবং $m^2+m+1\\ge3$, তাই $m=1$।"
-        }
-      },
-      {
-        "title": {
-          "en": "Conclude and check",
-          "bn": "শেষ করো ও যাচাই করো"
-        },
-        "body": {
-          "en": "$m=1$ gives $x=2$ and $n=3=3^1$. Conversely $x=2$ works, so $n=3$ is the only value.",
-          "bn": "$m=1$ হলে $x=2$ ও $n=3=3^1$। উল্টোদিকে $x=2$ কাজ করে, তাই একমাত্র মান $n=3$।"
-        }
-      }
-    ],
-    "finalAnswer": {
-      "en": "$n=3$.",
-      "bn": "$n=3$।"
-    }
-  },
-  "pitfalls": [
-    {
-      "en": "Forgetting $m^2+m+1>0$ (needed to exclude negative $m$).",
-      "bn": "$m^2+m+1>0$ ভুলে যাওয়া (ঋণাত্মক $m$ বাদ দিতে দরকার)।"
-    },
-    {
-      "en": "Overlooking coprimality and assuming other factorisations.",
-      "bn": "সহমৌলিকতা উপেক্ষা করে অন্য উৎপাদক ধরে নেওয়া।"
-    }
-  ],
-  "transfer": {
-    "problem": {
-      "en": "Check the value of the cubic at $x=2$.",
-      "bn": "$x=2$-এ ঘনকটির মান যাচাই করো।"
+    "statement": {
+      "en": "Find all positive integers $n$ of the form $n=p^k$ ($p$ prime, $k\\ge1$) such that $n=x^3-2x^2+2x-1$ has an integer solution $x$.",
+      "bn": "$n=p^k$ ($p$ মৌলিক, $k\\ge1$) আকারের এমন সব ধনাত্মক পূর্ণসংখ্যা $n$ নির্ণয় করো যার জন্য $n=x^3-2x^2+2x-1$ সমীকরণের একটি পূর্ণসংখ্যা সমাধান $x$ আছে।"
     },
     "answer": {
-      "en": "$3$",
-      "bn": "$3$"
-    }
+      "value": "3",
+      "note": {
+        "en": "The cubic factors as $(x-1)(x^2-x+1)$; the factors are coprime, so a prime-power value forces $x-1=1$, giving $n=3$.",
+        "bn": "ঘনকটি $(x-1)(x^2-x+1)$; উৎপাদকদ্বয় সহমৌলিক, তাই মৌলিক ঘাত হতে $x-1=1$, ফলে $n=3$।"
+      }
+    },
+    "concept": {
+      "title": {
+        "en": "A prime power hiding in a cubic",
+        "bn": "ঘনকের মান থেকে মৌলিক ঘাত বের করা"
+      },
+      "intro": {
+        "en": "A prime power contains only one prime. The cubic can be split into two factors that share no prime, and that rigidity leaves only one possible value.",
+        "bn": "মৌলিক ঘাতে কেবল একটি মৌলিক সংখ্যা থাকে। ঘনকটিকে এমন দুইটি সংখ্যার গুণফল হিসেবে লেখা যায় যাদের কোনো সাধারণ মৌলিক ভাজক নেই। এই কারণে সম্ভাব্য মান একটিই।"
+      },
+      "points": [
+        {
+          "en": "Factor: $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$.",
+          "bn": "উৎপাদকে ভাঙো: $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$।"
+        },
+        {
+          "en": "With $m=x-1$, $n=m(m^2+m+1)$ and $\\gcd(m,m^2+m+1)=1$.",
+          "bn": "$m=x-1$ ধরলে $n=m(m^2+m+1)$ এবং $\\gcd(m,m^2+m+1)=1$; অর্থাৎ দুইটির কোনো সাধারণ মৌলিক ভাজক নেই।"
+        },
+        {
+          "en": "Coprime factors of $p^k$: one must be $1$.",
+          "bn": "$p^k$-এর দুইটি সহমৌলিক উৎপাদক থাকলে তার একটি অবশ্যই $1$ হবে।"
+        },
+        {
+          "en": "$m^2+m+1\\ge3$, so $m=1$, $x=2$, $n=3$.",
+          "bn": "$m^2+m+1\\ge3$, তাই $m=1$, $x=2$, $n=3$।"
+        }
+      ],
+      "example": {
+        "en": "Small cases: $x=2$ gives $3$; $x=3$ gives $14=2\\cdot7$; $x=4$ gives $39=3\\cdot13$ — only $3$ is a prime power.",
+        "bn": "ছোট মান: $x=2$ হলে $3$; $x=3$ হলে $14=2\\cdot7$; $x=4$ হলে $39=3\\cdot13$ — কেবল $3$ মৌলিক ঘাত।"
+      }
+    },
+    "hints": [
+      {
+        "en": "What is the cubic at $x=1$? What does that tell you about a factor?",
+        "bn": "$x=1$-এ ঘনকটির মান কত? এটি কোন উৎপাদক সম্পর্কে বলে?"
+      },
+      {
+        "en": "After factoring, set $m=x-1$ to simplify the second factor.",
+        "bn": "উৎপাদকে ভাঙার পর $m=x-1$ বসিয়ে দ্বিতীয় উৎপাদক সরল করো।"
+      },
+      {
+        "en": "Do the two factors share a prime? Compute their gcd.",
+        "bn": "দুই উৎপাদক কি কোনো মৌলিক ভাগ করে? তাদের গসাগু বের করো।"
+      },
+      {
+        "en": "If coprime factors multiply to $p^k$, what must one factor be? Which one can be $1$?",
+        "bn": "সহমৌলিক উৎপাদকের গুণফল $p^k$ হলে একটিকে $1$ হতে হবে। কোনটি $1$ হতে পারে?"
+      }
+    ],
+    "solution": {
+      "steps": [
+        {
+          "title": {
+            "en": "Factor the cubic",
+            "bn": "ঘনকটি উৎপাদকে ভাঙো"
+          },
+          "body": {
+            "en": "Test $x=1$: $1-2+2-1=0$, so $x-1$ is a factor. Dividing, $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$.",
+            "bn": "$x=1$ বসালে $1-2+2-1=0$, তাই $x-1$ উৎপাদক। ভাগ করলে $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$।"
+          }
+        },
+        {
+          "title": {
+            "en": "Simplify with $m=x-1$",
+            "bn": "$m=x-1$ দিয়ে সরল করো"
+          },
+          "body": {
+            "en": "$x^2-x+1=m^2+m+1$, so $n=m(m^2+m+1)$.",
+            "bn": "$x^2-x+1=m^2+m+1$, তাই $n=m(m^2+m+1)$।"
+          }
+        },
+        {
+          "title": {
+            "en": "Prove the factors are coprime",
+            "bn": "উৎপাদক দুটি সহমৌলিক প্রমাণ করো"
+          },
+          "body": {
+            "en": "If $d\\mid m$ and $d\\mid m^2+m+1$, then $d\\mid (m^2+m+1)-m(m+1)=1$. Hence $\\gcd(m,m^2+m+1)=1$.",
+            "bn": "যদি $d\\mid m$ ও $d\\mid m^2+m+1$ হয়, তবে $d\\mid (m^2+m+1)-m(m+1)=1$। তাই $\\gcd(m,m^2+m+1)=1$।"
+          }
+        },
+        {
+          "title": {
+            "en": "Use the prime-power lemma",
+            "bn": "মৌলিক ঘাতের সহায়ক ফল প্রয়োগ করো"
+          },
+          "body": {
+            "en": "Coprime factors with product $p^k$ must both be powers of $p$; coprimality forces one to be $1$. Since $n>0$ and $m^2+m+1>0$, $m>0$, and $m^2+m+1\\ge3$, so $m=1$.",
+            "bn": "সহমৌলিক উৎপাদকের গুণফল $p^k$ হলে দুটিই $p$-এর ঘাত। সহমৌলিক শর্তের কারণে একটিকে $1$ হতে হয়। $n>0$ ও $m^2+m+1>0$ বলে $m>0$, এবং $m^2+m+1\\ge3$, তাই $m=1$।"
+          }
+        },
+        {
+          "title": {
+            "en": "Conclude and check",
+            "bn": "শেষ করো ও যাচাই করো"
+          },
+          "body": {
+            "en": "$m=1$ gives $x=2$ and $n=3=3^1$. Conversely $x=2$ works, so $n=3$ is the only value.",
+            "bn": "$m=1$ হলে $x=2$ ও $n=3=3^1$। উল্টোদিকে $x=2$ কাজ করে, তাই একমাত্র মান $n=3$।"
+          }
+        }
+      ],
+      "finalAnswer": {
+        "en": "$n=3$.",
+        "bn": "$n=3$।"
+      }
+    },
+    "pitfalls": [
+      {
+        "en": "Forgetting $m^2+m+1>0$ (needed to exclude negative $m$).",
+        "bn": "$m^2+m+1>0$ ভুলে যাওয়া (ঋণাত্মক $m$ বাদ দিতে দরকার)।"
+      },
+      {
+        "en": "Overlooking coprimality and assuming other factorisations.",
+        "bn": "সহমৌলিকতা উপেক্ষা করে অন্য উৎপাদক ধরে নেওয়া।"
+      }
+    ],
+    "transfer": {
+      "problem": {
+        "en": "Check the value of the cubic at $x=2$.",
+        "bn": "$x=2$-এ ঘনকটির মান যাচাই করো।"
+      },
+      "answer": {
+        "en": "$3$",
+        "bn": "$3$"
+      }
+    },
+    "verified": true
   },
-  "verified": true
-},
 {
   "id": "national-hs-8",
   "year": 2026,
