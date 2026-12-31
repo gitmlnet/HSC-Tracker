@@ -574,7 +574,8 @@ export const conceptLessonsNt: Record<string, Partial<ConceptBlock>> = {
         "example": {
           "en": "$81=3^4$ is a prime power; $72=2^3\\cdot3^2$ is not.",
           "bn": "$81=3^4$ মৌলিক ঘাত; $72=2^3\\cdot3^2$ নয়।"
-        }
+        },
+        "slug": "prime-power"
       },
       {
         "term": {

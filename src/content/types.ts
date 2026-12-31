@@ -23,7 +23,7 @@ export interface ConceptCheck {
   explain: L10n;
 }
 
-export interface TermDef { term: L10n; meaning: L10n; example?: L10n; }
+export interface TermDef { term: L10n; meaning: L10n; example?: L10n; /** If set, the term links to /#/concept/<slug>. */ slug?: string; }
 export interface LessonStep { title: L10n; body: L10n; example?: L10n; }
 
 export type ConceptVisual = { kind: "factor-pairs"; items: { n: number }[] };

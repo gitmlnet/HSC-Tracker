@@ -72,7 +72,13 @@ function Terms({ title, terms }: { title?: string; terms: TermDef[] }) {
       <div className="terms-grid">
         {terms.map((tm, i) => (
           <div className="term-card" key={i}>
-            <div className="term-name"><MathText text={L(tm.term)} /></div>
+            {tm.slug ? (
+              <a className="term-name term-link" href={`#/concept/${tm.slug}`}>
+                <MathText text={L(tm.term)} />
+              </a>
+            ) : (
+              <div className="term-name"><MathText text={L(tm.term)} /></div>
+            )}
             <div className="term-meaning"><MathText text={L(tm.meaning)} /></div>
             {tm.example ? <div className="term-example"><MathText text={L(tm.example)} /></div> : null}
           </div>
